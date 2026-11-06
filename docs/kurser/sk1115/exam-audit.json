@@ -1,0 +1,4534 @@
+{
+  "sample": {
+    "nExams": 11,
+    "nTasks": 88,
+    "nATasks": 55,
+    "nBTasks": 33,
+    "recentDates": [
+      "2026-01-09",
+      "2026-04-10"
+    ],
+    "dates": [
+      "2021-04-06",
+      "2022-01-17",
+      "2022-04-19",
+      "2023-01-13",
+      "2023-04-11",
+      "2024-01-12",
+      "2024-04-05",
+      "2025-01-11",
+      "2025-04-25",
+      "2026-01-09",
+      "2026-04-10"
+    ],
+    "definition": "Urval: 9 unika lokala tentor från 2021–2025 samt de två senaste 2026-tentorna hämtade från kursens officiella Canvas. Totalt 11 tentor. Inte ett fullständigt kursarkiv. Separat senaste-urval omfattar bara 2026-01-09 och 2026-04-10 (n=2). Förekomst = minst en huvuduppgift som kräver metodfamiljen på respektive tenta; en tenta räknas högst en gång per familj. Flertaggning tillåts, så andelar summerar inte till 100 %. Inte prognoser eller garanterade poäng.",
+    "source": "KTH-märkta originaltentor i lokal kursmapp, kontrollerade från PDF. De två 2026-tentorna är hämtade från officiellt kurs-Canvas; oberoende officiell URL för var och en av de nio äldre lokala PDF:erna är ännu inte kopplad.",
+    "reviewed": "2026-11-06"
+  },
+  "exams": [
+    {
+      "id": "2021-04-06",
+      "date": "2021-04-06",
+      "file": "sk1115-2021-04-06.pdf",
+      "url": "exams/sk1115-2021-04-06.pdf",
+      "cover": {
+        "durationMinutes": 300,
+        "aids": "Lärobok, formelsamling, alla typer av utskrivet material och räknedosa (även grafräknare). Kommunikation, mobiltelefon och dator förbjudna.",
+        "grading": "Omslagets grundregel: minst 3 av 5 A-poäng. Därutöver B-poäng: D 0,5; C 1,0; B 1,5; A 2,0. Kurs-PM kan dessutom medge poängomräkning mellan delarna; denna anges inte på omslagen.",
+        "aMax": 5,
+        "bMax": 3
+      },
+      "tasks": [
+        {
+          "id": "2021-04-06-1",
+          "date": "2021-04-06",
+          "part": "A",
+          "number": 1,
+          "points": 1,
+          "title": "Bindningsenergi i MgCl₂",
+          "summary": "Summera potentiell energi för tre joner i en linjär molekyl.",
+          "methods": [
+            "electrostatics"
+          ],
+          "hint": "Räkna alla tre olika jonparen en gång; Cl–Cl-avståndet är 2R.",
+          "checkpoint": "U är negativ; separationsarbetet är positivt, cirka 23 eV.",
+          "solution": [
+            "Sätt Mg-laddningen till +2e och Cl-laddningarna till −e.",
+            "$U=k_e[-2e^2/R-2e^2/R+e^2/(2R)]$.",
+            "$U=-3,70\\cdot10^{-18}$ J och bindningsenergin är cirka 23 eV."
+          ],
+          "sourcePage": 1,
+          "url": "exams/sk1115-2021-04-06.pdf#page=1",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "coulomb-energy"
+          ]
+        },
+        {
+          "id": "2021-04-06-2",
+          "date": "2021-04-06",
+          "part": "A",
+          "number": 2,
+          "points": 1,
+          "title": "Spridning och absorption",
+          "summary": "Skilj geometrisk spridning från absorption när ultraljudsnivån mäts på olika avstånd.",
+          "methods": [
+            "acoustics"
+          ],
+          "hint": "De första 20 dB mellan 1 och 10 m förklaras av avståndet; återstående 9 dB av absorption.",
+          "checkpoint": "Absorption 1 dB/m, α≈0,23 m⁻¹; nivån vid 100 m blir −19 dB.",
+          "solution": [
+            "Använd $I(r)\\propto r^{-2}e^{-\\alpha r}$.",
+            "$\\Delta\\beta=-20\\log_{10}(r_2/r_1)-(10/\\ln10)\\alpha(r_2-r_1)$.",
+            "Fortsätt från 10 till 100 m: ytterligare −20 dB spridning och −90 dB absorption."
+          ],
+          "sourcePage": 1,
+          "url": "exams/sk1115-2021-04-06.pdf#page=1",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "sound-db",
+            "sound-spreading",
+            "sound-absorption"
+          ]
+        },
+        {
+          "id": "2021-04-06-3",
+          "date": "2021-04-06",
+          "part": "A",
+          "number": 3,
+          "points": 1,
+          "title": "Defibrillator: RC-urladdning",
+          "summary": "Bestäm kondensatorladdning från energi och urladdningstid genom vävnadsresistans.",
+          "methods": [
+            "capacitance",
+            "rc"
+          ],
+          "hint": "Energi bestämmer startspänningen; därefter används RC-urladdning.",
+          "checkpoint": "Q≈0,343 C, U₀≈1750 V och t≈0,101 s.",
+          "solution": [
+            "Från $W=Q^2/(2C)$ fås $Q=\\sqrt{2CW}$.",
+            "Beräkna $U_0=Q/C$.",
+            "Lös $10=U_0e^{-t/(RC)}$: $t=RC\\ln(U_0/10)$."
+          ],
+          "sourcePage": 1,
+          "url": "exams/sk1115-2021-04-06.pdf#page=1",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "capacitor-energy",
+            "rc-discharge"
+          ]
+        },
+        {
+          "id": "2021-04-06-4",
+          "date": "2021-04-06",
+          "part": "A",
+          "number": 4,
+          "points": 1,
+          "title": "Induktion i SL-kort",
+          "summary": "Uppskatta slingans area ur bilden och bestäm spänningen från ett sinusformat magnetfält.",
+          "methods": [
+            "induction"
+          ],
+          "hint": "Slingans area är mindre än plastkortets yta; använd bildens skala.",
+          "checkpoint": "ε är cosinusformad, amplitud ungefär 5,1 V enligt bildmåtten.",
+          "solution": [
+            "Mät ledarslingans höjd och bredd från originalfiguren: cirka 41 mm × 75 mm.",
+            "$\\Phi=AB_0\\sin(2\\pi ft)$ och $\\varepsilon=-N\\,d\\Phi/dt$.",
+            "$\\varepsilon_0=2\\pi fNAB_0\\approx5,1$ V."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2021-04-06.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "faraday-sinus"
+          ]
+        },
+        {
+          "id": "2021-04-06-5",
+          "date": "2021-04-06",
+          "part": "A",
+          "number": 5,
+          "points": 1,
+          "title": "DVD och Blu-ray",
+          "summary": "Jämför diffraktionsbegränsade ljusfläckars area med två numeriska aperturer.",
+          "methods": [
+            "diffraction"
+          ],
+          "hint": "Areaförhållandet är kvadraten av radieförhållandet. Kontrollera storvinkelapproximationen.",
+          "checkpoint": "Facits paraxiala geometrimodell ger ungefär 12; facit anger själv att den bättre NA-modellen ger cirka 5.",
+          "solution": [
+            "I källans modell används $r=1,22\\lambda/[2\\tan(\\arcsin NA)]$.",
+            "Kvadrera kvoten för DVD och Blu-ray.",
+            "Modellkontroll: för stor NA fungerar inte småvinkelapproximationen; med $r\\propto\\lambda/NA$ blir areaförhållandet cirka 5,2."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2021-04-06.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "airy-area"
+          ],
+          "annotations": [
+            "Källans lösningsförslag: Areafaktor 12 från paraxial geometrimodell. Egen granskning (modellbegränsning): Lösningsförslaget anger självt att stora numeriska aperturer kräver sin u i stället för tan u och att mer korrekt faktor är cirka 5. Träna på att motivera modellvalet."
+          ]
+        },
+        {
+          "id": "2021-04-06-6",
+          "date": "2021-04-06",
+          "part": "B",
+          "number": 6,
+          "points": 1,
+          "title": "Kritiskt dämpad LRC-urladdning",
+          "summary": "Välj induktans för kritisk dämpning och bestäm sen tid då resistorspänningen når 10 V.",
+          "methods": [
+            "ac"
+          ],
+          "hint": "Kritisk dämpning ger R²=4L/C. Använd både initial laddning och initial spolström.",
+          "checkpoint": "L=0,49 H. För initialt strömlös spole blir den sena 10 V-passagen cirka 77,7 ms enligt egen kontroll; se not om källans initialvillkor.",
+          "solution": [
+            "Sätt $L=R^2C/4=0,49$ H och $\\alpha=R/(2L)$.",
+            "För ursprungligen strömlös spole: $q(t)=Q_0(1+\\alpha t)e^{-\\alpha t}$.",
+            "Då är $|U_R|=RQ_0\\alpha^2te^{-\\alpha t}$; använd den sena lösningen till $|U_R|=10$ V. Källans rena exponential uppfyller inte detta initialvillkor."
+          ],
+          "sourcePage": 3,
+          "url": "exams/sk1115-2021-04-06.pdf#page=3",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "rlc-critical"
+          ],
+          "annotations": [
+            "Källans lösningsförslag: Lösningsförslaget väljer q=Q₀exp(−Rt/2L), vilket innebär icke-noll initial spolström. Egen granskning (egen-kontroll-av-initialvillkor): Om den frånkopplade spolen är strömlös före omkoppling måste i(0)=0 och q=Q₀(1+αt)exp(−αt). Då är |UR|=RQ₀α²t exp(−αt). Kontrollera initialvillkoret med examinator vid användning av denna deluppgift."
+          ]
+        },
+        {
+          "id": "2021-04-06-7",
+          "date": "2021-04-06",
+          "part": "B",
+          "number": 7,
+          "points": 1,
+          "title": "Förstoringsglas på ändligt avstånd",
+          "summary": "Jämför synvinkel med och utan en lins mellan öga och tidning.",
+          "methods": [
+            "geometrical-optics"
+          ],
+          "hint": "Beräkna först den virtuella bildens läge och höjd, sedan avståndet bild–öga.",
+          "checkpoint": "s′=−1,0 m, lateral förstoring 5 och vinkelförstoring cirka 2,1.",
+          "solution": [
+            "$1/s+1/s^\\prime=1/f$ ger $s^\\prime=-1,0$ m.",
+            "$m=-s^\\prime/s=5$.",
+            "Bild–öga-avståndet är 1,4 m; kvoten mellan synvinklarna blir $5\\cdot0,60/1,40=2,14$."
+          ],
+          "sourcePage": 3,
+          "url": "exams/sk1115-2021-04-06.pdf#page=3",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "thin-lens",
+            "angular-magnification"
+          ]
+        },
+        {
+          "id": "2021-04-06-8",
+          "date": "2021-04-06",
+          "part": "B",
+          "number": 8,
+          "points": 1,
+          "title": "Cirkulärpolarisationsfilter",
+          "summary": "Konstruera ett filter som skiljer höger- och vänstercirkulärt polariserat ljus.",
+          "methods": [
+            "polarization"
+          ],
+          "hint": "Kvartsvågsplatta först, linjärpolarisator därefter. Ange axlarnas inbördes vinkel.",
+          "checkpoint": "Retardans π/2 och polarisator 45° mot plattans huvudaxlar; motsatt rotation ger vinkelräta linjära tillstånd.",
+          "solution": [
+            "En kvartsvågsplatta ändrar fasskillnaden mellan två lika stora ortogonala komponenter med π/2.",
+            "De två rotationsriktningarna blir då linjära med vinkelräta riktningar.",
+            "Välj analysatorns axel längs önskat tillstånd. Plattan ska ha $2\\pi\\Delta n d/\\lambda_0=\\pi/2$ modulo 2π."
+          ],
+          "sourcePage": 3,
+          "url": "exams/sk1115-2021-04-06.pdf#page=3",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "retardance",
+            "polarizer"
+          ]
+        }
+      ],
+      "recent": false,
+      "sourceUrl": "https://canvas.kth.se/courses/56416/files/9416147?wrap=1"
+    },
+    {
+      "id": "2022-01-17",
+      "date": "2022-01-17",
+      "file": "sk1115-2022-01-17.pdf",
+      "url": "exams/sk1115-2022-01-17.pdf",
+      "cover": {
+        "durationMinutes": 300,
+        "aids": "Lärobok, formelsamling, alla typer av utskrivet material och räknedosa (även grafräknare). Kommunikation, mobiltelefon och dator förbjudna.",
+        "grading": "Omslagets grundregel: minst 3 av 5 A-poäng. Därutöver B-poäng: D 0,5; C 1,0; B 1,5; A 2,0. Kurs-PM kan dessutom medge poängomräkning mellan delarna; denna anges inte på omslagen.",
+        "aMax": 5,
+        "bMax": 3
+      },
+      "tasks": [
+        {
+          "id": "2022-01-17-1",
+          "date": "2022-01-17",
+          "part": "A",
+          "number": 1,
+          "points": 1,
+          "title": "Fält från tre laddningar",
+          "summary": "Addera Coulombfält på symmetriaxel och bestäm långdistansbeteende.",
+          "methods": [
+            "electrostatics"
+          ],
+          "hint": "x-komponenterna för sidoladdningarna tar ut varandra; utveckla sedan i d²/y².",
+          "checkpoint": "Fältet pekar i +y och avtar som 3qd²/(4πε₀y⁴) för y≫d.",
+          "solution": [
+            "Symmetri lämnar endast $E_y$.",
+            "$E_y=\\frac{q}{2\\pi\\epsilon_0}[y^{-2}-y(y^2+d^2)^{-3/2}]$.",
+            "Utveckla $(1+d^2/y^2)^{-3/2}\\approx1-3d^2/(2y^2)$; y⁻²-termerna tar ut varandra."
+          ],
+          "sourcePage": 1,
+          "url": "exams/sk1115-2022-01-17.pdf#page=1",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "coulomb-vector",
+            "series-expansion"
+          ]
+        },
+        {
+          "id": "2022-01-17-2",
+          "date": "2022-01-17",
+          "part": "A",
+          "number": 2,
+          "points": 1,
+          "title": "Toroidtransformator",
+          "summary": "Bestäm båda lindningarnas varvantal med spänningskvot och ömsesidig induktans.",
+          "methods": [
+            "induction"
+          ],
+          "hint": "Spänningskvoten ger ett förhållande, induktansen ger produkten N₁N₂.",
+          "checkpoint": "N₁≈190 och N₂≈10; kvoten ska ligga nära 230/12.",
+          "solution": [
+            "För ideal koppling: $N_1/N_2=V_1/V_2$.",
+            "$M=\\mu_0\\mu_rN_1N_2A/(2\\pi R)$, där R=7,5 mm.",
+            "Lös produkten $N_1N_2=1875$ och kvoten samtidigt."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2022-01-17.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "mutual-inductance",
+            "transformer"
+          ]
+        },
+        {
+          "id": "2022-01-17-3",
+          "date": "2022-01-17",
+          "part": "A",
+          "number": 3,
+          "points": 1,
+          "title": "Resonans och loopantenn",
+          "summary": "Välj resonanskapacitans för 21 m radiovågor och förklara antennens nollriktning.",
+          "methods": [
+            "ac",
+            "em-waves",
+            "induction"
+          ],
+          "hint": "Beräkna frekvensen från c/λ; magnetiskt flöde genom antennens yta ger signalen.",
+          "checkpoint": "f≈14,3 MHz och C≈69 pF. Nollsignal när vågens B ligger i slingans plan.",
+          "solution": [
+            "$f=c/\\lambda$ och $2\\pi f=1/\\sqrt{LC}$.",
+            "Lös $C=1/[L(2\\pi f)^2]$.",
+            "Vågen är transversell: när utbredningen är längs slingnormalen blir B vinkelrätt mot normalen och flödet noll."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2022-01-17.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "lc-resonance",
+            "em-transverse",
+            "faraday-flux"
+          ]
+        },
+        {
+          "id": "2022-01-17-4",
+          "date": "2022-01-17",
+          "part": "A",
+          "number": 4,
+          "points": 1,
+          "title": "Ultraljud i vatten",
+          "summary": "Bestäm ljudtryck på långt avstånd med sfärisk spridning och absorption i dB/km.",
+          "methods": [
+            "acoustics"
+          ],
+          "hint": "Öppningen är mindre än våglängden; använd rundstrålande modell och en halv kilometers absorption.",
+          "checkpoint": "I≈5,46·10⁻⁸ W/m² och tryckamplitud ≈0,40 Pa.",
+          "solution": [
+            "$\\lambda=c/f\\approx4,8$ cm, större än öppningen 15 mm.",
+            "$I=P/(4\\pi r^2)\\,10^{-9,3\\cdot0,5/10}$.",
+            "$p_{max}=\\sqrt{2\\rho cI}$ med vattendensitet cirka 1000 kg/m³."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2022-01-17.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "sound-spreading",
+            "sound-absorption",
+            "sound-pressure"
+          ]
+        },
+        {
+          "id": "2022-01-17-5",
+          "date": "2022-01-17",
+          "part": "A",
+          "number": 5,
+          "points": 1,
+          "title": "Laserfläck på näthinnan",
+          "summary": "Uppskatta fokuserad laserintensitet när diffraktion begränsar fläckstorleken.",
+          "methods": [
+            "diffraction"
+          ],
+          "hint": "Använd stråldiametern som öppning och anta en grön våglängd som du skriver ut.",
+          "checkpoint": "För λ=532 nm blir Airyradien ≈5,4 µm och den förenklade medelintensiteten ≈11 MW/m².",
+          "solution": [
+            "$f=1/60$ m och $r_A=1,22\\lambda f/D$.",
+            "Anta exempelvis λ=532 nm och att hela effekten fördelas över Airyskivan, enligt uppgiftens uppskattningsmodell.",
+            "$I\\approx P/(\\pi r_A^2)$; modellen är en grov uppskattning."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2022-01-17.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "airy-area"
+          ]
+        },
+        {
+          "id": "2022-01-17-6",
+          "date": "2022-01-17",
+          "part": "B",
+          "number": 6,
+          "points": 1,
+          "title": "Parallellgren vid RLC-resonans",
+          "summary": "Bestäm total impedans och fas för en resonant RLC-gren parallellt med en kondensator.",
+          "methods": [
+            "ac"
+          ],
+          "hint": "Vid den givna resonansen är den vänstra grenen rent resistiv; summera grenströmmar som fasorer.",
+          "checkpoint": "|Z|≈164 Ω och arg Z≈−19,3° med spänning relativt ström.",
+          "solution": [
+            "$\\omega_0=1/\\sqrt{LC}$, $X_p=1/(\\omega_0C_p)\\approx496$ Ω.",
+            "Admittansen är $Y=1/R+j\\omega_0C_p$.",
+            "$|Z|=R/\\sqrt{1+(R/X_p)^2}$ och $\\arg Z=-\\arctan(R/X_p)$."
+          ],
+          "sourcePage": 3,
+          "url": "exams/sk1115-2022-01-17.pdf#page=3",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "phasor-parallel",
+            "lc-resonance"
+          ]
+        },
+        {
+          "id": "2022-01-17-7",
+          "date": "2022-01-17",
+          "part": "B",
+          "number": 7,
+          "points": 1,
+          "title": "Dieselskiktets tjocklek",
+          "summary": "Tolka reflektanskurvans extrempunkter med tunnfilmsinterferens och ordningstal.",
+          "methods": [
+            "thin-film"
+          ],
+          "hint": "Ena reflektionen ger π-skift. Kurvan måste stämma över hela visade våglängdsintervallet.",
+          "checkpoint": "Tunnaste förenliga tjocklek ≈208 nm; högre ordningar ger extra extrempunkter som inte syns.",
+          "solution": [
+            "Läs maximum vid 400 nm och minimum vid 600 nm ur originalfiguren.",
+            "$2nd=(m_{max}+1/2)\\lambda_{max}=m_{min}\\lambda_{min}$.",
+            "Minsta förenliga heltal är $m_{max}=m_{min}=1$, så $d=600/(2\\cdot1,445)\\approx208$ nm."
+          ],
+          "sourcePage": 3,
+          "url": "exams/sk1115-2022-01-17.pdf#page=3",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "thinfilm-phase"
+          ]
+        },
+        {
+          "id": "2022-01-17-8",
+          "date": "2022-01-17",
+          "part": "B",
+          "number": 8,
+          "points": 1,
+          "title": "Oändlighetskorrigerat mikroskop",
+          "summary": "Bestäm vinkelförstoring med objektiv, tublins och okular.",
+          "methods": [
+            "geometrical-optics"
+          ],
+          "hint": "Objektivet ger parallella strålar; tublinsen ger en mellanbild i sitt fokalplan.",
+          "checkpoint": "Vinkelförstoring −400; bilden är inverterad.",
+          "solution": [
+            "Mellanbildens laterala förstoring är $m=-f_{tub}/f_{obj}=-40$.",
+            "Okularets vinkelförstoring vid normalinställning är $0,25/f_{ok}=10$.",
+            "Multiplicera: M=−400; objektiv–tublinsavståndet ändrar inte denna idealiserade förstoring."
+          ],
+          "sourcePage": 3,
+          "url": "exams/sk1115-2022-01-17.pdf#page=3",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "angular-magnification",
+            "optical-chain"
+          ]
+        }
+      ],
+      "recent": false,
+      "sourceUrl": "https://canvas.kth.se/courses/56416/files/9416122?wrap=1"
+    },
+    {
+      "id": "2022-04-19",
+      "date": "2022-04-19",
+      "file": "sk1115-2022-04-19.pdf",
+      "url": "exams/sk1115-2022-04-19.pdf",
+      "cover": {
+        "durationMinutes": 300,
+        "aids": "Lärobok, formelsamling, alla typer av utskrivet material och räknedosa (även grafräknare). Kommunikation, mobiltelefon och dator förbjudna.",
+        "grading": "Omslagets grundregel: minst 3 av 5 A-poäng. Därutöver B-poäng: D 0,5; C 1,0; B 1,5; A 2,0. Kurs-PM kan dessutom medge poängomräkning mellan delarna; denna anges inte på omslagen.",
+        "aMax": 5,
+        "bMax": 3
+      },
+      "tasks": [
+        {
+          "id": "2022-04-19-1",
+          "date": "2022-04-19",
+          "part": "A",
+          "number": 1,
+          "points": 1,
+          "title": "Läckande vattenkondensator",
+          "summary": "Bestäm plattavstånd från energi och tiden när läckström omvandlat 90 procent av energin.",
+          "methods": [
+            "capacitance",
+            "rc"
+          ],
+          "hint": "Vattnet ger både kapacitans och parallell resistans; energin är proportionell mot spänningens kvadrat.",
+          "checkpoint": "d≈0,29 mm, RC≈130 µs och t≈150 µs.",
+          "solution": [
+            "$C=\\epsilon_0\\epsilon_rA/d$, $U=CV_0^2/2$.",
+            "$R=\\rho d/A$ och $RC=\\rho\\epsilon_0\\epsilon_r$; geometrin försvinner.",
+            "Eftersom energin avtar som $e^{-2t/RC}$ blir $t=(RC/2)\\ln10$."
+          ],
+          "sourcePage": 1,
+          "url": "exams/sk1115-2022-04-19.pdf#page=1",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "plate-capacitance",
+            "capacitor-energy",
+            "rc-discharge"
+          ]
+        },
+        {
+          "id": "2022-04-19-2",
+          "date": "2022-04-19",
+          "part": "A",
+          "number": 2,
+          "points": 1,
+          "title": "Energi och quench i solenoid",
+          "summary": "Bestäm lagrad magnetisk energi och resistans som halverar energin på en sekund.",
+          "methods": [
+            "induction",
+            "rl"
+          ],
+          "hint": "Beräkna L geometriskt; halverad energi betyder ström I₀/√2.",
+          "checkpoint": "L≈9,6 H, U≈22 kJ och R≈3,3 Ω.",
+          "solution": [
+            "$L=\\mu_0N^2A/l$.",
+            "$U=LI_0^2/2$.",
+            "Vid RL-urladdning $I=I_0e^{-Rt/L}$ och $U/U_0=e^{-2Rt/L}$, så $R=L\\ln2/(2t)$."
+          ],
+          "sourcePage": 1,
+          "url": "exams/sk1115-2022-04-19.pdf#page=1",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "solenoid-inductance",
+            "inductor-energy",
+            "rl-decay"
+          ]
+        },
+        {
+          "id": "2022-04-19-3",
+          "date": "2022-04-19",
+          "part": "A",
+          "number": 3,
+          "points": 1,
+          "title": "Antenn och elektrisk vågkraft",
+          "summary": "Rikta en FM-antenn och bestäm maximal kraft på en elektron från vågens intensitet.",
+          "methods": [
+            "em-waves",
+            "electrostatics"
+          ],
+          "hint": "Polarisation avser E-riktningen; laddningens kraft är qE.",
+          "checkpoint": "Antennen vertikal. E₀≈39 mV/m och elektronens kraft ≈6·10⁻²¹ N, mot E.",
+          "solution": [
+            "Bäst mottagning när antennen är parallell med E-fältet.",
+            "$I=\\epsilon_0cE_0^2/2$ i luft.",
+            "$F_{max}=eE_0$; elektronen är negativt laddad."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2022-04-19.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "em-intensity",
+            "electric-force",
+            "em-transverse"
+          ]
+        },
+        {
+          "id": "2022-04-19-4",
+          "date": "2022-04-19",
+          "part": "A",
+          "number": 4,
+          "points": 1,
+          "title": "Fas och tid mellan öron",
+          "summary": "Jämför lokaliseringsledtrådar i vatten och hur de förändras med frekvens.",
+          "methods": [
+            "interference"
+          ],
+          "hint": "Vägskillnaden ger Δt=ΔL/c och Δφ=2πfΔt.",
+          "checkpoint": "Vid 50 Hz: Δt≈0,113 ms och Δφ≈2,04°. Vid 1000 Hz oförändrad Δt men Δφ≈40,8°.",
+          "solution": [
+            "Använd största raka vägskillnaden 0,17 m.",
+            "Beräkna tid och fas separat.",
+            "Jämför med givna trösklar 0,5 ms respektive 3°; skriv vilket geometriskt antagande du använder."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2022-04-19.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "path-phase"
+          ]
+        },
+        {
+          "id": "2022-04-19-5",
+          "date": "2022-04-19",
+          "part": "A",
+          "number": 5,
+          "points": 1,
+          "title": "Minsta synliga objekt med lupp",
+          "summary": "Bestäm objektstorlek från minsta synvinkel och en tunn lins.",
+          "methods": [
+            "geometrical-optics"
+          ],
+          "hint": "Placera objektet i luppens fokalplan för avslappnat öga.",
+          "checkpoint": "h=f tan(1 bågminut)≈5,8 µm.",
+          "solution": [
+            "Vid normalinställning är synvinkeln $\\theta\\approx h/f$.",
+            "Omvandla 1 bågminut till radianer: $\\pi/(180\\cdot60)$.",
+            "$h=f\\tan\\theta$ med f=20 mm."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2022-04-19.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "angular-magnification"
+          ]
+        },
+        {
+          "id": "2022-04-19-6",
+          "date": "2022-04-19",
+          "part": "B",
+          "number": 6,
+          "points": 1,
+          "title": "Batteriets inre resistans",
+          "summary": "Analysera start- och slutläge för en läckande kondensator kopplad till ett verkligt batteri.",
+          "methods": [
+            "dc",
+            "rc"
+          ],
+          "hint": "Kondensatorn är kortslutning vid t=0 och avbrott i stationärt DC-slutläge.",
+          "checkpoint": "Vmax≈8,2 V. Källans avgivna effekt går från 40,5 till 3,7 W.",
+          "solution": [
+            "Vattnets resistans är $R=\\rho d/A=20$ Ω.",
+            "Slutspänning $V=\\varepsilon R/(R+r)$ med r=2 Ω.",
+            "Källeffekten $\\varepsilon I$ är initialt $\\varepsilon^2/r$ och slutligen $\\varepsilon^2/(R+r)$; skilj den från enbart yttre lasteffekt."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2022-04-19.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "kirchhoff",
+            "dc-limits"
+          ]
+        },
+        {
+          "id": "2022-04-19-7",
+          "date": "2022-04-19",
+          "part": "B",
+          "number": 7,
+          "points": 1,
+          "title": "Konstruera ett mikroskop",
+          "summary": "Välj extra lins och avstånd som låter ögat urskilja ett 0,3 µm objekt.",
+          "methods": [
+            "geometrical-optics"
+          ],
+          "hint": "Använd luppen som okular och den extra linsen som objektiv. Flera konstruktioner är möjliga.",
+          "checkpoint": "Ett exempel: fobj=10 mm, sobj=10,5 mm, s′obj=210 mm, linsavstånd=230 mm.",
+          "solution": [
+            "Sikta på objektivförstoring −20 och okularförstoring 12,5.",
+            "Välj fobj=10 mm; lös tunnlinsformeln ihop med mobj=−20.",
+            "Låt mellanbilden ligga 20 mm framför okularet. Total vinkelförstoring blir −250."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2022-04-19.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "thin-lens",
+            "angular-magnification",
+            "optical-chain"
+          ]
+        },
+        {
+          "id": "2022-04-19-8",
+          "date": "2022-04-19",
+          "part": "B",
+          "number": 8,
+          "points": 1,
+          "title": "Wollastonprisma",
+          "summary": "Följ två polarisationskomponenter genom dubbelbrytande prismor till deras utgångsvinklar.",
+          "methods": [
+            "polarization",
+            "geometrical-optics"
+          ],
+          "hint": "Indexparet byter roll i första gränsytan. Glöm inte brytningen ut i luft.",
+          "checkpoint": "Interna brytningsvinklar cirka 52,1° och 39,3°; utgående strålars vinkel cirka 20°.",
+          "solution": [
+            "Använd Snells lag separat för komponenterna med $n_o=1,658$ och $n_e=1,486$.",
+            "Efter första snedytan fås 52,1° respektive 39,3°.",
+            "Mot utgångsnormalen är infallsvinklarna 7,1° och 5,7°; ny Snellbrytning ger 10,6° och 9,4° på var sin sida."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2022-04-19.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "snell",
+            "retardance"
+          ]
+        }
+      ],
+      "recent": false,
+      "sourceUrl": "https://canvas.kth.se/courses/56416/files/9415855?wrap=1"
+    },
+    {
+      "id": "2023-01-13",
+      "date": "2023-01-13",
+      "file": "sk1115-2023-01-13.pdf",
+      "url": "exams/sk1115-2023-01-13.pdf",
+      "cover": {
+        "durationMinutes": 300,
+        "aids": "Lärobok, formelsamling, alla typer av utskrivet material och räknedosa (även grafräknare). Kommunikation, mobiltelefon och dator förbjudna.",
+        "grading": "Omslagets grundregel: minst 3 av 5 A-poäng. Därutöver B-poäng: D 0,5; C 1,0; B 1,5; A 2,0. Kurs-PM kan dessutom medge poängomräkning mellan delarna; denna anges inte på omslagen.",
+        "aMax": 5,
+        "bMax": 3
+      },
+      "tasks": [
+        {
+          "id": "2023-01-13-1",
+          "date": "2023-01-13",
+          "part": "A",
+          "number": 1,
+          "points": 1,
+          "title": "Laddning i elektrostatiskt filter",
+          "summary": "Bestäm trådladdning från potentialskillnad mellan koaxiala ledare.",
+          "methods": [
+            "electrostatics"
+          ],
+          "hint": "Gauss ger E(r)∝1/r; integrera mellan trådradie och jordad tubradie.",
+          "checkpoint": "λ≈3,14·10⁻⁷ C/m och Q≈6,3·10⁻⁸ C.",
+          "solution": [
+            "$E(r)=\\lambda/(2\\pi\\epsilon_0r)$.",
+            "$\\Delta V=\\lambda\\ln(r_b/r_a)/(2\\pi\\epsilon_0)$ med ra=1 mm och rb=10 mm.",
+            "Multiplicera λ med trådens längd 0,20 m."
+          ],
+          "sourcePage": 1,
+          "url": "exams/sk1115-2023-01-13.pdf#page=1",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "gauss-cylinder",
+            "potential-integral"
+          ]
+        },
+        {
+          "id": "2023-01-13-2",
+          "date": "2023-01-13",
+          "part": "A",
+          "number": 2,
+          "points": 1,
+          "title": "RC-integratorns approximation",
+          "summary": "Jämför linjär integralapproximation med verklig stegrespons vid två tider.",
+          "methods": [
+            "rc"
+          ],
+          "hint": "Den verkliga kondensatorspänningen är V₁(1−e⁻ᵗ/τ), approximationen V₁t/τ.",
+          "checkpoint": "Överskattning cirka 5,1 % vid τ/10 och 58,2 % vid τ.",
+          "solution": [
+            "Bilda relativ avvikelse $[x/(1-e^{-x})-1]$ där x=t/τ.",
+            "Sätt x=0,1 respektive 1.",
+            "Approximationen är användbar för t≪τ; startspänningens amplitud försvinner ur kvoten."
+          ],
+          "sourcePage": 1,
+          "url": "exams/sk1115-2023-01-13.pdf#page=1",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "rc-charge",
+            "approximation-error"
+          ]
+        },
+        {
+          "id": "2023-01-13-3",
+          "date": "2023-01-13",
+          "part": "A",
+          "number": 3,
+          "points": 1,
+          "title": "Trefasledningens magnetfält",
+          "summary": "Addera fältvektorer från tre långa parallella ledare under en kraftledning.",
+          "methods": [
+            "magnetostatics"
+          ],
+          "hint": "Högerhandsregel för varje ström och komposantuppdelning före summering.",
+          "checkpoint": "|B|≈1,07 µT, i −x enligt lösningsfigurens koordinater.",
+          "solution": [
+            "$B_i=\\mu_0I_i/(2\\pi r_i)$ med strömmarnas tecken.",
+            "Symmetrin tar bort y-komponenterna.",
+            "Avstånden är cirka 10,87 m och 10,01 m; de nästan lika fälten ger stor utsläckning."
+          ],
+          "sourcePage": 1,
+          "url": "exams/sk1115-2023-01-13.pdf#page=1",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "wire-field",
+            "vector-superposition"
+          ]
+        },
+        {
+          "id": "2023-01-13-4",
+          "date": "2023-01-13",
+          "part": "A",
+          "number": 4,
+          "points": 1,
+          "title": "Aktiv bullerdämpning",
+          "summary": "Bestäm maximal nivåminskning när ett begränsat motljud interfererar med motorbuller.",
+          "methods": [
+            "acoustics",
+            "interference"
+          ],
+          "hint": "Summera amplituder vid motfas, inte intensiteter med minustecken.",
+          "checkpoint": "Motorintensitet ≈0,50 mW/m², motljud ≈0,32 mW/m², restnivå≈73 dB: minskning≈14 dB.",
+          "solution": [
+            "Omvandla 87 dB till intensitet.",
+            "Högtalarens intensitet på 1 m är $P/(2\\pi r^2)$ eftersom halvsfär ges.",
+            "$I_{rest}=(\\sqrt{I_1}-\\sqrt{I_2})^2$, därefter $10\\log_{10}(I_{rest}/I_0)$."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2023-01-13.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "sound-db",
+            "sound-spreading",
+            "intensity-interference"
+          ]
+        },
+        {
+          "id": "2023-01-13-5",
+          "date": "2023-01-13",
+          "part": "A",
+          "number": 5,
+          "points": 1,
+          "title": "Ögats längd från glasögonstyrka",
+          "summary": "Kombinera tunn lins med brytning i hornhinnans sfäriska gränsyta.",
+          "methods": [
+            "geometrical-optics"
+          ],
+          "hint": "Glasögat skapar en virtuell mellanbild; lägg till glasögon–öga-avståndet.",
+          "checkpoint": "Mellanbild −125 mm från glasögat, ögats objektavstånd 140 mm; näthinnan≈25,2 mm bakom hornhinnan.",
+          "solution": [
+            "Avlägset objekt ger $s_1^\\prime=f_G=-125$ mm.",
+            "Till hornhinnan är $s_2=125+15=140$ mm.",
+            "Lös $n/s_2+n^\\prime/s_2^\\prime=(n^\\prime-n)/R$ med n=1,n′=4/3,R=5,55 mm."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2023-01-13.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "spherical-refraction",
+            "thin-lens",
+            "optical-chain"
+          ]
+        },
+        {
+          "id": "2023-01-13-6",
+          "date": "2023-01-13",
+          "part": "B",
+          "number": 6,
+          "points": 1,
+          "title": "Resonansens kvalitetsfaktor",
+          "summary": "Härled RLC-filtrets Q från halvmaximal effekt och två gränsfrekvenser.",
+          "methods": [
+            "ac"
+          ],
+          "hint": "Halverad effekt innebär √2 större impedans än vid resonans. Ta med båda resistanserna.",
+          "checkpoint": "Rtot=9 Ω, f₀≈149 kHz, Δω=Rtot/L och Q≈11.",
+          "solution": [
+            "Vid resonans är $Z=R_{tot}$.",
+            "Halveffekt ger $|\\omega L-1/(\\omega C)|=R_{tot}$.",
+            "Skillnaden mellan positiva rötterna är $\\Delta\\omega=R_{tot}/L$; $Q=\\sqrt{L/C}/R_{tot}$."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2023-01-13.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "series-impedance",
+            "lc-resonance",
+            "halfpower-q"
+          ]
+        },
+        {
+          "id": "2023-01-13-7",
+          "date": "2023-01-13",
+          "part": "B",
+          "number": 7,
+          "points": 1,
+          "title": "Solhalo genom iskristaller",
+          "summary": "Beräkna minsta prismadeviation och förklara färgordningen.",
+          "methods": [
+            "geometrical-optics"
+          ],
+          "hint": "Vid symmetrisk väg är båda interna brytningsvinklarna halva toppvinkeln.",
+          "checkpoint": "Halo≈21,99°; rött≈21,54° och blått≈22,45°.",
+          "solution": [
+            "Sätt r₁=r₂=30°.",
+            "$i=\\arcsin(n\\sin30^\\circ)$ och $\\delta=2i-60^\\circ$.",
+            "Högre brytningsindex för blått ger större deviation."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2023-01-13.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "snell",
+            "prism-minimum"
+          ]
+        },
+        {
+          "id": "2023-01-13-8",
+          "date": "2023-01-13",
+          "part": "B",
+          "number": 8,
+          "points": 1,
+          "title": "Fotoelastisk trycksensor",
+          "summary": "Välj kristallängd som gör signalen monoton upp till första intensitetsmaximum.",
+          "methods": [
+            "polarization"
+          ],
+          "hint": "Korsade polarisatorer och halv-vågs retardans vid maxtrycket ger första maximum.",
+          "checkpoint": "Med figurens λ₀=1550 nm blir L≈9,94 mm.",
+          "solution": [
+            "$\\Delta n=kP$ och $\\Delta\\phi=2\\pi kPL/\\lambda_0$.",
+            "Lika komponenter ges av 45° mot huvudaxlarna.",
+            "Första maximum bakom korsad analysator inträffar vid Δφ=π, alltså $L=\\lambda_0/(2kP_{max})$."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2023-01-13.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "retardance",
+            "polarizer"
+          ]
+        }
+      ],
+      "recent": false,
+      "sourceUrl": "https://canvas.kth.se/courses/56416/files/9416102?wrap=1"
+    },
+    {
+      "id": "2023-04-11",
+      "date": "2023-04-11",
+      "file": "sk1115-2023-04-11.pdf",
+      "url": "exams/sk1115-2023-04-11.pdf",
+      "cover": {
+        "durationMinutes": 300,
+        "aids": "Lärobok, formelsamling, alla typer av utskrivet material och räknedosa (även grafräknare). Kommunikation, mobiltelefon och dator förbjudna.",
+        "grading": "Omslagets grundregel: minst 3 av 5 A-poäng. Därutöver B-poäng: D 0,5; C 1,0; B 1,5; A 2,0. Kurs-PM kan dessutom medge poängomräkning mellan delarna; denna anges inte på omslagen.",
+        "aMax": 5,
+        "bMax": 3
+      },
+      "tasks": [
+        {
+          "id": "2023-04-11-1",
+          "date": "2023-04-11",
+          "part": "A",
+          "number": 1,
+          "points": 1,
+          "title": "Spegelladdning vid jordad platta",
+          "summary": "Använd given bildladdning för att få fält vid ledarytan och inducerad ytladdning.",
+          "methods": [
+            "electrostatics"
+          ],
+          "hint": "Vid z=0 tar de tangentiella komponenterna ut varandra. Använd ledarytans randvillkor.",
+          "checkpoint": "Ez=−qa/[2πε₀(x²+y²+a²)³ᐟ²], σ=ε₀Ez<0.",
+          "solution": [
+            "Summera Coulombfälten från +q i z=a och −q i z=−a.",
+            "Sätt z=0 och reducera symmetriskt.",
+            "$\\sigma=\\epsilon_0E_\\perp=-qa/[2\\pi(x^2+y^2+a^2)^{3/2}]$."
+          ],
+          "sourcePage": 1,
+          "url": "exams/sk1115-2023-04-11.pdf#page=1",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "coulomb-vector",
+            "image-charge",
+            "conductor-boundary"
+          ]
+        },
+        {
+          "id": "2023-04-11-2",
+          "date": "2023-04-11",
+          "part": "A",
+          "number": 2,
+          "points": 1,
+          "title": "Teleskoptillsats på kamera",
+          "summary": "Bestäm bildförstoringen hos ett afokalt tvålinssystem framför en kamera.",
+          "methods": [
+            "geometrical-optics"
+          ],
+          "hint": "Avståndet 45 mm är summan av tillsatslinsernas fokallängder.",
+          "checkpoint": "Vinkelförstoring −40/5=−8; fågelbilden blir åtta gånger större och inverterad.",
+          "solution": [
+            "Identifiera normalinställt teleskop: $d=f_1+f_2$.",
+            "$M=-f_1/f_2=-8$.",
+            "För avlägset objekt följer kamerabildens storlek synvinkeln; extra kameradata behövs inte i denna approximation."
+          ],
+          "sourcePage": 1,
+          "url": "exams/sk1115-2023-04-11.pdf#page=1",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "angular-magnification",
+            "optical-chain"
+          ]
+        },
+        {
+          "id": "2023-04-11-3",
+          "date": "2023-04-11",
+          "part": "A",
+          "number": 3,
+          "points": 1,
+          "title": "Vindrutetorkarnas RC-styrning",
+          "summary": "Bestäm ny fördröjning när matningsspänningen ökas men tröskeln ligger fast.",
+          "methods": [
+            "rc"
+          ],
+          "hint": "Beräkna tröskelspänningen från det första driftfallet.",
+          "checkpoint": "τ=2,5 s, tröskel≈4,19 V och ny tid≈1,57 s.",
+          "solution": [
+            "$V_C(t)=V_0(1-e^{-t/RC})$.",
+            "Vid 6 V och 3 s: Vtr≈4,19 V.",
+            "Vid 9 V: $t=-RC\\ln(1-V_{tr}/9)$."
+          ],
+          "sourcePage": 1,
+          "url": "exams/sk1115-2023-04-11.pdf#page=1",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "rc-charge"
+          ]
+        },
+        {
+          "id": "2023-04-11-4",
+          "date": "2023-04-11",
+          "part": "A",
+          "number": 4,
+          "points": 1,
+          "title": "Högtalarkänslighet",
+          "summary": "Beräkna ljudtrycksnivå från akustisk effekt och sfärisk utbredning.",
+          "methods": [
+            "acoustics"
+          ],
+          "hint": "Den akustiska effekten är 15 mW; använd inte den elektriska watten som ljudeffekt.",
+          "checkpoint": "I≈1,19 mW/m², prms≈0,70 Pa och känslighet≈91 dB.",
+          "solution": [
+            "$I=P_{ak}/(4\\pi r^2)$.",
+            "$p_{rms}=\\sqrt{I\\rho c}$; luftimpedans cirka 413 kg/(m²s).",
+            "$L_p=20\\log_{10}(p_{rms}/20\\,\\mu Pa)$."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2023-04-11.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "sound-spreading",
+            "sound-pressure",
+            "sound-db"
+          ]
+        },
+        {
+          "id": "2023-04-11-5",
+          "date": "2023-04-11",
+          "part": "A",
+          "number": 5,
+          "points": 1,
+          "title": "Magnetostriktiv energiskördare",
+          "summary": "Bestäm maximal inducerad spänning när magnetmaterialets permeabilitet varierar sinusformat.",
+          "methods": [
+            "induction"
+          ],
+          "hint": "Flödesarean är plattans tvärsnitt, 4,0 mm × 0,50 mm.",
+          "checkpoint": "εmax≈1,24 V.",
+          "solution": [
+            "Skriv $B=B_0[1+0,4\\sin(2\\pi ft)]$.",
+            "$\\varepsilon=-NA\\,dB/dt$.",
+            "$\\varepsilon_{max}=NA B_0\\cdot0,4\\cdot2\\pi f$ med N=3500."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2023-04-11.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "faraday-sinus"
+          ]
+        },
+        {
+          "id": "2023-04-11-6",
+          "date": "2023-04-11",
+          "part": "B",
+          "number": 6,
+          "points": 1,
+          "title": "Två hål och ett diffraktionsmönster",
+          "summary": "Läs förhållandet mellan hålavstånd och håldiameter samt hålens orientering från mönstret.",
+          "methods": [
+            "diffraction",
+            "interference"
+          ],
+          "hint": "Interferensfransar ligger vinkelrätt mot förbindelselinjen mellan hålen.",
+          "checkpoint": "d/D≈5/1,22≈4,10; hålen ligger ovanför varandra.",
+          "solution": [
+            "Läs i figuren att femte interferensmaximum sammanfaller med första mörka Airyringen.",
+            "$d\\sin\\theta=5\\lambda$ och $D\\sin\\theta=1,22\\lambda$.",
+            "Dividera för att eliminera både θ och λ."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2023-04-11.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "airy-angle",
+            "path-phase"
+          ]
+        },
+        {
+          "id": "2023-04-11-7",
+          "date": "2023-04-11",
+          "part": "B",
+          "number": 7,
+          "points": 1,
+          "title": "Ultraljudets Airyfläck",
+          "summary": "Bestäm frekvens från första diffraktionsminimum i ett bildplan.",
+          "methods": [
+            "diffraction"
+          ],
+          "hint": "Kurvans ±8 cm är första minimum; 60 cm är avståndet till bildplanet.",
+          "checkpoint": "θ≈7,6°, λ≈8,7 mm och f≈40 kHz om c=344 m/s.",
+          "solution": [
+            "$\\theta=\\arctan(y/s^\\prime)$.",
+            "$\\lambda=D\\sin\\theta/1,22$.",
+            "Använd ljudhastigheten i luft för $f=c/\\lambda$; givardiametern är inte den relevanta öppningen här."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2023-04-11.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "airy-angle"
+          ]
+        },
+        {
+          "id": "2023-04-11-8",
+          "date": "2023-04-11",
+          "part": "B",
+          "number": 8,
+          "points": 1,
+          "title": "Koaxialkabelns induktans",
+          "summary": "Integrera magnetiskt flöde mellan koaxialledarna och bestäm självinduktans.",
+          "methods": [
+            "magnetostatics",
+            "induction"
+          ],
+          "hint": "Integrationsytan är en rektangel längs kabeln från innerradie till ytterradie.",
+          "checkpoint": "L=μ₀μrℓ ln(b/a)/(2π)≈2,91 µH.",
+          "solution": [
+            "$B(r)=\\mu_0\\mu_rI/(2\\pi r)$.",
+            "$\\Phi=\\int_a^b B(r)\\ell\\,dr$.",
+            "$L=\\Phi/I$ med a=0,35 mm,b=1,5 mm,ℓ=10 m. Relativ permittivitet påverkar inte detta magnetiska L."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2023-04-11.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "wire-field",
+            "flux-integral",
+            "inductor-definition"
+          ]
+        }
+      ],
+      "recent": false,
+      "sourceUrl": "https://canvas.kth.se/courses/56416/files/9416104?wrap=1"
+    },
+    {
+      "id": "2024-01-12",
+      "date": "2024-01-12",
+      "file": "sk1115-2024-01-12.pdf",
+      "url": "exams/sk1115-2024-01-12.pdf",
+      "cover": {
+        "durationMinutes": 300,
+        "aids": "Lärobok, formelsamling, alla typer av utskrivet material och räknedosa (även grafräknare). Kommunikation, mobiltelefon och dator förbjudna.",
+        "grading": "Omslagets grundregel: minst 3 av 5 A-poäng. Därutöver B-poäng: D 0,5; C 1,0; B 1,5; A 2,0. Kurs-PM kan dessutom medge poängomräkning mellan delarna; denna anges inte på omslagen.",
+        "aMax": 5,
+        "bMax": 3
+      },
+      "tasks": [
+        {
+          "id": "2024-01-12-1",
+          "date": "2024-01-12",
+          "part": "A",
+          "number": 1,
+          "points": 1,
+          "title": "Säker kondensatorurladdning",
+          "summary": "Begränsa resistorns toppeffekt och bestäm tiden till 99,9 procents laddningsminskning.",
+          "methods": [
+            "rc",
+            "dc"
+          ],
+          "hint": "Maximal resistoreffekt uppstår direkt vid inkopplingen.",
+          "checkpoint": "Rmin=810 kΩ och t≈196 s, avrundat 200 s.",
+          "solution": [
+            "$P_0=V_0^2/R$ ger Rmin.",
+            "$q/Q_0=e^{-t/(RC)}=0,001$.",
+            "$t=RC\\ln1000$; källans numeriska insättningsrad har en faktor-10-typografisk miss men slutsvaret 200 s motsvarar 810 kΩ."
+          ],
+          "sourcePage": 1,
+          "url": "exams/sk1115-2024-01-12.pdf#page=1",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "rc-discharge",
+            "resistor-power"
+          ],
+          "annotations": [
+            "Källans lösningsförslag: Insättningsraden för tiden skriver 81·10³ trots föregående R=810 kΩ. Egen granskning (typografisk-numerik): Egen insättning med 810 kΩ ger 195,8 s, förenligt med källans avrundade slutsvar 200 s."
+          ]
+        },
+        {
+          "id": "2024-01-12-2",
+          "date": "2024-01-12",
+          "part": "A",
+          "number": 2,
+          "points": 1,
+          "title": "Nimrudlinsen",
+          "summary": "Bestäm krökningsradie och avbildning med en plankonvex kvartslins.",
+          "methods": [
+            "geometrical-optics"
+          ],
+          "hint": "En yta är plan. Virtuell bild betyder negativt bildavstånd i standardkonventionen.",
+          "checkpoint": "|R|≈6,48 cm; s′≈−8,57 cm och bildhöjd≈1,71 cm, rättvänd och virtuell.",
+          "solution": [
+            "Linsmakarformeln med en plan yta ger $|R|=(n-1)f$.",
+            "$1/s^\\prime=1/f-1/s$.",
+            "$m=-s^\\prime/s$; rita bilden på objektsidan av linsen."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2024-01-12.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "lensmaker",
+            "thin-lens"
+          ]
+        },
+        {
+          "id": "2024-01-12-3",
+          "date": "2024-01-12",
+          "part": "A",
+          "number": 3,
+          "points": 1,
+          "title": "Gauss lag i koaxialkabel",
+          "summary": "Härled radiellt elektriskt fält i ett homogent dielektrikum mellan ledare.",
+          "methods": [
+            "electrostatics"
+          ],
+          "hint": "Välj cylindrisk Gaussyta med samma axel som kabeln.",
+          "checkpoint": "E(r)=λ/(2πε₀εr r), radiellt utåt för λ>0, endast mellan ledarna.",
+          "solution": [
+            "Ändytorna ger inget flöde eftersom E är radiellt.",
+            "Mantelytan ger $E\\cdot2\\pi r\\ell=\\lambda\\ell/(\\epsilon_0\\epsilon_r)$.",
+            "Förkorta ℓ och kontrollera enheten V/m."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2024-01-12.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "gauss-cylinder"
+          ]
+        },
+        {
+          "id": "2024-01-12-4",
+          "date": "2024-01-12",
+          "part": "A",
+          "number": 4,
+          "points": 1,
+          "title": "Fladdermus: tryck och Dopplereko",
+          "summary": "Beräkna tryckamplitud från 100 dB och fart från dubbel Dopplerförskjutning.",
+          "methods": [
+            "acoustics",
+            "doppler"
+          ],
+          "hint": "Trädet tar först emot en förskjuten frekvens; fladdermusen tar sedan emot ekot som rörlig observatör.",
+          "checkpoint": "pmax≈2,86 Pa och v≈30,9 m/s med givna data.",
+          "solution": [
+            "100 dB ger I=0,010 W/m².",
+            "$p_{max}=\\sqrt{2\\rho cI}$.",
+            "För stillastående reflektor: $f_{eko}/f_0=(c+v)/(c-v)$, så $v=c(f_{eko}-f_0)/(f_{eko}+f_0)$."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2024-01-12.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "sound-db",
+            "sound-pressure",
+            "doppler-echo"
+          ]
+        },
+        {
+          "id": "2024-01-12-5",
+          "date": "2024-01-12",
+          "part": "A",
+          "number": 5,
+          "points": 1,
+          "title": "Magnetfält och ledarkraft",
+          "summary": "Bestäm fält från en strömtät cylindrisk ledare och kraft per längd på en parallell ledare.",
+          "methods": [
+            "magnetostatics"
+          ],
+          "hint": "Beräkna totalström Jπa² först och använd sedan högerhandsregeln.",
+          "checkpoint": "I₁≈25,1 A; r=16 mm; B≈0,314 mT. Kraft/längd≈0,314 mN/m, radiellt utåt.",
+          "solution": [
+            "$I_1=J\\pi a^2$, med J=0,5 A/mm² och a=4 mm.",
+            "$B=\\mu_0I_1/(2\\pi r)$ och fältriktning tangent till cirkel.",
+            "Motsatta strömriktningar repellerar: $F/\\ell=I_2B$."
+          ],
+          "sourcePage": 3,
+          "url": "exams/sk1115-2024-01-12.pdf#page=3",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "wire-field",
+            "conductor-force"
+          ]
+        },
+        {
+          "id": "2024-01-12-6",
+          "date": "2024-01-12",
+          "part": "B",
+          "number": 6,
+          "points": 1,
+          "title": "Stretchkänslig resonanssensor",
+          "summary": "Bestäm LC-resonans och hur kapacitansen ändras när plattorna sträcks och avståndet minskar.",
+          "methods": [
+            "ac",
+            "capacitance"
+          ],
+          "hint": "Använd kvot mellan kapacitanser; okänd permittivitet och ursprunglig area försvinner.",
+          "checkpoint": "f₀≈26,4 MHz; Cny/C≈1,335 och Cny≈19,4 pF.",
+          "solution": [
+            "$f_0=1/(2\\pi\\sqrt{LC})$.",
+            "$C\\propto A/d$.",
+            "$C_{ny}/C=(1,100\\cdot1,050)/0,865=1,335$."
+          ],
+          "sourcePage": 4,
+          "url": "exams/sk1115-2024-01-12.pdf#page=4",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "lc-resonance",
+            "plate-capacitance"
+          ]
+        },
+        {
+          "id": "2024-01-12-7",
+          "date": "2024-01-12",
+          "part": "B",
+          "number": 7,
+          "points": 1,
+          "title": "Akustisk interferometer",
+          "summary": "Välj destruktiva interferensfrekvenser i intervallet 2,5–5,0 kHz från rörgeometrin.",
+          "methods": [
+            "interference"
+          ],
+          "hint": "De gemensamma horisontella sträckorna försvinner; vägskillnaden är 2(1,0−0,7) m.",
+          "checkpoint": "ΔL=0,60 m. Frekvenser ≈2550, 3117, 3683, 4250 och 4817 Hz.",
+          "solution": [
+            "För lika startfas kräver destruktiv interferens $\\Delta L=(m+1/2)\\lambda$.",
+            "$f_m=(m+1/2)c/\\Delta L$.",
+            "Välj heltalen m=4,5,6,7,8 så att frekvensen ligger i givna intervallet. Geometrin har kontrollerats visuellt i originalfiguren."
+          ],
+          "sourcePage": 5,
+          "url": "exams/sk1115-2024-01-12.pdf#page=5",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "path-phase"
+          ]
+        },
+        {
+          "id": "2024-01-12-8",
+          "date": "2024-01-12",
+          "part": "B",
+          "number": 8,
+          "points": 1,
+          "title": "Reflektans från betong till luft",
+          "summary": "Skissa s- och p-reflektans med rätt normalvärde, Brewstervinkel och kritisk vinkel.",
+          "methods": [
+            "polarization",
+            "geometrical-optics"
+          ],
+          "hint": "Ljuset går från n=3 till n=1; Brewstervinkeln är liten, inte cirka 72°.",
+          "checkpoint": "R(0)=0,25; θB≈18,4°; θc≈19,5°. Över kritiska vinkeln är båda R=1.",
+          "solution": [
+            "$R(0)=[(n_1-n_2)/(n_1+n_2)]^2$.",
+            "$\\tan\\theta_B=n_2/n_1$ och $\\sin\\theta_c=n_2/n_1$.",
+            "p-kurvan passerar noll vid Brewster; s-kurvan gör det inte. Märk vinkel i grader och reflektans dimensionslös."
+          ],
+          "sourcePage": 5,
+          "url": "exams/sk1115-2024-01-12.pdf#page=5",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "fresnel-reflection",
+            "brewster",
+            "total-reflection"
+          ]
+        }
+      ],
+      "recent": false,
+      "sourceUrl": "https://canvas.kth.se/courses/56416/files/9416201?wrap=1"
+    },
+    {
+      "id": "2024-04-05",
+      "date": "2024-04-05",
+      "file": "sk1115-2024-04-05.pdf",
+      "url": "exams/sk1115-2024-04-05.pdf",
+      "cover": {
+        "durationMinutes": 300,
+        "aids": "Lärobok, formelsamling, alla typer av utskrivet material och räknedosa (även grafräknare). Kommunikation, mobiltelefon och dator förbjudna.",
+        "grading": "Omslagets grundregel: minst 3 av 5 A-poäng. Därutöver B-poäng: D 0,5; C 1,0; B 1,5; A 2,0. Kurs-PM kan dessutom medge poängomräkning mellan delarna; denna anges inte på omslagen.",
+        "aMax": 5,
+        "bMax": 3
+      },
+      "tasks": [
+        {
+          "id": "2024-04-05-1",
+          "date": "2024-04-05",
+          "part": "A",
+          "number": 1,
+          "points": 1,
+          "title": "Ömsesidig induktion mellan ring och spole",
+          "summary": "Beräkna M och spänningens amplitud med en liten spole i centrum av en stor ring.",
+          "methods": [
+            "magnetostatics",
+            "induction"
+          ],
+          "hint": "Den lilla spolens fält kan approximeras homogent eftersom dess radie är mycket mindre.",
+          "checkpoint": "M≈37 nH; εmax≈17,4 µV.",
+          "solution": [
+            "Ringfältet i centrum är $B=\\mu_0I/(2a)$.",
+            "$M=N\\Phi/I=N\\mu_0\\pi r^2/(2a)$.",
+            "$\\varepsilon=-M\\,dI/dt$, så amplituden är M I₀ω."
+          ],
+          "sourcePage": 1,
+          "url": "exams/sk1115-2024-04-05.pdf#page=1",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "loop-field",
+            "mutual-inductance",
+            "faraday-sinus"
+          ]
+        },
+        {
+          "id": "2024-04-05-2",
+          "date": "2024-04-05",
+          "part": "A",
+          "number": 2,
+          "points": 1,
+          "title": "Spänningsdelare och voltmeter",
+          "summary": "Bestäm potentialskillnad mellan två spänningsdelare samt den lilla strömmen genom voltmetern.",
+          "methods": [
+            "dc"
+          ],
+          "hint": "Beräkna varje nodpotential relativt samma referens innan du subtraherar.",
+          "checkpoint": "Vab≈−3,14 V och voltmeterström≈−3,14 nA med angiven polaritet.",
+          "solution": [
+            "$V_a=VR_2/(R_1+R_2)$ och $V_b=VR_4/(R_3+R_4)$.",
+            "Subtrahera Va−Vb enligt instrumentets polaritet.",
+            "$I_m\\approx V_{ab}/R_m$ eftersom 1 GΩ är mycket större än övriga resistanser; se originalfiguren för motståndsvärden."
+          ],
+          "sourcePage": 1,
+          "url": "exams/sk1115-2024-04-05.pdf#page=1",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "kirchhoff",
+            "voltage-divider",
+            "ohm"
+          ]
+        },
+        {
+          "id": "2024-04-05-3",
+          "date": "2024-04-05",
+          "part": "A",
+          "number": 3,
+          "points": 1,
+          "title": "Cellmembran som kondensator",
+          "summary": "Beräkna ytladdningstäthet från spänningsskillnad över ett tunt isolerande membran.",
+          "methods": [
+            "capacitance",
+            "electrostatics"
+          ],
+          "hint": "Membrantjockleken är mycket mindre än cellradien; plattkondensatorapproximationen är relevant.",
+          "checkpoint": "|σ|≈1,86·10⁻⁴ C/m²; insidans laddning negativ, utsidans positiv.",
+          "solution": [
+            "$E\\approx\\Delta V/d$ och $\\sigma=\\epsilon_0\\epsilon_rE$.",
+            "$|\\sigma|=\\epsilon_0\\epsilon_r|\\Delta V|/d$.",
+            "Cellradien försvinner i denna approximation; tecknen följer vilken sida som har lägre potential."
+          ],
+          "sourcePage": 1,
+          "url": "exams/sk1115-2024-04-05.pdf#page=1",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "plate-capacitance",
+            "conductor-boundary"
+          ]
+        },
+        {
+          "id": "2024-04-05-4",
+          "date": "2024-04-05",
+          "part": "A",
+          "number": 4,
+          "points": 1,
+          "title": "Decibel till amplitudkvot",
+          "summary": "Översätt 14 dB intensitetsnivåskillnad till kvot mellan svängningsamplituder vid samma frekvens.",
+          "methods": [
+            "acoustics"
+          ],
+          "hint": "Intensiteten är proportionell mot amplituden i kvadrat.",
+          "checkpoint": "Amplitudkvoten≈5,01. Ökning från svagt till starkt ljud≈401 %, minskning i andra riktningen≈80 %.",
+          "solution": [
+            "$I_2/I_1=10^{14/10}$.",
+            "$s_2/s_1=\\sqrt{I_2/I_1}=10^{14/20}$.",
+            "Ange referens för procentuell skillnad; kvoten 5 betyder inte en ökning med 500 %."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2024-04-05.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "sound-db",
+            "amplitude-intensity"
+          ]
+        },
+        {
+          "id": "2024-04-05-5",
+          "date": "2024-04-05",
+          "part": "A",
+          "number": 5,
+          "points": 1,
+          "title": "Rätta en antireflexberäkning",
+          "summary": "Avgör hur rätt skikttjocklek förändras när ordningen på brytningsindex korrigeras.",
+          "methods": [
+            "thin-film"
+          ],
+          "hint": "Räkna reflektionsfasernas π-skift innan du väljer interferensvillkor.",
+          "checkpoint": "Rätt tunnaste tjocklek är 99 nm, hälften av den uppgivna felaktiga.",
+          "solution": [
+            "Felaktig indexordning ger ett reflektionsskift och tunnaste icke-nolltjocklek $d_{fel}=\\lambda/(2n_f)$.",
+            "Rätt ordning ger två reflektionsskift som tar ut varandra relativt.",
+            "Antireflex kräver då $d=\\lambda/(4n_f)=d_{fel}/2$."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2024-04-05.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "thinfilm-phase"
+          ]
+        },
+        {
+          "id": "2024-04-05-6",
+          "date": "2024-04-05",
+          "part": "B",
+          "number": 6,
+          "points": 1,
+          "title": "Lupp för närsynt öga",
+          "summary": "Justera objektavståndet så att bilden hamnar i en närsynt persons fjärrpunkt.",
+          "methods": [
+            "geometrical-optics"
+          ],
+          "hint": "Fjärrpunkten är 1/4 m framför ögat. Korrigera för 15 mm mellan lupp och öga.",
+          "checkpoint": "f=50 mm, s′=−235 mm och nytt objektavstånd≈41,2 mm.",
+          "solution": [
+            "Normalförstoringen 5 ger $f=250/5=50$ mm.",
+            "Den önskade virtuella bilden ligger 235 mm framför luppen.",
+            "Lös $1/s+1/s^\\prime=1/f$ med s′ negativt."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2024-04-05.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "thin-lens",
+            "angular-magnification"
+          ]
+        },
+        {
+          "id": "2024-04-05-7",
+          "date": "2024-04-05",
+          "part": "B",
+          "number": 7,
+          "points": 1,
+          "title": "LHC-magnetens kablar och kraft",
+          "summary": "Uppskatta antal långa ledare för givet fält och repulsiv kraft mellan lindningspaket.",
+          "methods": [
+            "magnetostatics"
+          ],
+          "hint": "Fältbidragen från båda sidor adderas i mitten; paketens inbördes avstånd är 90 mm.",
+          "checkpoint": "Cirka 160 kablar totalt, 80 per sida; ström≈944 kA per paket och kraft/längd≈2,0 MN/m utåt.",
+          "solution": [
+            "Varje kabel ger $B=\\mu_0I/(2\\pi r)\\approx0,0524$ T.",
+            "Antal≈8,33/0,0524.",
+            "$F/\\ell=\\mu_0I_1I_2/(2\\pi d)$ med d=90 mm; geometrin är en uttrycklig grov approximation."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2024-04-05.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "wire-field",
+            "conductor-force"
+          ]
+        },
+        {
+          "id": "2024-04-05-8",
+          "date": "2024-04-05",
+          "part": "B",
+          "number": 8,
+          "points": 1,
+          "title": "Fiolsträng och halvtonsteg",
+          "summary": "Bestäm frekvensförändring när en strängs vibrerande längd kortas.",
+          "methods": [
+            "standing-waves"
+          ],
+          "hint": "Våghastigheten på strängen ändras inte om spänning och massa per längd behålls.",
+          "checkpoint": "f₂/f₁=32,5/27,3≈1,1905; cirka tre halvtonsteg uppåt.",
+          "solution": [
+            "Grundtonen uppfyller $f=v/(2L)$.",
+            "Frekvenskvoten blir L₁/L₂.",
+            "Lös $2^{x/12}=f_2/f_1$: $x=12\\log_2(L_1/L_2)\\approx3,02$."
+          ],
+          "sourcePage": 3,
+          "url": "exams/sk1115-2024-04-05.pdf#page=3",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "string-modes",
+            "frequency-ratio"
+          ]
+        }
+      ],
+      "recent": false,
+      "sourceUrl": "https://canvas.kth.se/courses/56416/files/9416444?wrap=1"
+    },
+    {
+      "id": "2025-01-11",
+      "date": "2025-01-11",
+      "file": "sk1115-2025-01-11.pdf",
+      "url": "exams/sk1115-2025-01-11.pdf",
+      "cover": {
+        "durationMinutes": 300,
+        "aids": "Lärobok, formelsamling, alla typer av utskrivet material och räknedosa (även grafräknare). Kommunikation, mobiltelefon och dator förbjudna.",
+        "grading": "Omslagets grundregel: minst 3 av 5 A-poäng. Därutöver B-poäng: D 0,5; C 1,0; B 1,5; A 2,0. Kurs-PM kan dessutom medge poängomräkning mellan delarna; denna anges inte på omslagen.",
+        "aMax": 5,
+        "bMax": 3
+      },
+      "tasks": [
+        {
+          "id": "2025-01-11-1",
+          "date": "2025-01-11",
+          "part": "A",
+          "number": 1,
+          "points": 1,
+          "title": "Kabelns högsta längd",
+          "summary": "Bestäm största kabellängd med tillåtet spänningsfall och resistivitet.",
+          "methods": [
+            "dc"
+          ],
+          "hint": "Strömmen går både till sirenen och tillbaka: den resistiva längden är dubbla kabelsträckan.",
+          "checkpoint": "Rmax=187,5 Ω och kabelsträckan≈763 m.",
+          "solution": [
+            "$R_{max}=(12-9)/0,016$.",
+            "$R=\\rho(2\\ell)/A$.",
+            "$\\ell=A\\Delta V/(2\\rho I)$; 0,14 mm²=0,14·10⁻⁶ m²."
+          ],
+          "sourcePage": 1,
+          "url": "exams/sk1115-2025-01-11.pdf#page=1",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "resistivity",
+            "ohm"
+          ]
+        },
+        {
+          "id": "2025-01-11-2",
+          "date": "2025-01-11",
+          "part": "A",
+          "number": 2,
+          "points": 1,
+          "title": "Gittervinklar och möjlig ordning",
+          "summary": "Bestäm första ordningens diffraktion och gränsvåglängd för andra ordningen.",
+          "methods": [
+            "diffraction"
+          ],
+          "hint": "1000 linjer/mm motsvarar d=1 µm; sin θ kan högst vara ett.",
+          "checkpoint": "Vinklar≈26,7° och 36,9°; andra ordningens längsta våglängd=500 nm.",
+          "solution": [
+            "$d\\sin\\theta=m\\lambda$.",
+            "Sätt m=1 för 450 respektive 600 nm.",
+            "För m=2 gäller λ≤d/2; 500 nm är den matematiska gränsen vid 90°."
+          ],
+          "sourcePage": 1,
+          "url": "exams/sk1115-2025-01-11.pdf#page=1",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "grating"
+          ]
+        },
+        {
+          "id": "2025-01-11-3",
+          "date": "2025-01-11",
+          "part": "A",
+          "number": 3,
+          "points": 1,
+          "title": "Laddad tunn kopparskiva",
+          "summary": "Uppskatta elektriskt fält nära centrum av en tunn laddad plåt.",
+          "methods": [
+            "electrostatics"
+          ],
+          "hint": "Ange den plana, jämnt fördelade skivmodell som lösningsförslaget använder.",
+          "checkpoint": "I källans plana approximation E≈Q/(2πε₀r²)≈1,4·10⁵ V/m, utåt från ytan.",
+          "solution": [
+            "Symmetrin ger fält vinkelrätt mot plåten.",
+            "Källans approximation använder $E=\\sigma/(2\\epsilon_0)$ med σ=Q/(πr²).",
+            "Observera modellvillkoret: en ändlig ideal ledarskiva har ojämn ytladdning; uttrycket är en approximation enligt tentans lösningsförslag."
+          ],
+          "sourcePage": 1,
+          "url": "exams/sk1115-2025-01-11.pdf#page=1",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "plate-field"
+          ]
+        },
+        {
+          "id": "2025-01-11-4",
+          "date": "2025-01-11",
+          "part": "A",
+          "number": 4,
+          "points": 1,
+          "title": "Interferens från två högtalare",
+          "summary": "Beräkna fas och total intensitet före och efter en sidoförflyttning.",
+          "methods": [
+            "acoustics",
+            "interference"
+          ],
+          "hint": "Bevara amplitudernas avståndsberoende; de två avstånden är inte lika efter förflyttning.",
+          "checkpoint": "I mitten konstruktivt, Itot≈4,44·10⁻⁴ W/m². Efter förflyttning Δφ≈0,9600π och egen beräkning Itot≈3,00·10⁻⁶ W/m²; se not om fasavrundning i källan.",
+          "solution": [
+            "$\\lambda=c/f=0,686$ m och $\\Delta\\phi=2\\pi\\Delta r/\\lambda$.",
+            "Mittens höjd från högtalarnas linje är $\\sqrt{3^2-1^2}=\\sqrt8$ m.",
+            "Efter 0,5 m åt sidan: r₁=√10,25,r₂=√8,25. Summera $I_1+I_2+2\\sqrt{I_1I_2}\\cos\\Delta\\phi$, där $I_i=10^{-3}/r_i^2$."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2025-01-11.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "path-phase",
+            "intensity-interference",
+            "sound-db",
+            "sound-spreading"
+          ],
+          "annotations": [
+            "Källans lösningsförslag: Källan avrundar fasskillnaden till π och anger Itot≈1,3·10⁻⁶ W/m². Egen granskning (egen-faskontroll): Exakt med uppgiftens 343 m/s, 500 Hz och angivna avstånd blir Δφ≈0,9600π och Itot≈3,00·10⁻⁶ W/m². Nära utsläckning är svaret känsligt för fasavrundning; behåll extra siffror."
+          ]
+        },
+        {
+          "id": "2025-01-11-5",
+          "date": "2025-01-11",
+          "part": "A",
+          "number": 5,
+          "points": 1,
+          "title": "Seriekopplade induktanser",
+          "summary": "Härled ersättningsinduktans och ange när den enkla summan gäller.",
+          "methods": [
+            "induction"
+          ],
+          "hint": "Samma ström går genom spolarna men magnetisk koppling kan skapa extra inducerad spänning.",
+          "checkpoint": "L=L₁+L₂ om ömsesidig induktans kan försummas; annars L=L₁+L₂±2M.",
+          "solution": [
+            "Använd $\\varepsilon_i=-L_i\\,di/dt$.",
+            "Kirchhoffs spänningslag ger $\\varepsilon_{tot}=-(L_1+L_2)di/dt$.",
+            "Förutsätt linjära spolar och försumbar inbördes koppling. Med koppling tillkommer ±2M beroende på lindningsriktning."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2025-01-11.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "inductor-series",
+            "mutual-inductance"
+          ]
+        },
+        {
+          "id": "2025-01-11-6",
+          "date": "2025-01-11",
+          "part": "B",
+          "number": 6,
+          "points": 1,
+          "title": "Magnetfält från brett ledarband",
+          "summary": "Integrera bidrag från tunna parallella ledare och jämför med en mittlinjemodell.",
+          "methods": [
+            "magnetostatics"
+          ],
+          "hint": "Fördela strömmen jämnt över bredden; varje delström ger ett 1/r-bidrag.",
+          "checkpoint": "B≈0,275 µT mot mittlinjens 0,250 µT; mittlinjeapproximationen underskattar med cirka 9 % relativt exakta bandmodellen.",
+          "solution": [
+            "Med halvbredd a och observationsavstånd x₀: $dI=I\\,dx/(2a)$.",
+            "$B=\\mu_0I\\ln[(x_0+a)/(x_0-a)]/(4\\pi a)$.",
+            "Sätt a=2 mm,x₀=4 mm och jämför med $\\mu_0I/(2\\pi x_0)$; ange vilken modell procentskillnaden relateras till."
+          ],
+          "sourcePage": 3,
+          "url": "exams/sk1115-2025-01-11.pdf#page=3",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "wire-field",
+            "field-integral"
+          ]
+        },
+        {
+          "id": "2025-01-11-7",
+          "date": "2025-01-11",
+          "part": "B",
+          "number": 7,
+          "points": 1,
+          "title": "Skenbart vattendjup",
+          "summary": "Bestäm myntets virtuella bild genom plan vatten–luft-yta.",
+          "methods": [
+            "geometrical-optics"
+          ],
+          "hint": "Använd gränsytans avbildningsformel med oändlig krökningsradie.",
+          "checkpoint": "Skenbart djup≈7,52 cm; myntet verkar cirka 2,48 cm närmare ytan.",
+          "solution": [
+            "$n_a/s+n_b/s^\\prime=(n_b-n_a)/R$.",
+            "Med R→∞: $s^\\prime=-(n_b/n_a)s$.",
+            "Minustecknet betyder virtuell bild på vattensidan; ange också skillnaden mot det verkliga djupet."
+          ],
+          "sourcePage": 3,
+          "url": "exams/sk1115-2025-01-11.pdf#page=3",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "spherical-refraction"
+          ]
+        },
+        {
+          "id": "2025-01-11-8",
+          "date": "2025-01-11",
+          "part": "B",
+          "number": 8,
+          "points": 1,
+          "title": "Kvartsvågsplatta",
+          "summary": "Bestäm ljusintensitet efter polarisator och tunnaste dubbelbrytande platta för cirkulär polarisation.",
+          "methods": [
+            "polarization"
+          ],
+          "hint": "Lika y- och z-komponenter kräver 45° linjär polarisation; deras fasskillnad ska bli π/2.",
+          "checkpoint": "I=I₀/2 och tunnaste d=λ₀/(4Δn)≈791 nm.",
+          "solution": [
+            "Opolariserat ljus förlorar hälften av intensiteten i ideal linjärpolarisator.",
+            "$\\Delta\\phi=2\\pi\\Delta nd/\\lambda_0$.",
+            "Sätt Δφ=π/2 och Δn=0,20. Lika komponentamplituder krävs också för cirkulär polarisation."
+          ],
+          "sourcePage": 3,
+          "url": "exams/sk1115-2025-01-11.pdf#page=3",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "polarizer",
+            "retardance"
+          ]
+        }
+      ],
+      "recent": false,
+      "sourceUrl": "https://canvas.kth.se/courses/56416/files/9416464?wrap=1"
+    },
+    {
+      "id": "2025-04-25",
+      "date": "2025-04-25",
+      "file": "sk1115-2025-04-25.pdf",
+      "url": "exams/sk1115-2025-04-25.pdf",
+      "cover": {
+        "durationMinutes": 300,
+        "aids": "Lärobok, formelsamling, alla typer av utskrivet material och räknedosa (även grafräknare). Kommunikation, mobiltelefon och dator förbjudna.",
+        "grading": "Omslagets grundregel: minst 3 av 5 A-poäng. Därutöver B-poäng: D 0,5; C 1,0; B 1,5; A 2,0. Kurs-PM kan dessutom medge poängomräkning mellan delarna; denna anges inte på omslagen.",
+        "aMax": 5,
+        "bMax": 3
+      },
+      "tasks": [
+        {
+          "id": "2025-04-25-1",
+          "date": "2025-04-25",
+          "part": "A",
+          "number": 1,
+          "points": 1,
+          "title": "Bygg rätt kapacitans",
+          "summary": "Kombinera identiska 3 µF-kondensatorer till 4 µF.",
+          "methods": [
+            "capacitance"
+          ],
+          "hint": "En direkt parallellgren kan ge 3 µF; bygg den återstående 1 µF-grenen som serie.",
+          "checkpoint": "Fyra kondensatorer räcker: en parallellt med tre i serie.",
+          "solution": [
+            "Tre i serie ger $C_s=C/3=1$ µF.",
+            "Parallellkoppla denna gren med en 3 µF-kondensator.",
+            "Totalt $C_{tot}=3+1=4$ µF; rita båda grenarna."
+          ],
+          "sourcePage": 1,
+          "url": "exams/sk1115-2025-04-25.pdf#page=1",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "capacitor-network"
+          ]
+        },
+        {
+          "id": "2025-04-25-2",
+          "date": "2025-04-25",
+          "part": "A",
+          "number": 2,
+          "points": 1,
+          "title": "Fladdermusens Dopplereko",
+          "summary": "Översätt ljudnivå till tryck och beräkna flygfart från ett eko med högre frekvens.",
+          "methods": [
+            "acoustics",
+            "doppler"
+          ],
+          "hint": "Det är dubbel Dopplereffekt eftersom samma djur både sänder och tar emot det reflekterade ljudet.",
+          "checkpoint": "pmax≈2,86 Pa; v≈30,9 m/s.",
+          "solution": [
+            "100 dB ger I=0,010 W/m².",
+            "$p_{max}=\\sqrt{2\\rho cI}$.",
+            "$f_{eko}/f_0=(c+v)/(c-v)$ ger $v=340(60-50)/(60+50)$ m/s."
+          ],
+          "sourcePage": 1,
+          "url": "exams/sk1115-2025-04-25.pdf#page=1",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "sound-db",
+            "sound-pressure",
+            "doppler-echo"
+          ]
+        },
+        {
+          "id": "2025-04-25-3",
+          "date": "2025-04-25",
+          "part": "A",
+          "number": 3,
+          "points": 1,
+          "title": "Inducerad spänning från strömgraf",
+          "summary": "Derivera en styckvis linjär strömkurva för två kopplade spolar.",
+          "methods": [
+            "induction"
+          ],
+          "hint": "Varje rakt segment ger konstant di/dt; en horisontell del ger nollspänning.",
+          "checkpoint": "Intervall 0–2,2–5,5–8,8–10,10–12,12–15 s ger 0,−4,0,0,+1,0,+5,0,0 mV.",
+          "solution": [
+            "Använd $\\varepsilon_2=-M\\,di_1/dt$ med M=0,40 mH.",
+            "Läs ΔI/Δt separat för varje segment från originalgrafen.",
+            "Rita en trappfunktion och ange teckenkonvention; strömmens hörn ger diskontinuiteter i modellen."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2025-04-25.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "mutual-inductance",
+            "graph-derivative"
+          ]
+        },
+        {
+          "id": "2025-04-25-4",
+          "date": "2025-04-25",
+          "part": "A",
+          "number": 4,
+          "points": 1,
+          "title": "Svävande laddad vattendroppe",
+          "summary": "Bestäm plattspänning från kraftjämvikt mellan elektrisk kraft och tyngdkraft.",
+          "methods": [
+            "electrostatics"
+          ],
+          "hint": "Positiv laddning behöver ett uppåtriktat E-fält.",
+          "checkpoint": "U≈981 V; undre plattan har högre potential.",
+          "solution": [
+            "$qE=mg$ och $E=U/d$.",
+            "$U=mgd/q$ med m=8,0·10⁻⁶ kg,d=0,050 m,q=4,0·10⁻⁹ C.",
+            "Kontrollera E-riktningen och att mg/q har enheten N/C."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2025-04-25.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "electric-force",
+            "plate-field"
+          ]
+        },
+        {
+          "id": "2025-04-25-5",
+          "date": "2025-04-25",
+          "part": "A",
+          "number": 5,
+          "points": 1,
+          "title": "Upplös två lanternor",
+          "summary": "Jämför lanternornas vinkelavstånd med ögats Rayleighgräns.",
+          "methods": [
+            "diffraction"
+          ],
+          "hint": "Använd pupillens diameter i 1,22λ/D och lanternornas separation delat med avståndet.",
+          "checkpoint": "Vinkelavstånd≈7,0·10⁻⁴ rad > gränsen≈2,24·10⁻⁴ rad; de kan upplösas i den givna idealmodellen.",
+          "solution": [
+            "$\\theta_{sep}\\approx1,4/2000$.",
+            "$\\theta_R\\approx1,22\\lambda/D$ med λ=550 nm,D=3,0 mm.",
+            "Jämför vinklarna i samma enhet. Verklig syn kan även begränsas av kontrast och andra faktorer."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2025-04-25.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "rayleigh"
+          ]
+        },
+        {
+          "id": "2025-04-25-6",
+          "date": "2025-04-25",
+          "part": "B",
+          "number": 6,
+          "points": 1,
+          "title": "Vektormagnet",
+          "summary": "Kombinera ett solenoidfält med två tvärställda cirkulära spolfält för önskad liten vridvinkel.",
+          "methods": [
+            "magnetostatics"
+          ],
+          "hint": "Det tvärgående totalfältet är Bs tan θ; varje mindre spole ger hälften.",
+          "checkpoint": "Bs≈2,513 T, Bt≈21,93 mT. Egen kontroll ger I≈0,545 A med uppgiftens data; se separat granskningsnot.",
+          "solution": [
+            "$B_s=\\mu_0N_sI_s/\\ell$.",
+            "$B_t=B_s\\tan0,50^\\circ$. Två lika slingor ger $B_t=N_t\\mu_0I_ta^2/(d^2+a^2)^{3/2}$.",
+            "Lös för Iₜ med a=0,025 m,d=0,010 m,Nt=1000. Källans slutvärde 54,4 mA avviker från denna omräkning."
+          ],
+          "sourcePage": 3,
+          "url": "exams/sk1115-2025-04-25.pdf#page=3",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "solenoid-field",
+            "loop-field",
+            "vector-superposition"
+          ],
+          "annotations": [
+            "Källans lösningsförslag: Lösningsförslaget anger 54,4 mA. Egen granskning (egen-omräkning): Med uppgiftens Bs=μ₀·8000·75/0,300, Bt=Bs tan(0,50°), a=0,025 m,d=0,010 m och Nt=1000 ger två spolar It=Bt(d²+a²)^(3/2)/(Nt μ₀a²)≈0,545 A. Källans enskilda slingformel saknar även faktorn 1/2, medan slutformeln för två slingor har rätt form. Behandla egen omräkning separat från källans angivna facit."
+          ]
+        },
+        {
+          "id": "2025-04-25-7",
+          "date": "2025-04-25",
+          "part": "B",
+          "number": 7,
+          "points": 1,
+          "title": "Dielektrisk flerskiktsspegel",
+          "summary": "Välj tunnaste kvartsvågsskikt i ett växelvis hög- och lågindexmaterial för 620 nm.",
+          "methods": [
+            "thin-film"
+          ],
+          "hint": "Reflektionsfas och optisk dubbelgång ger kvartsvågslager vid normalinfall.",
+          "checkpoint": "För uppgiftens λ=620 nm: dA≈86,1 nm,dB≈101,3 nm. Lösningsförslaget använder i stället 550 nm.",
+          "solution": [
+            "Intilliggande reflekterade bidrag ska ligga i fas.",
+            "Minsta lager är $d_A=\\lambda_0/(4n_A)$ och $d_B=\\lambda_0/(4n_B)$.",
+            "Använd λ₀=620 nm från uppgiftstexten, nA=1,80,nB=1,53. Se granskningsnoten om våglängdsskillnaden i källan."
+          ],
+          "sourcePage": 3,
+          "url": "exams/sk1115-2025-04-25.pdf#page=3",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "thinfilm-phase"
+          ],
+          "annotations": [
+            "Källans lösningsförslag: Uppgiften anger 620 nm men lösningens insättning använder 550 nm och ger 76,4 respektive 89,9 nm. Egen granskning (olika-våglängder-i-källa): Kvartsvågsformeln med uppgiftens 620 nm ger 86,1 respektive 101,3 nm. Båda sidorna har lästs visuellt."
+          ]
+        },
+        {
+          "id": "2025-04-25-8",
+          "date": "2025-04-25",
+          "part": "B",
+          "number": 8,
+          "points": 1,
+          "title": "Två linser med virtuellt mellanobjekt",
+          "summary": "Följ avbildningen genom positiv lins följd av negativ lins innan första bilden bildats.",
+          "methods": [
+            "geometrical-optics"
+          ],
+          "hint": "Mellanbilden ligger bortom andra linsen och blir därför ett virtuellt objekt för lins 2.",
+          "checkpoint": "Egen kontroll: mellanbild 80 mm efter lins 1 och −10 mm hög; slutbild 40 mm efter lins 2 och −20 mm hög.",
+          "solution": [
+            "För lins 1: $s_1=80,f_1=40$ mm ger $s_1^\\prime=80$ mm och m₁=−1.",
+            "För lins 2: $s_2=60-80=-20$ mm och f₂=−40 mm.",
+            "$1/s_2^\\prime=1/f_2-1/s_2=1/40$, alltså s₂′=40 mm,m₂=2. Se separat granskningsnot: källans slutbild avviker."
+          ],
+          "sourcePage": 3,
+          "url": "exams/sk1115-2025-04-25.pdf#page=3",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "thin-lens",
+            "optical-chain"
+          ],
+          "annotations": [
+            "Källans lösningsförslag: Lösningen anger slutbild 20 mm efter lins 2 och bildstorlek 10 mm. Egen granskning (egen-avbildningskontroll): Med angivna f1=40 mm,s1=80 mm,d=60 mm,f2=−40 mm blir s1′=80 mm,m1=−1,s2=−20 mm,s2′=40 mm,m2=2. Total förstoring −2 och slutbildshöjd −20 mm. Egen kontroll är separat från källans slutsvar."
+          ]
+        }
+      ],
+      "recent": false,
+      "sourceUrl": "https://canvas.kth.se/courses/56416/files/9416489?wrap=1"
+    },
+    {
+      "id": "2026-01-09",
+      "date": "2026-01-09",
+      "file": "sk1115-2026-01-09.pdf",
+      "url": "exams/sk1115-2026-01-09.pdf",
+      "cover": {
+        "durationMinutes": 300,
+        "aids": "Lärobok, formelsamling, alla typer av utskrivet material och räknedosa (även grafräknare). Kommunikation, mobiltelefon och dator förbjudna.",
+        "grading": "Omslagets grundregel: minst 3 av 5 A-poäng. Därutöver B-poäng: D 0,5; C 1,0; B 1,5; A 2,0. Kurs-PM kan dessutom medge poängomräkning mellan delarna; denna anges inte på omslagen.",
+        "aMax": 5,
+        "bMax": 3
+      },
+      "tasks": [
+        {
+          "id": "2026-01-09-1",
+          "date": "2026-01-09",
+          "part": "A",
+          "number": 1,
+          "points": 1,
+          "title": "Gnista genom luft",
+          "summary": "Uppskatta urladdningsavstånd från potentialskillnad och luftens dielektriska styrka.",
+          "methods": [
+            "electrostatics"
+          ],
+          "hint": "Välj tabellens dielektriska styrka, inte permittiviteten. Ange en planfältsapproximation.",
+          "checkpoint": "d≈4000/(3·10⁶) m≈1,33 mm.",
+          "solution": [
+            "Anta ungefär homogent fält mellan finger och jordad yta.",
+            "Vid genombrott är $E\\approx E_{krit}=3,0$ MV/m.",
+            "$d=V/E_{krit}$; verklig fingergeometri kan förstärka fältet lokalt."
+          ],
+          "sourcePage": 1,
+          "url": "exams/sk1115-2026-01-09.pdf#page=1",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "dielectric-breakdown",
+            "plate-field"
+          ]
+        },
+        {
+          "id": "2026-01-09-2",
+          "date": "2026-01-09",
+          "part": "A",
+          "number": 2,
+          "points": 1,
+          "title": "Doppler: annalkande och bortkörande fordon",
+          "summary": "Bestäm både fordonets hastighet och utsända frekvens från två uppmätta frekvenser.",
+          "methods": [
+            "doppler"
+          ],
+          "hint": "Samma källfrekvens i båda fallen; skriv två ekvationer innan du löser.",
+          "checkpoint": "Med c=340 m/s: v≈23,7 m/s≈85,4 km/h och fs≈827 Hz.",
+          "solution": [
+            "$f_{mot}=f_sc/(c-v)$ och $f_{fran}=f_sc/(c+v)$.",
+            "Dividera eller eliminera fs: $v=c(f_{mot}-f_{fran})/(f_{mot}+f_{fran})$.",
+            "$f_s=2f_{mot}f_{fran}/(f_{mot}+f_{fran})$."
+          ],
+          "sourcePage": 1,
+          "url": "exams/sk1115-2026-01-09.pdf#page=1",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "doppler-moving-source"
+          ]
+        },
+        {
+          "id": "2026-01-09-3",
+          "date": "2026-01-09",
+          "part": "A",
+          "number": 3,
+          "points": 1,
+          "title": "5G-våglängd och LC-produkt",
+          "summary": "Bestäm LC-produkt för en krets som resonerar vid given radiovåglängd.",
+          "methods": [
+            "ac",
+            "em-waves"
+          ],
+          "hint": "Hz och rad/s skiljer med 2π; produkten LC har enheten s².",
+          "checkpoint": "LC≈1,99·10⁻²¹ s².",
+          "solution": [
+            "$f=c/\\lambda$ med λ=0,0840 m.",
+            "$\\omega=2\\pi f$ och $LC=1/\\omega^2$.",
+            "Kombinera $LC=[\\lambda/(2\\pi c)]^2$."
+          ],
+          "sourcePage": 1,
+          "url": "exams/sk1115-2026-01-09.pdf#page=1",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "lc-resonance",
+            "em-frequency"
+          ]
+        },
+        {
+          "id": "2026-01-09-4",
+          "date": "2026-01-09",
+          "part": "A",
+          "number": 4,
+          "points": 1,
+          "title": "Totalreflektion som refraktometer",
+          "summary": "Bestäm vätskans brytningsindex genom två kritiska vinklar i en glashalvsfär.",
+          "methods": [
+            "geometrical-optics"
+          ],
+          "hint": "Figurvinklarna mäts mot ytan; kritisk infallsvinkel ska mätas mot normalen.",
+          "checkpoint": "Glasindex≈1,52; vätskeindex≈1,41.",
+          "solution": [
+            "För luftfallet är θc=90°−48,9°=41,1°.",
+            "$n_g=1/\\sin\\theta_c$.",
+            "För vätskan θc=68° och $n_v=n_g\\sin68^\\circ$. Inträdet i sfärytan är vinkelrätt och ger ingen brytning."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2026-01-09.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "total-reflection",
+            "snell"
+          ]
+        },
+        {
+          "id": "2026-01-09-5",
+          "date": "2026-01-09",
+          "part": "A",
+          "number": 5,
+          "points": 1,
+          "title": "Frekvensgräns för inducerad spänning",
+          "summary": "Beräkna solenoidinduktans och högsta frekvens för en given strömamplitud och spänningsgräns.",
+          "methods": [
+            "induction"
+          ],
+          "hint": "Strömderivatans amplitud är 2πfI₀. Blanda inte ihop spolens längd och induktansen.",
+          "checkpoint": "L≈56,8 mH och fmax≈1,40 kHz.",
+          "solution": [
+            "$L=\\mu_0N^2\\pi r^2/\\ell$.",
+            "$\\varepsilon_0=L\\,2\\pi fI_0$.",
+            "Lös $f_{max}=\\varepsilon_{max}/(2\\pi LI_0)$; alla storheter är amplituder."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2026-01-09.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "solenoid-inductance",
+            "faraday-sinus"
+          ]
+        },
+        {
+          "id": "2026-01-09-6",
+          "date": "2026-01-09",
+          "part": "B",
+          "number": 6,
+          "points": 1,
+          "title": "Retroreflekterande glaskula",
+          "summary": "Välj kulans brytningsindex så att parallella strålar fokuseras vid den reflekterande baksidan.",
+          "methods": [
+            "geometrical-optics"
+          ],
+          "hint": "Första sfäriska gränsytan ska skapa en bild på avstånd 2R från främre ytan.",
+          "checkpoint": "I paraxial gränsytemodell behövs n=2 i luft.",
+          "solution": [
+            "Använd $n_1/s+n_2/s^\\prime=(n_2-n_1)/R$.",
+            "Parallellt infall ger s→∞ och fokus vid s′=2R.",
+            "$n/(2R)=(n-1)/R$ ger n=2. Den reflekterade strålen följer då tillbaka samma optiska väg. Egen härledning; numeriskt facit saknas i PDF."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2026-01-09.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "spherical-refraction"
+          ]
+        },
+        {
+          "id": "2026-01-09-7",
+          "date": "2026-01-09",
+          "part": "B",
+          "number": 7,
+          "points": 1,
+          "title": "Resistans mellan kubhörn",
+          "summary": "Förenkla ett nät av tolv identiska resistorer med symmetri och serie/parallellkoppling.",
+          "methods": [
+            "dc"
+          ],
+          "hint": "Kortslut tänkta noder med samma potential efter symmetriargument, inte efter enbart geometrisk närhet.",
+          "checkpoint": "Rers=7R/12≈5,83 Ω för två närliggande hörn.",
+          "solution": [
+            "Identifiera de två nodparen med samma potential enligt kubens symmetri kring terminalerna.",
+            "Reducera mellanblocket till $2R/5$; hela omvägen har $R/2+2R/5+R/2=7R/5$.",
+            "Den ligger parallellt med den direkta kanten R, vilket ger 7R/12."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2026-01-09.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "resistor-network",
+            "symmetry-nodes"
+          ]
+        },
+        {
+          "id": "2026-01-09-8",
+          "date": "2026-01-09",
+          "part": "B",
+          "number": 8,
+          "points": 1,
+          "title": "Reflekterad intensitet från tunt skikt",
+          "summary": "Kombinera Fresnelreflektioner, transmission och fasskillnad för två reflekterade ljusbidrag.",
+          "methods": [
+            "thin-film",
+            "interference"
+          ],
+          "hint": "De reflekterade strålarnas intensiteter är olika; den andra passerar första gränsytan två gånger.",
+          "checkpoint": "Källans tvåstrålemodell ger Iref≈0,257 I₀ med Δφ=4πnd/λ₀+π.",
+          "solution": [
+            "$R_1=[(n_f-1)/(n_f+1)]^2$, $R_2=[(n_s-n_f)/(n_s+n_f)]^2$.",
+            "$I_1=R_1I_0$ och $I_2=(1-R_1)^2R_2I_0$.",
+            "$I_{ref}=I_1+I_2+2\\sqrt{I_1I_2}\\cos\\Delta\\phi$. Modellen försummar upprepade interna reflexioner och antar förlustfritt skikt."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2026-01-09.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "fresnel-reflection",
+            "thinfilm-intensity",
+            "intensity-interference"
+          ]
+        }
+      ],
+      "officialUrl": "https://canvas.kth.se/courses/56416/files/10003205?wrap=1",
+      "recent": true,
+      "sourceUrl": "https://canvas.kth.se/courses/56416/files/10003205?wrap=1"
+    },
+    {
+      "id": "2026-04-10",
+      "date": "2026-04-10",
+      "file": "sk1115-2026-04-10.pdf",
+      "url": "exams/sk1115-2026-04-10.pdf",
+      "cover": {
+        "durationMinutes": 300,
+        "aids": "Lärobok, formelsamling, alla typer av utskrivet material och räknedosa (även grafräknare). Kommunikation, mobiltelefon och dator förbjudna.",
+        "grading": "Omslagets grundregel: minst 3 av 5 A-poäng. Därutöver B-poäng: D 0,5; C 1,0; B 1,5; A 2,0. Kurs-PM kan dessutom medge poängomräkning mellan delarna; denna anges inte på omslagen.",
+        "aMax": 5,
+        "bMax": 3
+      },
+      "tasks": [
+        {
+          "id": "2026-04-10-1",
+          "date": "2026-04-10",
+          "part": "A",
+          "number": 1,
+          "points": 1,
+          "title": "Medeleffekt och rms-spänning",
+          "summary": "Skala en resistiv apparats effekt när effektivspänningen fördubblas.",
+          "methods": [
+            "ac",
+            "dc"
+          ],
+          "hint": "Vid samma resistans gäller P∝Vrms²; effektfaktor ett ger en resistiv uppgiftsmodell.",
+          "checkpoint": "P=4000 W i uppgiftens idealiserade modell.",
+          "solution": [
+            "$R=V_{US,rms}^2/P_{US}=14,4$ Ω.",
+            "$P_{SE}=V_{SE,rms}^2/R$.",
+            "Alternativt $P_{SE}/P_{US}=(240/120)^2=4$. Frekvensen påverkar inte den antagna rena resistansen."
+          ],
+          "sourcePage": 1,
+          "url": "exams/sk1115-2026-04-10.pdf#page=1",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "rms-power"
+          ]
+        },
+        {
+          "id": "2026-04-10-2",
+          "date": "2026-04-10",
+          "part": "A",
+          "number": 2,
+          "points": 1,
+          "title": "Cirkulärpolarisation och Poyntingflöde",
+          "summary": "Identifiera vågens polarisation och bestäm effekttäthet från två vinkelräta E-komponenter.",
+          "methods": [
+            "polarization",
+            "em-waves"
+          ],
+          "hint": "Komponenterna har samma amplitud och π/2 fas. Summera deras intensiteter; totalfältets belopp är konstant.",
+          "checkpoint": "Cirkulärpolariserad. ⟨S⟩=ε₀cE²≈2,65 kW/m² för E=1,0 kV/m per komponent.",
+          "solution": [
+            "$|\\mathbf E|^2=E^2(\\cos^2\\psi+\\sin^2\\psi)=E^2$.",
+            "I vakuum $S=|\\mathbf E|^2/(\\mu_0c)$.",
+            "Samma resultat fås genom två komponentintensiteter $E^2/(2\\mu_0c)$. Källans siffervärde är förenligt med summan men formelraden saknar den summeringen."
+          ],
+          "sourcePage": 1,
+          "url": "exams/sk1115-2026-04-10.pdf#page=1",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "em-intensity",
+            "polarization-components"
+          ],
+          "annotations": [
+            "Källans lösningsförslag: Källan skriver Emax²/(2μ₀c) men anger siffran 2,65 kW/m². Egen granskning (formel-och-komponentkonvention): Här är E=1,0 kV/m amplituden för vardera av två vinkelräta komponenter. Summering ger S=E²/(μ₀c)=2,65 kW/m². Källans slutsiffra är därmed förenlig med totalen; 1/2-formeln gäller en linjär komponent med den amplituden."
+          ]
+        },
+        {
+          "id": "2026-04-10-3",
+          "date": "2026-04-10",
+          "part": "A",
+          "number": 3,
+          "points": 1,
+          "title": "Spänning i kondensatornät",
+          "summary": "Reducera serie- och parallellgrenar och bestäm spänningen över en delkondensator.",
+          "methods": [
+            "capacitance"
+          ],
+          "hint": "Två i serie ligger parallellt med en tredje; hela denna grupp ligger i serie med den fjärde.",
+          "checkpoint": "Cers=3C/5=3,6 nF, Q=0,162 µC och Vdb=27 V.",
+          "solution": [
+            "Övre serieparet ger C/2 och parallellgruppen 3C/2.",
+            "Seriekoppling med sista C ger 3C/5.",
+            "Den nedre kondensatorn har samma serieladdning $Q=C_{ers}V_{ab}$, så Vdb=Q/C."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2026-04-10.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "capacitor-network"
+          ]
+        },
+        {
+          "id": "2026-04-10-4",
+          "date": "2026-04-10",
+          "part": "A",
+          "number": 4,
+          "points": 1,
+          "title": "Akustisk antireflexbeläggning",
+          "summary": "Välj kvartsvågslager mellan vatten och stål och beräkna reflektion i källans tvåstrålemodell.",
+          "methods": [
+            "thin-film",
+            "acoustics",
+            "interference"
+          ],
+          "hint": "Skiktets akustiska impedans är ρc; för båda gränsytor ligger den mellan vatten och stål.",
+          "checkpoint": "Tunnaste d=3,0 cm. Källans tvåstråleapproximation ger Iref≈1,0·10⁻³ I₀; se modellnoten.",
+          "solution": [
+            "$Z_f=\\rho_fc_f=5,28\\cdot10^6$ kg/(m²s).",
+            "$d=\\lambda_f/4=c_f/(4f)=0,030$ m.",
+            "Källans modell: R₁≈0,3239,R₂≈0,6325,I₁=R₁I₀,I₂=(1−R₁)²R₂I₀ och $I_{ref}=(\\sqrt{I_1}-\\sqrt{I_2})^2$. Vid så stark reflektion påverkar fler interna reflexer slutsvaret; se granskningsnot."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2026-04-10.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "acoustic-impedance",
+            "thinfilm-phase",
+            "thinfilm-intensity",
+            "intensity-interference"
+          ],
+          "annotations": [
+            "Källans lösningsförslag: Källans tvåstrålemodell behåller första ytreflexen och ett bidrag efter en inre reflex. Den ger Iref≈0,001 I₀ vid d=3 cm. Egen granskning (modellskillnad-flera-reflexer): Detta är ett förenklat tvåstråleresultat. Förlustfritt kvartsvågslager med alla interna reflexer har ingångsimpedans Zin=Zf²/Zstål; reflektansen [(Zin−Zvatten)/(Zin+Zvatten)]²≈0,1707. Det stora modellberoendet beror på höga gränsreflektanser. Öva källans uttryck men ange uttryckligen tvåstråleantagandet; använd inte 0,001 som allmänt exakt skiktresultat."
+          ]
+        },
+        {
+          "id": "2026-04-10-5",
+          "date": "2026-04-10",
+          "part": "A",
+          "number": 5,
+          "points": 1,
+          "title": "Magnetfält vid tvåledarkabel",
+          "summary": "Summera fältvektorer från fram- och återledare vid två punkter på kabelns yta.",
+          "methods": [
+            "magnetostatics"
+          ],
+          "hint": "Strömmarna har motsatt riktning. I punkt B tar en komposant ut sig och den andra adderas.",
+          "checkpoint": "BA≈0,586 mT; BB≈0,944 mT med figurens 1,70 mm ledarseparation.",
+          "solution": [
+            "$B_i=\\mu_0I_0/(2\\pi r_i)$.",
+            "Vid A: r₁=1,2 mm,r₂=2,9 mm; subtrahera fälten.",
+            "Vid B: r²=1,2²+0,85² mm²; summans belopp är $\\mu_0I_0\\cdot2(0,85\\,mm)/(2\\pi r^2)$. Använd amplituden 6,0 A."
+          ],
+          "sourcePage": 2,
+          "url": "exams/sk1115-2026-04-10.pdf#page=2",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "wire-field",
+            "vector-superposition"
+          ]
+        },
+        {
+          "id": "2026-04-10-6",
+          "date": "2026-04-10",
+          "part": "B",
+          "number": 6,
+          "points": 1,
+          "title": "Potential och fält från HCl-dipol",
+          "summary": "Summera potential som skalär och elektriskt fält som vektor från två punktladdningar.",
+          "methods": [
+            "electrostatics"
+          ],
+          "hint": "Använd exakta punktladdningsavstånd; punkten ligger bara några dipollängder bort.",
+          "checkpoint": "V≈0,59 V. Fältkomposanter ungefär (2,2;1,3) GV/m och |E|≈2,6 GV/m enligt lösningsförslaget.",
+          "solution": [
+            "Laddningarna ligger i y=±d/2.",
+            "$V=k_e e(1/r_+-1/r_-)$ med r± från geometrin.",
+            "$\\mathbf E=k_ee[\\mathbf r_+/r_+^3-\\mathbf r_-/r_-^3]$; addera x- och y-komposanter före belopp och vinkel."
+          ],
+          "sourcePage": 3,
+          "url": "exams/sk1115-2026-04-10.pdf#page=3",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "coulomb-potential",
+            "coulomb-vector"
+          ]
+        },
+        {
+          "id": "2026-04-10-7",
+          "date": "2026-04-10",
+          "part": "B",
+          "number": 7,
+          "points": 1,
+          "title": "Rymdteleskopets upplösning",
+          "summary": "Välj minsta spegeldiameter för att upplösa två stjärnor med ett grads separation.",
+          "methods": [
+            "diffraction"
+          ],
+          "hint": "Rayleighkriteriet använder vinkeln i radianer.",
+          "checkpoint": "Dmin≈69,9 mm för λ=1,0 mm.",
+          "solution": [
+            "$\\theta_R\\approx1,22\\lambda/D$.",
+            "Omvandla 1,0° till π/180 rad.",
+            "$D_{min}=1,22\\lambda/\\theta$; kontrollera att meter används för våglängden."
+          ],
+          "sourcePage": 3,
+          "url": "exams/sk1115-2026-04-10.pdf#page=3",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "rayleigh"
+          ]
+        },
+        {
+          "id": "2026-04-10-8",
+          "date": "2026-04-10",
+          "part": "B",
+          "number": 8,
+          "points": 1,
+          "title": "Spektrograf med speglar och gitter",
+          "summary": "Bestäm sfärisk spegelradie och separation mellan två spektrallinjer på detektorn.",
+          "methods": [
+            "geometrical-optics",
+            "diffraction"
+          ],
+          "hint": "Kollimerade strålar kräver att spalten ligger i första spegelns fokus. Källan förenklar sedan till normalinfall mot gittret.",
+          "checkpoint": "R=700 mm. Med källans normalinfall, första ordning och Δr≈fΔθ blir separation≈30,2 mm.",
+          "solution": [
+            "s=350 mm och s′→∞ ger f=350 mm och R=2f.",
+            "I den förenklade normalinfallande modellen: θgrön=arcsin(0,550),θröd=arcsin(0,620).",
+            "$\\Delta r\\approx350\\,mm\\cdot\\Delta\\theta$ med Δθ i radianer. Vid annat infall behövs den allmänna gitterekvationen och figurens geometri."
+          ],
+          "sourcePage": 4,
+          "url": "exams/sk1115-2026-04-10.pdf#page=4",
+          "source": "Lokal KTH-tentamen med lösningsförslag, läst från original-PDF.",
+          "techniques": [
+            "mirror-focus",
+            "grating",
+            "angular-image"
+          ]
+        }
+      ],
+      "officialUrl": "https://canvas.kth.se/courses/56416/files/10284251?wrap=1",
+      "recent": true,
+      "sourceUrl": "https://canvas.kth.se/courses/56416/files/10284251?wrap=1"
+    }
+  ],
+  "methods": [
+    {
+      "id": "geometrical-optics",
+      "label": "Avbildning, brytning och optiska instrument",
+      "count": 11,
+      "denominator": 11,
+      "recentCount": 2,
+      "recentDenominator": 2,
+      "taskCount": 16,
+      "examDates": [
+        "2021-04-06",
+        "2022-01-17",
+        "2022-04-19",
+        "2023-01-13",
+        "2023-04-11",
+        "2024-01-12",
+        "2024-04-05",
+        "2025-01-11",
+        "2025-04-25",
+        "2026-01-09",
+        "2026-04-10"
+      ],
+      "taskIds": [
+        "2021-04-06-7",
+        "2022-01-17-8",
+        "2022-04-19-5",
+        "2022-04-19-7",
+        "2022-04-19-8",
+        "2023-01-13-5",
+        "2023-01-13-7",
+        "2023-04-11-2",
+        "2024-01-12-2",
+        "2024-01-12-8",
+        "2024-04-05-6",
+        "2025-01-11-7",
+        "2025-04-25-8",
+        "2026-01-09-4",
+        "2026-01-09-6",
+        "2026-04-10-8"
+      ]
+    },
+    {
+      "id": "electrostatics",
+      "label": "Elektrostatik: Coulomb, Gauss, potential och kraft",
+      "count": 11,
+      "denominator": 11,
+      "recentCount": 2,
+      "recentDenominator": 2,
+      "taskCount": 11,
+      "examDates": [
+        "2021-04-06",
+        "2022-01-17",
+        "2022-04-19",
+        "2023-01-13",
+        "2023-04-11",
+        "2024-01-12",
+        "2024-04-05",
+        "2025-01-11",
+        "2025-04-25",
+        "2026-01-09",
+        "2026-04-10"
+      ],
+      "taskIds": [
+        "2021-04-06-1",
+        "2022-01-17-1",
+        "2022-04-19-3",
+        "2023-01-13-1",
+        "2023-04-11-1",
+        "2024-01-12-3",
+        "2024-04-05-3",
+        "2025-01-11-3",
+        "2025-04-25-4",
+        "2026-01-09-1",
+        "2026-04-10-6"
+      ]
+    },
+    {
+      "id": "acoustics",
+      "label": "Ljudnivå, intensitet, ljudtryck och spridning",
+      "count": 9,
+      "denominator": 11,
+      "recentCount": 1,
+      "recentDenominator": 2,
+      "taskCount": 9,
+      "examDates": [
+        "2021-04-06",
+        "2022-01-17",
+        "2023-01-13",
+        "2023-04-11",
+        "2024-01-12",
+        "2024-04-05",
+        "2025-01-11",
+        "2025-04-25",
+        "2026-04-10"
+      ],
+      "taskIds": [
+        "2021-04-06-2",
+        "2022-01-17-4",
+        "2023-01-13-4",
+        "2023-04-11-4",
+        "2024-01-12-4",
+        "2024-04-05-4",
+        "2025-01-11-4",
+        "2025-04-25-2",
+        "2026-04-10-4"
+      ]
+    },
+    {
+      "id": "induction",
+      "label": "Flöde, Faradays lag och induktans",
+      "count": 8,
+      "denominator": 11,
+      "recentCount": 1,
+      "recentDenominator": 2,
+      "taskCount": 10,
+      "examDates": [
+        "2021-04-06",
+        "2022-01-17",
+        "2022-04-19",
+        "2023-04-11",
+        "2024-04-05",
+        "2025-01-11",
+        "2025-04-25",
+        "2026-01-09"
+      ],
+      "taskIds": [
+        "2021-04-06-4",
+        "2022-01-17-2",
+        "2022-01-17-3",
+        "2022-04-19-2",
+        "2023-04-11-5",
+        "2023-04-11-8",
+        "2024-04-05-1",
+        "2025-01-11-5",
+        "2025-04-25-3",
+        "2026-01-09-5"
+      ]
+    },
+    {
+      "id": "magnetostatics",
+      "label": "Magnetfält och magnetisk kraft",
+      "count": 7,
+      "denominator": 11,
+      "recentCount": 1,
+      "recentDenominator": 2,
+      "taskCount": 8,
+      "examDates": [
+        "2023-01-13",
+        "2023-04-11",
+        "2024-01-12",
+        "2024-04-05",
+        "2025-01-11",
+        "2025-04-25",
+        "2026-04-10"
+      ],
+      "taskIds": [
+        "2023-01-13-3",
+        "2023-04-11-8",
+        "2024-01-12-5",
+        "2024-04-05-1",
+        "2024-04-05-7",
+        "2025-01-11-6",
+        "2025-04-25-6",
+        "2026-04-10-5"
+      ]
+    },
+    {
+      "id": "interference",
+      "label": "Vägskillnad, fas och våginterferens",
+      "count": 7,
+      "denominator": 11,
+      "recentCount": 2,
+      "recentDenominator": 2,
+      "taskCount": 7,
+      "examDates": [
+        "2022-04-19",
+        "2023-01-13",
+        "2023-04-11",
+        "2024-01-12",
+        "2025-01-11",
+        "2026-01-09",
+        "2026-04-10"
+      ],
+      "taskIds": [
+        "2022-04-19-4",
+        "2023-01-13-4",
+        "2023-04-11-6",
+        "2024-01-12-7",
+        "2025-01-11-4",
+        "2026-01-09-8",
+        "2026-04-10-4"
+      ]
+    },
+    {
+      "id": "diffraction",
+      "label": "Diffraktion, gitter och upplösning",
+      "count": 6,
+      "denominator": 11,
+      "recentCount": 1,
+      "recentDenominator": 2,
+      "taskCount": 8,
+      "examDates": [
+        "2021-04-06",
+        "2022-01-17",
+        "2023-04-11",
+        "2025-01-11",
+        "2025-04-25",
+        "2026-04-10"
+      ],
+      "taskIds": [
+        "2021-04-06-5",
+        "2022-01-17-5",
+        "2023-04-11-6",
+        "2023-04-11-7",
+        "2025-01-11-2",
+        "2025-04-25-5",
+        "2026-04-10-7",
+        "2026-04-10-8"
+      ]
+    },
+    {
+      "id": "ac",
+      "label": "Växelström, resonans och dämpning",
+      "count": 6,
+      "denominator": 11,
+      "recentCount": 2,
+      "recentDenominator": 2,
+      "taskCount": 7,
+      "examDates": [
+        "2021-04-06",
+        "2022-01-17",
+        "2023-01-13",
+        "2024-01-12",
+        "2026-01-09",
+        "2026-04-10"
+      ],
+      "taskIds": [
+        "2021-04-06-6",
+        "2022-01-17-3",
+        "2022-01-17-6",
+        "2023-01-13-6",
+        "2024-01-12-6",
+        "2026-01-09-3",
+        "2026-04-10-1"
+      ]
+    },
+    {
+      "id": "capacitance",
+      "label": "Kapacitans, kondensatorenergi och koppling",
+      "count": 6,
+      "denominator": 11,
+      "recentCount": 1,
+      "recentDenominator": 2,
+      "taskCount": 6,
+      "examDates": [
+        "2021-04-06",
+        "2022-04-19",
+        "2024-01-12",
+        "2024-04-05",
+        "2025-04-25",
+        "2026-04-10"
+      ],
+      "taskIds": [
+        "2021-04-06-3",
+        "2022-04-19-1",
+        "2024-01-12-6",
+        "2024-04-05-3",
+        "2025-04-25-1",
+        "2026-04-10-3"
+      ]
+    },
+    {
+      "id": "dc",
+      "label": "Likströmskretsar, resistivitet och effekt",
+      "count": 6,
+      "denominator": 11,
+      "recentCount": 2,
+      "recentDenominator": 2,
+      "taskCount": 6,
+      "examDates": [
+        "2022-04-19",
+        "2024-01-12",
+        "2024-04-05",
+        "2025-01-11",
+        "2026-01-09",
+        "2026-04-10"
+      ],
+      "taskIds": [
+        "2022-04-19-6",
+        "2024-01-12-1",
+        "2024-04-05-2",
+        "2025-01-11-1",
+        "2026-01-09-7",
+        "2026-04-10-1"
+      ]
+    },
+    {
+      "id": "polarization",
+      "label": "Polarisation, dubbelbrytning och reflektans",
+      "count": 6,
+      "denominator": 11,
+      "recentCount": 1,
+      "recentDenominator": 2,
+      "taskCount": 6,
+      "examDates": [
+        "2021-04-06",
+        "2022-04-19",
+        "2023-01-13",
+        "2024-01-12",
+        "2025-01-11",
+        "2026-04-10"
+      ],
+      "taskIds": [
+        "2021-04-06-8",
+        "2022-04-19-8",
+        "2023-01-13-8",
+        "2024-01-12-8",
+        "2025-01-11-8",
+        "2026-04-10-2"
+      ]
+    },
+    {
+      "id": "rc",
+      "label": "RC-transienter och läckande kondensatorer",
+      "count": 5,
+      "denominator": 11,
+      "recentCount": 0,
+      "recentDenominator": 2,
+      "taskCount": 6,
+      "examDates": [
+        "2021-04-06",
+        "2022-04-19",
+        "2023-01-13",
+        "2023-04-11",
+        "2024-01-12"
+      ],
+      "taskIds": [
+        "2021-04-06-3",
+        "2022-04-19-1",
+        "2022-04-19-6",
+        "2023-01-13-2",
+        "2023-04-11-3",
+        "2024-01-12-1"
+      ]
+    },
+    {
+      "id": "thin-film",
+      "label": "Tunnfilmsinterferens och reflektionsfas",
+      "count": 5,
+      "denominator": 11,
+      "recentCount": 2,
+      "recentDenominator": 2,
+      "taskCount": 5,
+      "examDates": [
+        "2022-01-17",
+        "2024-04-05",
+        "2025-04-25",
+        "2026-01-09",
+        "2026-04-10"
+      ],
+      "taskIds": [
+        "2022-01-17-7",
+        "2024-04-05-5",
+        "2025-04-25-7",
+        "2026-01-09-8",
+        "2026-04-10-4"
+      ]
+    },
+    {
+      "id": "em-waves",
+      "label": "Elektromagnetiska vågor och antenner",
+      "count": 4,
+      "denominator": 11,
+      "recentCount": 2,
+      "recentDenominator": 2,
+      "taskCount": 4,
+      "examDates": [
+        "2022-01-17",
+        "2022-04-19",
+        "2026-01-09",
+        "2026-04-10"
+      ],
+      "taskIds": [
+        "2022-01-17-3",
+        "2022-04-19-3",
+        "2026-01-09-3",
+        "2026-04-10-2"
+      ]
+    },
+    {
+      "id": "doppler",
+      "label": "Dopplereffekt: rörlig källa och reflektion",
+      "count": 3,
+      "denominator": 11,
+      "recentCount": 1,
+      "recentDenominator": 2,
+      "taskCount": 3,
+      "examDates": [
+        "2024-01-12",
+        "2025-04-25",
+        "2026-01-09"
+      ],
+      "taskIds": [
+        "2024-01-12-4",
+        "2025-04-25-2",
+        "2026-01-09-2"
+      ]
+    },
+    {
+      "id": "rl",
+      "label": "RL-urladdning och magnetisk energi",
+      "count": 1,
+      "denominator": 11,
+      "recentCount": 0,
+      "recentDenominator": 2,
+      "taskCount": 1,
+      "examDates": [
+        "2022-04-19"
+      ],
+      "taskIds": [
+        "2022-04-19-2"
+      ]
+    },
+    {
+      "id": "standing-waves",
+      "label": "Stående vågor på sträng",
+      "count": 1,
+      "denominator": 11,
+      "recentCount": 0,
+      "recentDenominator": 2,
+      "taskCount": 1,
+      "examDates": [
+        "2024-04-05"
+      ],
+      "taskIds": [
+        "2024-04-05-8"
+      ]
+    }
+  ],
+  "annotations": [
+    {
+      "id": "2021-format",
+      "exam": "2021-04-06",
+      "taskId": null,
+      "type": "historiskt-format",
+      "sourcePage": 1,
+      "sourceClaim": "Handskrivna lösningar fotograferas och laddas upp i Canvas; muntliga uppföljningar nämns.",
+      "review": "Pandemiformat. Använd uppgifterna för metodträning men kopiera inte digital inlämningsprocedur till dagens salstenta."
+    },
+    {
+      "id": "2021-B6",
+      "exam": "2021-04-06",
+      "taskId": "2021-04-06-6",
+      "type": "egen-kontroll-av-initialvillkor",
+      "sourcePage": 6,
+      "sourceClaim": "Lösningsförslaget väljer q=Q₀exp(−Rt/2L), vilket innebär icke-noll initial spolström.",
+      "review": "Om den frånkopplade spolen är strömlös före omkoppling måste i(0)=0 och q=Q₀(1+αt)exp(−αt). Då är |UR|=RQ₀α²t exp(−αt). Kontrollera initialvillkoret med examinator vid användning av denna deluppgift."
+    },
+    {
+      "id": "2021-A5",
+      "exam": "2021-04-06",
+      "taskId": "2021-04-06-5",
+      "type": "modellbegränsning",
+      "sourcePage": 5,
+      "sourceClaim": "Areafaktor 12 från paraxial geometrimodell.",
+      "review": "Lösningsförslaget anger självt att stora numeriska aperturer kräver sin u i stället för tan u och att mer korrekt faktor är cirka 5. Träna på att motivera modellvalet."
+    },
+    {
+      "id": "2024-A1",
+      "exam": "2024-01-12",
+      "taskId": "2024-01-12-1",
+      "type": "typografisk-numerik",
+      "sourcePage": 6,
+      "sourceClaim": "Insättningsraden för tiden skriver 81·10³ trots föregående R=810 kΩ.",
+      "review": "Egen insättning med 810 kΩ ger 195,8 s, förenligt med källans avrundade slutsvar 200 s."
+    },
+    {
+      "id": "2025-B6",
+      "exam": "2025-04-25",
+      "taskId": "2025-04-25-6",
+      "type": "egen-omräkning",
+      "sourcePage": 7,
+      "sourceClaim": "Lösningsförslaget anger 54,4 mA.",
+      "review": "Med uppgiftens Bs=μ₀·8000·75/0,300, Bt=Bs tan(0,50°), a=0,025 m,d=0,010 m och Nt=1000 ger två spolar It=Bt(d²+a²)^(3/2)/(Nt μ₀a²)≈0,545 A. Källans enskilda slingformel saknar även faktorn 1/2, medan slutformeln för två slingor har rätt form. Behandla egen omräkning separat från källans angivna facit."
+    },
+    {
+      "id": "2025-B7",
+      "exam": "2025-04-25",
+      "taskId": "2025-04-25-7",
+      "type": "olika-våglängder-i-källa",
+      "sourcePage": 8,
+      "sourceClaim": "Uppgiften anger 620 nm men lösningens insättning använder 550 nm och ger 76,4 respektive 89,9 nm.",
+      "review": "Kvartsvågsformeln med uppgiftens 620 nm ger 86,1 respektive 101,3 nm. Båda sidorna har lästs visuellt."
+    },
+    {
+      "id": "2025-B8",
+      "exam": "2025-04-25",
+      "taskId": "2025-04-25-8",
+      "type": "egen-avbildningskontroll",
+      "sourcePage": 9,
+      "sourceClaim": "Lösningen anger slutbild 20 mm efter lins 2 och bildstorlek 10 mm.",
+      "review": "Med angivna f1=40 mm,s1=80 mm,d=60 mm,f2=−40 mm blir s1′=80 mm,m1=−1,s2=−20 mm,s2′=40 mm,m2=2. Total förstoring −2 och slutbildshöjd −20 mm. Egen kontroll är separat från källans slutsvar."
+    },
+    {
+      "id": "2025Jan-A4",
+      "exam": "2025-01-11",
+      "taskId": "2025-01-11-4",
+      "type": "egen-faskontroll",
+      "sourcePage": 5,
+      "sourceClaim": "Källan avrundar fasskillnaden till π och anger Itot≈1,3·10⁻⁶ W/m².",
+      "review": "Exakt med uppgiftens 343 m/s, 500 Hz och angivna avstånd blir Δφ≈0,9600π och Itot≈3,00·10⁻⁶ W/m². Nära utsläckning är svaret känsligt för fasavrundning; behåll extra siffror."
+    },
+    {
+      "id": "2026Apr-A2",
+      "exam": "2026-04-10",
+      "taskId": "2026-04-10-2",
+      "type": "formel-och-komponentkonvention",
+      "sourcePage": 5,
+      "sourceClaim": "Källan skriver Emax²/(2μ₀c) men anger siffran 2,65 kW/m².",
+      "review": "Här är E=1,0 kV/m amplituden för vardera av två vinkelräta komponenter. Summering ger S=E²/(μ₀c)=2,65 kW/m². Källans slutsiffra är därmed förenlig med totalen; 1/2-formeln gäller en linjär komponent med den amplituden."
+    },
+    {
+      "id": "2026Apr-A4",
+      "exam": "2026-04-10",
+      "taskId": "2026-04-10-4",
+      "type": "modellskillnad-flera-reflexer",
+      "sourcePage": 6,
+      "sourceClaim": "Källans tvåstrålemodell behåller första ytreflexen och ett bidrag efter en inre reflex. Den ger Iref≈0,001 I₀ vid d=3 cm.",
+      "review": "Detta är ett förenklat tvåstråleresultat. Förlustfritt kvartsvågslager med alla interna reflexer har ingångsimpedans Zin=Zf²/Zstål; reflektansen [(Zin−Zvatten)/(Zin+Zvatten)]²≈0,1707. Det stora modellberoendet beror på höga gränsreflektanser. Öva källans uttryck men ange uttryckligen tvåstråleantagandet; använd inte 0,001 som allmänt exakt skiktresultat."
+    }
+  ],
+  "techniqueStats": [
+    {
+      "id": "sound-db",
+      "label": "Omvandla ljudnivå och intensitet",
+      "count": 7,
+      "denominator": 11,
+      "taskCount": 7,
+      "examDates": [
+        "2021-04-06",
+        "2023-01-13",
+        "2023-04-11",
+        "2024-01-12",
+        "2024-04-05",
+        "2025-01-11",
+        "2025-04-25"
+      ],
+      "taskIds": [
+        "2021-04-06-2",
+        "2023-01-13-4",
+        "2023-04-11-4",
+        "2024-01-12-4",
+        "2024-04-05-4",
+        "2025-01-11-4",
+        "2025-04-25-2"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "wire-field",
+      "label": "Magnetfält från lång rak ledare",
+      "count": 6,
+      "denominator": 11,
+      "taskCount": 6,
+      "examDates": [
+        "2023-01-13",
+        "2023-04-11",
+        "2024-01-12",
+        "2024-04-05",
+        "2025-01-11",
+        "2026-04-10"
+      ],
+      "taskIds": [
+        "2023-01-13-3",
+        "2023-04-11-8",
+        "2024-01-12-5",
+        "2024-04-05-7",
+        "2025-01-11-6",
+        "2026-04-10-5"
+      ],
+      "recentCount": 1,
+      "recentDenominator": 2
+    },
+    {
+      "id": "thin-lens",
+      "label": "Tunnlinsformel och teckenkonvention",
+      "count": 6,
+      "denominator": 11,
+      "taskCount": 6,
+      "examDates": [
+        "2021-04-06",
+        "2022-04-19",
+        "2023-01-13",
+        "2024-01-12",
+        "2024-04-05",
+        "2025-04-25"
+      ],
+      "taskIds": [
+        "2021-04-06-7",
+        "2022-04-19-7",
+        "2023-01-13-5",
+        "2024-01-12-2",
+        "2024-04-05-6",
+        "2025-04-25-8"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "angular-magnification",
+      "label": "Vinkelförstoring från synvinklar",
+      "count": 5,
+      "denominator": 11,
+      "taskCount": 6,
+      "examDates": [
+        "2021-04-06",
+        "2022-01-17",
+        "2022-04-19",
+        "2023-04-11",
+        "2024-04-05"
+      ],
+      "taskIds": [
+        "2021-04-06-7",
+        "2022-01-17-8",
+        "2022-04-19-5",
+        "2022-04-19-7",
+        "2023-04-11-2",
+        "2024-04-05-6"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "optical-chain",
+      "label": "Följ mellanbild genom flera optiska element",
+      "count": 5,
+      "denominator": 11,
+      "taskCount": 5,
+      "examDates": [
+        "2022-01-17",
+        "2022-04-19",
+        "2023-01-13",
+        "2023-04-11",
+        "2025-04-25"
+      ],
+      "taskIds": [
+        "2022-01-17-8",
+        "2022-04-19-7",
+        "2023-01-13-5",
+        "2023-04-11-2",
+        "2025-04-25-8"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "sound-spreading",
+      "label": "Sfärisk eller halvsfärisk ljudspridning",
+      "count": 5,
+      "denominator": 11,
+      "taskCount": 5,
+      "examDates": [
+        "2021-04-06",
+        "2022-01-17",
+        "2023-01-13",
+        "2023-04-11",
+        "2025-01-11"
+      ],
+      "taskIds": [
+        "2021-04-06-2",
+        "2022-01-17-4",
+        "2023-01-13-4",
+        "2023-04-11-4",
+        "2025-01-11-4"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "lc-resonance",
+      "label": "LC-resonans ω₀=1/√LC",
+      "count": 4,
+      "denominator": 11,
+      "taskCount": 5,
+      "examDates": [
+        "2022-01-17",
+        "2023-01-13",
+        "2024-01-12",
+        "2026-01-09"
+      ],
+      "taskIds": [
+        "2022-01-17-3",
+        "2022-01-17-6",
+        "2023-01-13-6",
+        "2024-01-12-6",
+        "2026-01-09-3"
+      ],
+      "recentCount": 1,
+      "recentDenominator": 2
+    },
+    {
+      "id": "faraday-sinus",
+      "label": "Faradays lag med sinusformat flöde/ström",
+      "count": 4,
+      "denominator": 11,
+      "taskCount": 4,
+      "examDates": [
+        "2021-04-06",
+        "2023-04-11",
+        "2024-04-05",
+        "2026-01-09"
+      ],
+      "taskIds": [
+        "2021-04-06-4",
+        "2023-04-11-5",
+        "2024-04-05-1",
+        "2026-01-09-5"
+      ],
+      "recentCount": 1,
+      "recentDenominator": 2
+    },
+    {
+      "id": "retardance",
+      "label": "Retardans 2πΔnd/λ och dubbelbrytning",
+      "count": 4,
+      "denominator": 11,
+      "taskCount": 4,
+      "examDates": [
+        "2021-04-06",
+        "2022-04-19",
+        "2023-01-13",
+        "2025-01-11"
+      ],
+      "taskIds": [
+        "2021-04-06-8",
+        "2022-04-19-8",
+        "2023-01-13-8",
+        "2025-01-11-8"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "sound-pressure",
+      "label": "Samband ljudintensitet och tryckamplitud",
+      "count": 4,
+      "denominator": 11,
+      "taskCount": 4,
+      "examDates": [
+        "2022-01-17",
+        "2023-04-11",
+        "2024-01-12",
+        "2025-04-25"
+      ],
+      "taskIds": [
+        "2022-01-17-4",
+        "2023-04-11-4",
+        "2024-01-12-4",
+        "2025-04-25-2"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "intensity-interference",
+      "label": "Summera koherenta vågors intensiteter med korsled",
+      "count": 4,
+      "denominator": 11,
+      "taskCount": 4,
+      "examDates": [
+        "2023-01-13",
+        "2025-01-11",
+        "2026-01-09",
+        "2026-04-10"
+      ],
+      "taskIds": [
+        "2023-01-13-4",
+        "2025-01-11-4",
+        "2026-01-09-8",
+        "2026-04-10-4"
+      ],
+      "recentCount": 2,
+      "recentDenominator": 2
+    },
+    {
+      "id": "thinfilm-phase",
+      "label": "Tunnfilmsfas: optisk väg plus reflektionsfas",
+      "count": 4,
+      "denominator": 11,
+      "taskCount": 4,
+      "examDates": [
+        "2022-01-17",
+        "2024-04-05",
+        "2025-04-25",
+        "2026-04-10"
+      ],
+      "taskIds": [
+        "2022-01-17-7",
+        "2024-04-05-5",
+        "2025-04-25-7",
+        "2026-04-10-4"
+      ],
+      "recentCount": 1,
+      "recentDenominator": 2
+    },
+    {
+      "id": "path-phase",
+      "label": "Vägskillnad till tid, fas och interferensvillkor",
+      "count": 4,
+      "denominator": 11,
+      "taskCount": 4,
+      "examDates": [
+        "2022-04-19",
+        "2023-04-11",
+        "2024-01-12",
+        "2025-01-11"
+      ],
+      "taskIds": [
+        "2022-04-19-4",
+        "2023-04-11-6",
+        "2024-01-12-7",
+        "2025-01-11-4"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "mutual-inductance",
+      "label": "Ömsesidig induktans M och −M di/dt",
+      "count": 4,
+      "denominator": 11,
+      "taskCount": 4,
+      "examDates": [
+        "2022-01-17",
+        "2024-04-05",
+        "2025-01-11",
+        "2025-04-25"
+      ],
+      "taskIds": [
+        "2022-01-17-2",
+        "2024-04-05-1",
+        "2025-01-11-5",
+        "2025-04-25-3"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "vector-superposition",
+      "label": "Addera magnetfält via komposanter",
+      "count": 3,
+      "denominator": 11,
+      "taskCount": 3,
+      "examDates": [
+        "2023-01-13",
+        "2025-04-25",
+        "2026-04-10"
+      ],
+      "taskIds": [
+        "2023-01-13-3",
+        "2025-04-25-6",
+        "2026-04-10-5"
+      ],
+      "recentCount": 1,
+      "recentDenominator": 2
+    },
+    {
+      "id": "spherical-refraction",
+      "label": "Avbildning i sfärisk/plan brytningsyta",
+      "count": 3,
+      "denominator": 11,
+      "taskCount": 3,
+      "examDates": [
+        "2023-01-13",
+        "2025-01-11",
+        "2026-01-09"
+      ],
+      "taskIds": [
+        "2023-01-13-5",
+        "2025-01-11-7",
+        "2026-01-09-6"
+      ],
+      "recentCount": 1,
+      "recentDenominator": 2
+    },
+    {
+      "id": "rc-discharge",
+      "label": "Exponentiell RC-urladdning",
+      "count": 3,
+      "denominator": 11,
+      "taskCount": 3,
+      "examDates": [
+        "2021-04-06",
+        "2022-04-19",
+        "2024-01-12"
+      ],
+      "taskIds": [
+        "2021-04-06-3",
+        "2022-04-19-1",
+        "2024-01-12-1"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "polarizer",
+      "label": "Ideala polarisatorer och lika komponenter",
+      "count": 3,
+      "denominator": 11,
+      "taskCount": 3,
+      "examDates": [
+        "2021-04-06",
+        "2023-01-13",
+        "2025-01-11"
+      ],
+      "taskIds": [
+        "2021-04-06-8",
+        "2023-01-13-8",
+        "2025-01-11-8"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "plate-field",
+      "label": "Planfältsapproximation E=U/d eller σ/(2ε)",
+      "count": 3,
+      "denominator": 11,
+      "taskCount": 3,
+      "examDates": [
+        "2025-01-11",
+        "2025-04-25",
+        "2026-01-09"
+      ],
+      "taskIds": [
+        "2025-01-11-3",
+        "2025-04-25-4",
+        "2026-01-09-1"
+      ],
+      "recentCount": 1,
+      "recentDenominator": 2
+    },
+    {
+      "id": "plate-capacitance",
+      "label": "Plattkondensator C=εA/d",
+      "count": 3,
+      "denominator": 11,
+      "taskCount": 3,
+      "examDates": [
+        "2022-04-19",
+        "2024-01-12",
+        "2024-04-05"
+      ],
+      "taskIds": [
+        "2022-04-19-1",
+        "2024-01-12-6",
+        "2024-04-05-3"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "snell",
+      "label": "Snells brytningslag",
+      "count": 3,
+      "denominator": 11,
+      "taskCount": 3,
+      "examDates": [
+        "2022-04-19",
+        "2023-01-13",
+        "2026-01-09"
+      ],
+      "taskIds": [
+        "2022-04-19-8",
+        "2023-01-13-7",
+        "2026-01-09-4"
+      ],
+      "recentCount": 1,
+      "recentDenominator": 2
+    },
+    {
+      "id": "coulomb-vector",
+      "label": "Summera Coulombfält som vektorer",
+      "count": 3,
+      "denominator": 11,
+      "taskCount": 3,
+      "examDates": [
+        "2022-01-17",
+        "2023-04-11",
+        "2026-04-10"
+      ],
+      "taskIds": [
+        "2022-01-17-1",
+        "2023-04-11-1",
+        "2026-04-10-6"
+      ],
+      "recentCount": 1,
+      "recentDenominator": 2
+    },
+    {
+      "id": "sound-absorption",
+      "label": "Absorption tillsammans med avståndsdämpning",
+      "count": 2,
+      "denominator": 11,
+      "taskCount": 2,
+      "examDates": [
+        "2021-04-06",
+        "2022-01-17"
+      ],
+      "taskIds": [
+        "2021-04-06-2",
+        "2022-01-17-4"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "airy-area",
+      "label": "Airyfläckens radie och area",
+      "count": 2,
+      "denominator": 11,
+      "taskCount": 2,
+      "examDates": [
+        "2021-04-06",
+        "2022-01-17"
+      ],
+      "taskIds": [
+        "2021-04-06-5",
+        "2022-01-17-5"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "doppler-echo",
+      "label": "Dubbel Dopplereffekt för eko",
+      "count": 2,
+      "denominator": 11,
+      "taskCount": 2,
+      "examDates": [
+        "2024-01-12",
+        "2025-04-25"
+      ],
+      "taskIds": [
+        "2024-01-12-4",
+        "2025-04-25-2"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "em-intensity",
+      "label": "EM-intensitet från E-amplitud/Poynting",
+      "count": 2,
+      "denominator": 11,
+      "taskCount": 2,
+      "examDates": [
+        "2022-04-19",
+        "2026-04-10"
+      ],
+      "taskIds": [
+        "2022-04-19-3",
+        "2026-04-10-2"
+      ],
+      "recentCount": 1,
+      "recentDenominator": 2
+    },
+    {
+      "id": "electric-force",
+      "label": "Elektrisk kraft qE och kraftjämvikt",
+      "count": 2,
+      "denominator": 11,
+      "taskCount": 2,
+      "examDates": [
+        "2022-04-19",
+        "2025-04-25"
+      ],
+      "taskIds": [
+        "2022-04-19-3",
+        "2025-04-25-4"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "rc-charge",
+      "label": "Exponentiell RC-uppladdning",
+      "count": 2,
+      "denominator": 11,
+      "taskCount": 2,
+      "examDates": [
+        "2023-01-13",
+        "2023-04-11"
+      ],
+      "taskIds": [
+        "2023-01-13-2",
+        "2023-04-11-3"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "fresnel-reflection",
+      "label": "Fresnelreflektans vid normalinfall eller specialvinklar",
+      "count": 2,
+      "denominator": 11,
+      "taskCount": 2,
+      "examDates": [
+        "2024-01-12",
+        "2026-01-09"
+      ],
+      "taskIds": [
+        "2024-01-12-8",
+        "2026-01-09-8"
+      ],
+      "recentCount": 1,
+      "recentDenominator": 2
+    },
+    {
+      "id": "gauss-cylinder",
+      "label": "Gauss lag med cylindrisk symmetri",
+      "count": 2,
+      "denominator": 11,
+      "taskCount": 2,
+      "examDates": [
+        "2023-01-13",
+        "2024-01-12"
+      ],
+      "taskIds": [
+        "2023-01-13-1",
+        "2024-01-12-3"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "grating",
+      "label": "Gitterekvationen och diffraktionsordningar",
+      "count": 2,
+      "denominator": 11,
+      "taskCount": 2,
+      "examDates": [
+        "2025-01-11",
+        "2026-04-10"
+      ],
+      "taskIds": [
+        "2025-01-11-2",
+        "2026-04-10-8"
+      ],
+      "recentCount": 1,
+      "recentDenominator": 2
+    },
+    {
+      "id": "solenoid-inductance",
+      "label": "Induktans från solenoidgeometri",
+      "count": 2,
+      "denominator": 11,
+      "taskCount": 2,
+      "examDates": [
+        "2022-04-19",
+        "2026-01-09"
+      ],
+      "taskIds": [
+        "2022-04-19-2",
+        "2026-01-09-5"
+      ],
+      "recentCount": 1,
+      "recentDenominator": 2
+    },
+    {
+      "id": "kirchhoff",
+      "label": "Kirchhoffs nod- och slinglagar",
+      "count": 2,
+      "denominator": 11,
+      "taskCount": 2,
+      "examDates": [
+        "2022-04-19",
+        "2024-04-05"
+      ],
+      "taskIds": [
+        "2022-04-19-6",
+        "2024-04-05-2"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "capacitor-energy",
+      "label": "Kondensatorenergi Q²/(2C) eller CU²/2",
+      "count": 2,
+      "denominator": 11,
+      "taskCount": 2,
+      "examDates": [
+        "2021-04-06",
+        "2022-04-19"
+      ],
+      "taskIds": [
+        "2021-04-06-3",
+        "2022-04-19-1"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "capacitor-network",
+      "label": "Kondensatorer i serie/parallell",
+      "count": 2,
+      "denominator": 11,
+      "taskCount": 2,
+      "examDates": [
+        "2025-04-25",
+        "2026-04-10"
+      ],
+      "taskIds": [
+        "2025-04-25-1",
+        "2026-04-10-3"
+      ],
+      "recentCount": 1,
+      "recentDenominator": 2
+    },
+    {
+      "id": "total-reflection",
+      "label": "Kritisk vinkel och totalreflektion",
+      "count": 2,
+      "denominator": 11,
+      "taskCount": 2,
+      "examDates": [
+        "2024-01-12",
+        "2026-01-09"
+      ],
+      "taskIds": [
+        "2024-01-12-8",
+        "2026-01-09-4"
+      ],
+      "recentCount": 1,
+      "recentDenominator": 2
+    },
+    {
+      "id": "conductor-force",
+      "label": "Ledarkraft Iℓ×B",
+      "count": 2,
+      "denominator": 11,
+      "taskCount": 2,
+      "examDates": [
+        "2024-01-12",
+        "2024-04-05"
+      ],
+      "taskIds": [
+        "2024-01-12-5",
+        "2024-04-05-7"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "conductor-boundary",
+      "label": "Ledarytans randvillkor E⊥=σ/ε",
+      "count": 2,
+      "denominator": 11,
+      "taskCount": 2,
+      "examDates": [
+        "2023-04-11",
+        "2024-04-05"
+      ],
+      "taskIds": [
+        "2023-04-11-1",
+        "2024-04-05-3"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "loop-field",
+      "label": "Magnetfält på cirkulär slingas axel",
+      "count": 2,
+      "denominator": 11,
+      "taskCount": 2,
+      "examDates": [
+        "2024-04-05",
+        "2025-04-25"
+      ],
+      "taskIds": [
+        "2024-04-05-1",
+        "2025-04-25-6"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "ohm",
+      "label": "Ohms lag",
+      "count": 2,
+      "denominator": 11,
+      "taskCount": 2,
+      "examDates": [
+        "2024-04-05",
+        "2025-01-11"
+      ],
+      "taskIds": [
+        "2024-04-05-2",
+        "2025-01-11-1"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "rayleigh",
+      "label": "Rayleighs upplösningskriterium",
+      "count": 2,
+      "denominator": 11,
+      "taskCount": 2,
+      "examDates": [
+        "2025-04-25",
+        "2026-04-10"
+      ],
+      "taskIds": [
+        "2025-04-25-5",
+        "2026-04-10-7"
+      ],
+      "recentCount": 1,
+      "recentDenominator": 2
+    },
+    {
+      "id": "em-transverse",
+      "label": "Transversal EM-våg och antennriktning",
+      "count": 2,
+      "denominator": 11,
+      "taskCount": 2,
+      "examDates": [
+        "2022-01-17",
+        "2022-04-19"
+      ],
+      "taskIds": [
+        "2022-01-17-3",
+        "2022-04-19-3"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "thinfilm-intensity",
+      "label": "Tunnfilmsintensitet med Fresnel och transmission",
+      "count": 2,
+      "denominator": 11,
+      "taskCount": 2,
+      "examDates": [
+        "2026-01-09",
+        "2026-04-10"
+      ],
+      "taskIds": [
+        "2026-01-09-8",
+        "2026-04-10-4"
+      ],
+      "recentCount": 2,
+      "recentDenominator": 2
+    },
+    {
+      "id": "airy-angle",
+      "label": "Första diffraktionsminimum för cirkulär öppning",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 2,
+      "examDates": [
+        "2023-04-11"
+      ],
+      "taskIds": [
+        "2023-04-11-6",
+        "2023-04-11-7"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "acoustic-impedance",
+      "label": "Akustisk impedans ρc och gränsreflektion",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2026-04-10"
+      ],
+      "taskIds": [
+        "2026-04-10-4"
+      ],
+      "recentCount": 1,
+      "recentDenominator": 2
+    },
+    {
+      "id": "brewster",
+      "label": "Brewstervinkel",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2024-01-12"
+      ],
+      "taskIds": [
+        "2024-01-12-8"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "graph-derivative",
+      "label": "Derivera styckvis linjär strömgraf",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2025-04-25"
+      ],
+      "taskIds": [
+        "2025-04-25-3"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "dielectric-breakdown",
+      "label": "Dielektrisk styrka och genombrott",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2026-01-09"
+      ],
+      "taskIds": [
+        "2026-01-09-1"
+      ],
+      "recentCount": 1,
+      "recentDenominator": 2
+    },
+    {
+      "id": "doppler-moving-source",
+      "label": "Dopplereffekt för källa mot/från observatör",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2026-01-09"
+      ],
+      "taskIds": [
+        "2026-01-09-2"
+      ],
+      "recentCount": 1,
+      "recentDenominator": 2
+    },
+    {
+      "id": "em-frequency",
+      "label": "EM-samband f=c/λ",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2026-01-09"
+      ],
+      "taskIds": [
+        "2026-01-09-3"
+      ],
+      "recentCount": 1,
+      "recentDenominator": 2
+    },
+    {
+      "id": "phasor-parallel",
+      "label": "Fasorsummera strömmar i parallellgrenar",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2022-01-17"
+      ],
+      "taskIds": [
+        "2022-01-17-6"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "faraday-flux",
+      "label": "Flödeskoppling och antennriktning",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2022-01-17"
+      ],
+      "taskIds": [
+        "2022-01-17-3"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "frequency-ratio",
+      "label": "Frekvenskvot till halvtonsteg",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2024-04-05"
+      ],
+      "taskIds": [
+        "2024-04-05-8"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "image-charge",
+      "label": "Given spegelladdningsmetod",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2023-04-11"
+      ],
+      "taskIds": [
+        "2023-04-11-1"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "string-modes",
+      "label": "Grundton på sträng med två fasta ändar",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2024-04-05"
+      ],
+      "taskIds": [
+        "2024-04-05-8"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "halfpower-q",
+      "label": "Halveffektbandbredd och Q-faktor",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2023-01-13"
+      ],
+      "taskIds": [
+        "2023-01-13-6"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "transformer",
+      "label": "Ideal transformators spännings- och varvkvot",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2022-01-17"
+      ],
+      "taskIds": [
+        "2022-01-17-2"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "symmetry-nodes",
+      "label": "Identifiera ekvipotentialnoder med symmetri",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2026-01-09"
+      ],
+      "taskIds": [
+        "2026-01-09-7"
+      ],
+      "recentCount": 1,
+      "recentDenominator": 2
+    },
+    {
+      "id": "inductor-definition",
+      "label": "Induktans från flödeskoppling/ström",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2023-04-11"
+      ],
+      "taskIds": [
+        "2023-04-11-8"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "flux-integral",
+      "label": "Integrera B genom yta för flöde",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2023-04-11"
+      ],
+      "taskIds": [
+        "2023-04-11-8"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "potential-integral",
+      "label": "Integrera E för potentialskillnad",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2023-01-13"
+      ],
+      "taskIds": [
+        "2023-01-13-1"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "field-integral",
+      "label": "Integrera strömelement för magnetfält",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2025-01-11"
+      ],
+      "taskIds": [
+        "2025-01-11-6"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "amplitude-intensity",
+      "label": "Intensitet proportionell mot amplitud²",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2024-04-05"
+      ],
+      "taskIds": [
+        "2024-04-05-4"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "dc-limits",
+      "label": "Kondensatorns start- och slutläge i DC",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2022-04-19"
+      ],
+      "taskIds": [
+        "2022-04-19-6"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "rlc-critical",
+      "label": "Kritisk dämpning och initialvillkor",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2021-04-06"
+      ],
+      "taskIds": [
+        "2021-04-06-6"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "lensmaker",
+      "label": "Linsmakarformeln",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2024-01-12"
+      ],
+      "taskIds": [
+        "2024-01-12-2"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "solenoid-field",
+      "label": "Lång solenoids fält μnI",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2025-04-25"
+      ],
+      "taskIds": [
+        "2025-04-25-6"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "series-expansion",
+      "label": "Långdistansutveckling av laddningsfält",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2022-01-17"
+      ],
+      "taskIds": [
+        "2022-01-17-1"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "inductor-energy",
+      "label": "Magnetisk energi LI²/2",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2022-04-19"
+      ],
+      "taskIds": [
+        "2022-04-19-2"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "rms-power",
+      "label": "Medeleffekt från RMS-spänning",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2026-04-10"
+      ],
+      "taskIds": [
+        "2026-04-10-1"
+      ],
+      "recentCount": 1,
+      "recentDenominator": 2
+    },
+    {
+      "id": "polarization-components",
+      "label": "Polarisation från ortogonala komponenter och deras fas",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2026-04-10"
+      ],
+      "taskIds": [
+        "2026-04-10-2"
+      ],
+      "recentCount": 1,
+      "recentDenominator": 2
+    },
+    {
+      "id": "voltage-divider",
+      "label": "Potentialer med spänningsdelare",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2024-04-05"
+      ],
+      "taskIds": [
+        "2024-04-05-2"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "rl-decay",
+      "label": "RL-transient och energiavklingning",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2022-04-19"
+      ],
+      "taskIds": [
+        "2022-04-19-2"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "approximation-error",
+      "label": "Relativt fel mot exakt stegrespons",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2023-01-13"
+      ],
+      "taskIds": [
+        "2023-01-13-2"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "resistivity",
+      "label": "Resistans från ρℓ/A",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2025-01-11"
+      ],
+      "taskIds": [
+        "2025-01-11-1"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "resistor-power",
+      "label": "Resistoreffekt U²/R",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2024-01-12"
+      ],
+      "taskIds": [
+        "2024-01-12-1"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "resistor-network",
+      "label": "Resistorer i serie/parallell",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2026-01-09"
+      ],
+      "taskIds": [
+        "2026-01-09-7"
+      ],
+      "recentCount": 1,
+      "recentDenominator": 2
+    },
+    {
+      "id": "inductor-series",
+      "label": "Seriekoppling av induktanser och kopplingsvillkor",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2025-01-11"
+      ],
+      "taskIds": [
+        "2025-01-11-5"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "series-impedance",
+      "label": "Seriekretsens RLC-impedans",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2023-01-13"
+      ],
+      "taskIds": [
+        "2023-01-13-6"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "mirror-focus",
+      "label": "Sfärisk spegel med R=2f",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2026-04-10"
+      ],
+      "taskIds": [
+        "2026-04-10-8"
+      ],
+      "recentCount": 1,
+      "recentDenominator": 2
+    },
+    {
+      "id": "coulomb-energy",
+      "label": "Summera parvis Coulombenergi",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2021-04-06"
+      ],
+      "taskIds": [
+        "2021-04-06-1"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "coulomb-potential",
+      "label": "Summera punktladdningars potential",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2026-04-10"
+      ],
+      "taskIds": [
+        "2026-04-10-6"
+      ],
+      "recentCount": 1,
+      "recentDenominator": 2
+    },
+    {
+      "id": "prism-minimum",
+      "label": "Symmetrisk väg och minimideviation i prisma",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2023-01-13"
+      ],
+      "taskIds": [
+        "2023-01-13-7"
+      ],
+      "recentCount": 0,
+      "recentDenominator": 2
+    },
+    {
+      "id": "angular-image",
+      "label": "Vinkelskillnad till separation i bildplan",
+      "count": 1,
+      "denominator": 11,
+      "taskCount": 1,
+      "examDates": [
+        "2026-04-10"
+      ],
+      "taskIds": [
+        "2026-04-10-8"
+      ],
+      "recentCount": 1,
+      "recentDenominator": 2
+    }
+  ]
+}

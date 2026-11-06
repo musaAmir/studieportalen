@@ -1,0 +1,62 @@
+{
+  "updated": "2026-11-06",
+  "courses": [
+    {
+      "id": "sf1688",
+      "code": "SF1688",
+      "title": "Diskret matematik",
+      "short": "Diskret matematik",
+      "type": "Studiekompass + tentaverkstad",
+      "subject": "Matematik",
+      "color": "purple",
+      "symbol": "∑",
+      "description": "Teori, gamla tentor, T/P1-träning och P2-labb. Från grundläggande definitioner till säkra tentapoäng.",
+      "url": "kurser/sf1688/",
+      "exam": "2026-12-15",
+      "examTime": "08–13",
+      "verified": "2026-11-04",
+      "examSource": "https://cloud.timeedit.net/kth/web/public01/s.html?p=20261104-20270630&sid=10&object=SF1688",
+      "planTotal": 18,
+      "moduleTotal": 8,
+      "tools": [
+        {
+          "title": "Studiekompassen",
+          "url": "kurser/sf1688/"
+        },
+        {
+          "title": "Tentaverkstaden",
+          "url": "kurser/sf1688/verkstad/index.html"
+        }
+      ]
+    },
+    {
+      "id": "sk1115",
+      "code": "SK1115",
+      "title": "Elektromagnetism & vågrörelselära",
+      "short": "El & våg",
+      "type": "Studiekompass + tentapärm",
+      "subject": "Fysik",
+      "color": "green",
+      "symbol": "∿",
+      "description": "88 granskade tentatal, metodval och en utskriftsvänlig pärm. Träning inför open book med ett tydligt mål.",
+      "url": "kurser/sk1115/",
+      "exam": "2027-01-07",
+      "examTime": "08–13",
+      "verified": "2026-11-06",
+      "examSource": "https://cloud.timeedit.net/kth/web/public01/s.html?enddate=20270111&object=SK1115-51004+%28HT26%29&p=0.m%2C2.w&sid=10&startdate=20260824",
+      "planTotal": 19,
+      "taskTotal": 88,
+      "methodTotal": 15,
+      "tools": [
+        {
+          "title": "Studiekompassen",
+          "url": "kurser/sk1115/"
+        },
+        {
+          "title": "Tentapärmen",
+          "url": "kurser/sk1115/tentaparm.html"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,422 @@
+[
+  {
+    "id": "coulomb",
+    "title": "Coulomb & superposition",
+    "tag": "Fält",
+    "intro": "Bygg fältet från källorna. Fält är vektorer; potential är en skalär.",
+    "when": "Punktladdningar eller en laddningsfördelning utan tillräcklig symmetri för en enkel Gaussyta. Elektrostatik i vakuum eller ett homogent linjärt medium.",
+    "formula": "\\vec E(\\vec r)=\\frac{1}{4\\pi\\epsilon}\\sum_i q_i\\frac{\\vec r-\\vec r_i}{|\\vec r-\\vec r_i|^3},\\quad \\vec F=q\\vec E",
+    "steps": [
+      "Rita varje källaddning, observationspunkten och positiva koordinataxlar.",
+      "Skriv avståndsvektorn från källan till punkten. Riktningen bort från plus och mot minus är en kontroll, inte en extra teckenfaktor.",
+      "Beräkna komponenterna för varje bidrag och summera först därefter. Vid kontinuerlig laddning: ersätt summan med integral och dq = λ dl, σ dA eller ρ dV.",
+      "Om en testladdning finns: multiplicera det färdiga fältet med dess laddning, inklusive tecken."
+    ],
+    "units": "E i N/C = V/m; q i C; ε i F/m. k = 1/(4πε₀) ≈ 8,99·10⁹ N m²/C².",
+    "pitfall": "Att addera belopp när fälten pekar åt olika håll; att använda avståndet mellan källorna som avstånd till observationspunkten.",
+    "check": "För en ensam punktladdning ska dubbelt avstånd ge en fjärdedel så stort fält. Symmetriska tvärkomponenter ska ta ut varandra.",
+    "example": {
+      "question": "+2,00 nC sitter vid x = -0,100 m och -2,00 nC vid x = +0,100 m. Bestäm fältet i origo.",
+      "steps": [
+        "Båda fältbidragen pekar åt +x. Varje avstånd är 0,100 m.",
+        "Varje belopp är (8,99·10⁹)(2,00·10⁻⁹)/(0,100)² = 1,798·10³ N/C.",
+        "Addera komponenterna: Eₓ = 2·1,798·10³ N/C; Eᵧ = 0."
+      ],
+      "answer": "E = 3,60·10³ N/C åt +x. Potentialen i origo är samtidigt noll om V(∞) = 0."
+    },
+    "book": "Lokal 15th ed.: 21.3-21.5, s. 685-700; vektorer 1.8, s. 14.",
+    "pdfmath": "\\vec E=\\sum_i\\frac{q_i(\\vec r-\\vec r_i)}{4\\pi\\epsilon|\\vec r-\\vec r_i|^3},\\qquad \\vec F=q\\vec E"
+  },
+  {
+    "id": "gauss",
+    "title": "Gauss lag & symmetri",
+    "tag": "Fält",
+    "intro": "Gauss lag gäller alltid elektrostatiskt. Den ger enkelt E bara när symmetrin gör flödesintegralen hanterbar.",
+    "when": "Sfärisk, cylindrisk eller plan symmetri i idealiserade geometrier. För ledare gäller elektrostatisk jämvikt.",
+    "formula": "\\oint\\vec E\\cdot d\\vec A=\\frac{Q_{\\rm tot,in}}{\\epsilon_0};\\qquad \\oint\\vec D\\cdot d\\vec A=Q_{\\rm fri,in}",
+    "steps": [
+      "Ange varför fältet måste ha en viss riktning och samma belopp längs relevanta delar av ytan.",
+      "Välj sfär, koaxial cylinder eller tunn dosa. Visa vilka ytor som ger flöde och vilka som ger noll.",
+      "Bestäm den faktiskt inneslutna laddningen som funktion av radien. Lös separat i varje område.",
+      "I homogent linjärt dielektrikum kan D = εE användas för fri laddning. Blanda inte total laddning och fri laddning."
+    ],
+    "units": "Elektriskt flöde i N m²/C; ρ i C/m³; λ i C/m; σ i C/m². D i C/m².",
+    "pitfall": "Att sätta Q_in = Q_tot även innanför en jämnt volymladdad sfär. En ihålig ledare och en isolerande laddad volym är olika modeller.",
+    "check": "Kontrollera kontinuitet vid gränsen om ingen ytladdning finns. I en homogen laddad sfär går E mot noll i centrum.",
+    "example": {
+      "question": "En isolerande sfär med radie R = 0,200 m har jämnt fördelad laddning Q = 4,00 nC. Bestäm E vid r = 0,100 m.",
+      "steps": [
+        "Sfärisk symmetri ger E·4πr² = Q_in/ε₀.",
+        "Q_in = Q(r/R)³ = 0,500 nC.",
+        "E = kQr/R³ = 449,5 N/C."
+      ],
+      "answer": "E ≈ 4,50·10² N/C radiellt utåt. Inuti växer fältet linjärt med r."
+    },
+    "book": "Lokal 15th ed.: 22.1-22.5, s. 718-738; dielektrika 24.6, s. 801.",
+    "pdfmath": "\\oint\\vec E\\cdot d\\vec A=\\frac{Q_{\\rm tot,in}}{\\epsilon_0},\\qquad E_{\\rm sf\\ddot ar,in}=\\frac{Qr}{4\\pi\\epsilon_0R^3}"
+  },
+  {
+    "id": "potential",
+    "title": "Potential & elektrisk energi",
+    "tag": "Fält",
+    "intro": "Potentialskillnaden beskriver arbetet per laddning. Välj referens och håll isär potential V och energi U.",
+    "when": "Elektrostatiskt fält; punktladdningar, laddningsfördelningar eller ett känt E-fält. Rörelse utan andra energiförluster.",
+    "formula": "V_B-V_A=-\\int_A^B\\vec E\\cdot d\\vec l,\\quad U=qV,\\quad \\Delta K=-q\\Delta V,\\quad \\vec E=-\\nabla V",
+    "steps": [
+      "Välj referensen V = 0 och skriv en bestämd integral med tydliga gränser.",
+      "Använd V = Σkqᵢ/rᵢ för punktladdningar med V(∞) = 0. Summera skalärt med laddningarnas tecken.",
+      "För partiklar: skriv K_A + qV_A = K_B + qV_B innan du sätter in siffror.",
+      "Om E söks ur V: derivera i rätt koordinatriktning och använd minustecknet."
+    ],
+    "units": "V i volt = J/C; U och K i joule. 1 eV = 1,602·10⁻¹⁹ J.",
+    "pitfall": "Att säga att en negativ laddning alltid rör sig mot lägre potential. Dess potentiella energi qV minskar när V ökar.",
+    "check": "DV har dimension volt och qDV joule. En positiv laddning som accelererar enbart elektriskt ska förlora potentiell energi.",
+    "example": {
+      "question": "En proton börjar i vila och rör sig genom potentialskillnaden ΔV = -500 V. Vilken fart får den? Använd icke-relativistisk mekanik.",
+      "steps": [
+        "ΔK = -eΔV = 8,01·10⁻¹⁷ J.",
+        "Sätt mv²/2 = ΔK med mₚ = 1,673·10⁻²⁷ kg.",
+        "v = √(2ΔK/mₚ) = 3,09·10⁵ m/s."
+      ],
+      "answer": "v ≈ 3,09·10⁵ m/s. v/c ≈ 0,00103, så den valda approximationen är rimlig."
+    },
+    "book": "Lokal 15th ed.: 23.1-23.5, s. 747-770.",
+    "pdfmath": "\\Delta V=-\\int_A^B\\vec E\\cdot d\\vec l,\\qquad \\Delta K=-q\\Delta V,\\qquad \\vec E=-\\nabla V"
+  },
+  {
+    "id": "capacitance",
+    "title": "Kondensatorer & dielektrika",
+    "tag": "Kretsar",
+    "intro": "Först avgör du vad som hålls konstant: batterikopplad ger konstant V, frånkopplad ideal kondensator ger konstant Q.",
+    "when": "Linjärt dielektrikum och elektrostatiska kondensatorer. Plattmodellen kräver att kantfält kan försummas.",
+    "formula": "C=\\frac{Q}{V},\\quad C_{\\rm platt}=\\epsilon\\frac{A}{d},\\quad U=\\frac12 CV^2=\\frac{Q^2}{2C}",
+    "steps": [
+      "Rita hur plattor och dielektriska områden ligger. Samma V betyder parallell; samma Q genom lager betyder serie.",
+      "Skriv C för delarna. I serie: 1/C_eq = Σ1/Cᵢ. Parallellt: C_eq = ΣCᵢ.",
+      "Markera batteri anslutet eller bortkopplat före varje förändring. Bestäm därefter Q, V och U.",
+      "Om kraft eller arbete söks: inkludera batteriets energiarbete när V hålls konstant; använd inte bara skillnaden i fältenergi."
+    ],
+    "units": "C i farad = C/V; ε = εᵣε₀; U i J. εᵣ är dimensionslös.",
+    "pitfall": "Att använda konstant Q och konstant V samtidigt. Dielektrikum i halva plattarean och i halva plattavståndet ger olika kopplingar.",
+    "check": "εᵣ > 1 ökar C. För fast Q minskar V och U; för fast V ökar Q och lagrad fältenergi.",
+    "example": {
+      "question": "En 100 pF-kondensator laddas till 12,0 V och kopplas bort. Ett dielektrikum med εᵣ = 3,00 fyller sedan hela spalten. Bestäm slutvärdena.",
+      "steps": [
+        "Q = CV = 1,20 nC bevaras efter bortkopplingen.",
+        "C′ = 300 pF och V′ = Q/C′ = 4,00 V.",
+        "U = 7,20 nJ; U′ = Q²/(2C′) = 2,40 nJ."
+      ],
+      "answer": "C′ = 300 pF, Q′ = 1,20 nC, V′ = 4,00 V och U′ = 2,40 nJ."
+    },
+    "book": "Lokal 15th ed.: 24.1-24.4, s. 782-799.",
+    "pdfmath": "C=\\frac{Q}{V},\\qquad C=\\frac{\\epsilon A}{d},\\qquad U=\\frac{CV^2}{2}=\\frac{Q^2}{2C}"
+  },
+  {
+    "id": "dc",
+    "title": "Likström, Kirchhoff & effekt",
+    "tag": "Kretsar",
+    "intro": "Ersätt bara verkliga serie- och parallellkopplingar. Använd nod- och slingekvationer när topologin kräver det.",
+    "when": "Stationära kretsar med ideala ledningar och ohmska resistorer. Ange eventuell inre resistans i en verklig källa.",
+    "formula": "V=IR,\\quad R=\\rho\\frac{\\ell}{A},\\quad \\sum I_{\\rm in}=\\sum I_{\\rm ut},\\quad \\sum\\Delta V=0,\\quad P=VI=I^2R",
+    "steps": [
+      "Märk alla noder och välj strömriktningar. Ett negativt resultat betyder motsatt riktning.",
+      "Skriv en oberoende strömekvation per relevant nod och spänningsekvationer längs oberoende slingor.",
+      "Följ samma teckenregel över varje resistor och spänningskälla. Lös ekvationssystemet.",
+      "Beräkna effekten och kontrollera energibalans mellan levererad och förbrukad effekt."
+    ],
+    "units": "I i A; R i Ω; resistivitet ρ i Ω m; P i W. Skilj resistivitet ρ från laddningstäthet ρ.",
+    "pitfall": "Att behandla två resistorer som serie trots att ström kan förgrenas mellan dem. Att glömma att area beror på radien i kvadrat.",
+    "check": "Resistorer förbrukar I²R ≥ 0. Levererad källeffekt ska vara lika stor som total förbrukad effekt i stationärt tillstånd.",
+    "example": {
+      "question": "En ideal 12,0 V-källa driver R₁ = 2,00 Ω i serie med parallellgrenen R₂ = 6,00 Ω och R₃ = 3,00 Ω. Bestäm alla strömmar.",
+      "steps": [
+        "R₂₃ = (1/6 + 1/3)⁻¹ = 2,00 Ω; R_tot = 4,00 Ω.",
+        "I₁ = 12/4 = 3,00 A. Spänningen över parallellgrenen är 6,00 V.",
+        "I₂ = 1,00 A och I₃ = 2,00 A. Effekt: 18 + 6 + 12 = 36 W = 12·3."
+      ],
+      "answer": "I₁ = 3,00 A, I₂ = 1,00 A och I₃ = 2,00 A. Total effekt 36,0 W."
+    },
+    "book": "Lokal 15th ed.: 25.2-25.5, s. 816-832; 26.1-26.2, s. 844-854.",
+    "pdfmath": "V=IR,\\qquad R=\\rho\\ell/A,\\qquad \\sum I=0,\\quad\\sum\\Delta V=0,\\quad P=I^2R"
+  },
+  {
+    "id": "rc",
+    "title": "RC-förlopp & start/slutvärden",
+    "tag": "Kretsar",
+    "intro": "En kondensators spänning hoppar inte momentant med ändlig ström. Börja med tillståndet precis före och långt efter omkopplingen.",
+    "when": "Första ordningens linjära RC-krets med en effektiv tidskonstant och konstanta källor efter omkoppling.",
+    "formula": "V_C(t)=V_\\infty+(V_0-V_\\infty)e^{-t/\\tau},\\quad\\tau=R_{\\rm eq}C,\\quad I_C=C\\frac{dV_C}{dt}",
+    "steps": [
+      "Bestäm V₀ = V_C(0⁻) och använd kontinuitet vid t = 0.",
+      "Bestäm V∞: vid likström efter lång tid fungerar ideal kondensator som avbrott.",
+      "Beräkna resistansen sedd från kondensatorn med oberoende ideala spänningskällor kortslutna och strömkällor bortkopplade.",
+      "Skriv exponentialen och kontrollera både t = 0 och t → ∞. För tröskeltid: isolera exponentialen före logaritmen."
+    ],
+    "units": "τ i s eftersom Ω F = s. dV/dt i V/s och C dV/dt i A.",
+    "pitfall": "Att använda all resistans i kretsen i stället för resistansen sedd från kondensatorn; att använda laddningsformeln för urladdning.",
+    "check": "Efter en tidskonstant återstår 36,8 % av avvikelsen från slutvärdet. Logaritmens argument måste vara positivt och dimensionslöst.",
+    "example": {
+      "question": "En 10,0 μF-kondensator är först laddad till 8,00 V och urladdas genom 200 kΩ. Hur lång tid tar det att nå 2,00 V?",
+      "steps": [
+        "τ = RC = 2,00 s. Slutvärdet är 0 V.",
+        "2,00 = 8,00 e⁻ᵗ/² ger e⁻ᵗ/² = 1/4.",
+        "t = τ ln(4) = 2,773 s."
+      ],
+      "answer": "t ≈ 2,77 s. Energin har då minskat till 1/16 av startenergin."
+    },
+    "book": "Lokal 15th ed.: 26.4, s. 858-863.",
+    "pdfmath": "V_C=V_\\infty+(V_0-V_\\infty)e^{-t/(R_{\\rm eq}C)},\\qquad I_C=C\\frac{dV_C}{dt}"
+  },
+  {
+    "id": "magnetic",
+    "title": "Magnetfält, kraft & bana",
+    "tag": "Magnetism",
+    "intro": "Välj först om fältet ska beräknas från strömmar eller om kraften i ett redan känt fält söks.",
+    "when": "Biot-Savart för stationära strömmar; Amperes enkla integralform vid stationär symmetri. Lorentzkraft för en laddning i givna fält.",
+    "formula": "\\vec F=q(\\vec E+\\vec v\\times\\vec B),\\quad B_{\\rm ledare}=\\frac{\\mu_0I}{2\\pi r},\\quad r_{\\rm bana}=\\frac{mv_\\perp}{|q|B}",
+    "steps": [
+      "Fält från lång rak ledare: B = μ₀I/(2πr). Lång solenoid: B ≈ μ₀nI. På axeln i centrum av en cirkelslinga: B = μ₀NI/(2a).",
+      "Om geometrin är annan: använd dB = μ₀I dl × r̂/(4πr²) och integrera, eller Amperes lag när symmetrin räcker.",
+      "Använd högerhandsregeln för positiv laddning eller konventionell ström. Vänd riktning för negativ laddning.",
+      "För vinkelrät rörelse: sätt |q|vB = mv²/r. En komponent parallell med B ger spiralbana."
+    ],
+    "units": "B i tesla = N/(A m); magnetiskt flöde Φ_B i Wb = T m²; μ₀ ≈ 1,257·10⁻⁶ H/m.",
+    "pitfall": "Att låta magnetisk kraft öka farten hos en ensam partikel. F_B är vinkelrät mot hastigheten och utför inget arbete.",
+    "check": "F = |q|vB sinθ blir noll för parallell rörelse. Större B ger mindre banradie vid samma impuls.",
+    "example": {
+      "question": "En proton med v = 2,00·10⁵ m/s går vinkelrätt in i B = 0,100 T. Bestäm banradien. Bestäm också fältet 2,00 cm från en lång ledare med I = 5,00 A.",
+      "steps": [
+        "r = mₚv/(eB) = (1,673·10⁻²⁷)(2,00·10⁵)/(1,602·10⁻¹⁹·0,100).",
+        "B_ledare = μ₀·5,00/(2π·0,0200).",
+        "Riktningarna kräver en ritning av v och B respektive ledarens ström."
+      ],
+      "answer": "r ≈ 2,09 cm. B_ledare = 50,0 μT. Protonens fart är oförändrad i ett rent magnetfält."
+    },
+    "book": "Lokal 15th ed.: 27.2-27.7, s. 880-902; 28.2-28.7, s. 921-937.",
+    "pdfmath": "\\vec F=q(\\vec E+\\vec v\\times\\vec B),\\qquad B=\\frac{\\mu_0I}{2\\pi r},\\qquad r=\\frac{mv_\\perp}{|q|B}"
+  },
+  {
+    "id": "induction",
+    "title": "Induktion & Lenz lag",
+    "tag": "Magnetism",
+    "intro": "Inducerad emk kommer av ändrat magnetiskt flöde. Tecknet bestäms av den valda orienteringen och Lenz lag.",
+    "when": "Kretsar där flödet ändras genom varierande B, area eller vinkel; rörliga ledare i magnetfält.",
+    "formula": "\\mathcal{E}=-N\\frac{d\\Phi_B}{dt},\\quad\\Phi_B=\\int\\vec B\\cdot d\\vec A,\\quad\\mathcal{E}_{\\rm stav}=B\\ell v\\ (\\perp)",
+    "steps": [
+      "Rita en orienterad ytnormal och den positiva omloppsriktning som hör till den.",
+      "Skriv flödet innan du deriverar: för homogent fält Φ = BA cosθ. Alla tidsberoenden måste med.",
+      "Bestäm strömriktning separat: den inducerade strömmen motverkar förändringen i flödet.",
+      "Om kretsen är rent resistiv: I = ℰ/R. Om mekanisk effekt söks: kontrollera Fv = ℰI = I²R i idealfallet."
+    ],
+    "units": "ℰ i V; Φ_B i Wb; Wb/s = V. N är antal varv, dimensionslöst.",
+    "pitfall": "Att använda BA i stället för BA cosθ; att säga att strömmen alltid motverkar det befintliga B-fältet i stället för dess förändring.",
+    "check": "Oföränderligt flöde ger noll emk även om B är stort. Större R minskar strömmen men ändrar inte en given ideal inducerad emk.",
+    "example": {
+      "question": "En spole med N = 50 varv och area 20,0 cm² ligger vinkelrätt mot B. Fältet ökar från 0,100 till 0,300 T på 0,100 s. R = 10,0 Ω.",
+      "steps": [
+        "A = 2,00·10⁻³ m² och dB/dt = 2,00 T/s.",
+        "|ℰ| = NA·dB/dt = 0,200 V. |I| = 0,0200 A.",
+        "Strömmen skapar ett B-fält mot det ökande yttre flödet."
+      ],
+      "answer": "|ℰ| = 0,200 V och |I| = 20,0 mA. Ange strömriktningen med en markerad normal."
+    },
+    "book": "Lokal 15th ed.: 29.2-29.5, s. 955-969.",
+    "pdfmath": "\\mathcal{E}=-N\\frac{d\\Phi_B}{dt},\\qquad \\Phi_B=\\int\\vec B\\cdot d\\vec A,\\qquad |\\mathcal{E}|=B\\ell v"
+  },
+  {
+    "id": "oscillations",
+    "title": "Induktans, RL, LC & växelström",
+    "tag": "Kretsar",
+    "intro": "Välj rätt regim: omkopplingsförlopp, fri ideal svängning eller stationär sinusdrift. Formlerna får inte bytas mellan dessa regimer.",
+    "when": "Linjär induktans. RL som ett första ordningens förlopp; ideal LC utan förluster; serie-RLC i stationär sinusdrift.",
+    "formula": "\\tau_{RL}=L/R,\\quad U_L=\\tfrac12LI^2,\\quad\\omega_0=1/\\sqrt{LC},\\quad Z=\\sqrt{R^2+(\\omega L-1/(\\omega C))^2}",
+    "steps": [
+      "RL efter omkoppling: I(t) = I∞ + (I₀ - I∞) exp(-tR/L). Induktorströmmen är kontinuerlig vid ändlig spänning.",
+      "Ideal LC: använd energin Q²/(2C) + LI²/2 = konstant och ω₀ = 1/√(LC).",
+      "Serie-RLC med sinusdrift: beräkna reaktanserna X_L = ωL och X_C = 1/(ωC). I_rms = V_rms/Z.",
+      "Aktiv medeleffekt: P = I_rms²R = V_rms I_rms cosφ med tanφ = (X_L - X_C)/R. Skilj toppvärden från rms."
+    ],
+    "units": "L i H = V s/A; ω i rad/s; Z och X i Ω; f = ω/(2π).",
+    "pitfall": "Att blanda vinkelfrekvens och frekvens. Vid resonans blir serieimpedansen R, inte noll om resistansen är positiv.",
+    "check": "Ω² under roten i Z. I ideal LC går energi mellan E- och B-fält; summan är konstant. Vid mycket låg ω blockerar seriekondensatorn sinusström.",
+    "example": {
+      "question": "En ideal LC-krets har L = 20,0 mH och C = 5,00 μF. Kondensatorn laddas först till 10,0 V. Bestäm frekvens och maximal ström.",
+      "steps": [
+        "LC = 1,00·10⁻⁷ s²; ω₀ = 3162 rad/s och f₀ = 503 Hz.",
+        "Startenergi CV²/2 = 2,50·10⁻⁴ J.",
+        "När all energi är magnetisk: LI_max²/2 = CV²/2, så I_max = V√(C/L)."
+      ],
+      "answer": "f₀ ≈ 503 Hz och I_max ≈ 0,158 A. Detta gäller utan resistiva förluster."
+    },
+    "book": "Lokal 15th ed.: 30.2-30.6, s. 992-1009; 31.2-31.5, s. 1022-1036.",
+    "pdfmath": "\\tau_{RL}=L/R,\\quad U_L=LI^2/2,\\quad\\omega_0=1/\\sqrt{LC},\\quad Z=\\sqrt{R^2+(\\omega L-1/(\\omega C))^2}"
+  },
+  {
+    "id": "waves",
+    "title": "Vågfunktion, sträng & resonans",
+    "tag": "Vågor",
+    "intro": "Läs av den matematiska vågen innan du räknar. Vågens utbredningshastighet är inte samma som en materialpunkts hastighet.",
+    "when": "Linjär harmonisk våg, idealt spänd sträng med liten amplitud; stående vågor med givna randvillkor.",
+    "formula": "y(x,t)=A\\cos(kx-\\omega t+\\phi),\\quad v=\\omega/k=f\\lambda,\\quad v_{\\rm str\\ddot ang}=\\sqrt{T/\\mu},\\quad f_n=nv/(2L)",
+    "steps": [
+      "Identifiera amplitud, k, ω och fas. kx - ωt går åt +x; kx + ωt går åt -x.",
+      "Beräkna λ = 2π/k, f = ω/(2π) och v = ω/k. Materialhastigheten är ∂y/∂t.",
+      "Sträng: μ = massa/längd och T är dragkraft. Kontrollera att T inte används som symbol för period samtidigt.",
+      "Rita noder och bukar. Fast-fast och öppet-öppet rör har λ_n = 2L/n; öppet-stängt rör har udda harmoniska f_n = (2n-1)v/(4L)."
+    ],
+    "units": "A och λ i m; k i rad/m; ω i rad/s; μ i kg/m; dragkraft T i N. Fas i radianer.",
+    "pitfall": "Att sätta λ = 1/k. Att ge ett stängt rör samma randvillkor som ett öppet. För ljud är trycknod och förskjutningsnod motsatta.",
+    "check": "Större dragkraft ger högre stränghastighet. Längre sträng eller rör ger lägre grundfrekvens vid samma hastighet.",
+    "example": {
+      "question": "En sträng är 0,800 m lång, har linjetäthet 2,00 g/m och spänns med 50,0 N. Båda ändar är fasta. Bestäm grundton och andra överton.",
+      "steps": [
+        "μ = 0,00200 kg/m. v = √(50,0/0,00200) = 158,1 m/s.",
+        "f₁ = v/(2L) = 98,8 Hz.",
+        "Andra överton är tredje harmoniska: f₃ = 3f₁."
+      ],
+      "answer": "Grundton 98,8 Hz; andra överton 296 Hz. Noder finns i båda ändar."
+    },
+    "book": "Lokal 15th ed.: 15.2-15.8, s. 466-491; ljudresonans 16.4, s. 514.",
+    "pdfmath": "y=A\\cos(kx-\\omega t+\\phi),\\quad v=\\omega/k=f\\lambda,\\quad v=\\sqrt{T/\\mu},\\quad f_n=nv/(2L)"
+  },
+  {
+    "id": "sound",
+    "title": "Ljudnivå, intensitet & Doppler",
+    "tag": "Vågor",
+    "intro": "Decibel är en logaritm av ett intensitetsförhållande. Doppler beror på källa och observatörs rörelse relativt mediet.",
+    "when": "Fri sfärisk utbredning utan absorption/reflektion; ljud i stilla homogent medium. Dopplerformeln nedan gäller rörelse längs synlinjen och subsoniska hastigheter.",
+    "formula": "\\beta=10\\log_{10}(I/I_0),\\quad I=P/(4\\pi r^2),\\quad f_o=f_s\\frac{v+v_o}{v-v_s}",
+    "steps": [
+      "Gå från nivå till intensitet med I = I₀·10^(β/10); I₀ = 10⁻¹² W/m².",
+      "För oberoende okorrelerade källor adderas intensiteter, inte dB. Koherenta vågor kräver fasbehandling.",
+      "Vid sfärisk spridning: I₂/I₁ = (r₁/r₂)² och β₂ - β₁ = -20 log₁₀(r₂/r₁).",
+      "I Dopplerformeln definieras v_o positiv när observatören rör sig mot källan, v_s positiv när källan rör sig mot observatören. Rita rörelsen före teckenval."
+    ],
+    "units": "I i W/m²; P i W; β i dB; alla hastigheter i m/s. dB är en dimensionslös logaritmisk nivå.",
+    "pitfall": "Att använda 20 log för intensitetsförhållandet. 20 log hör till amplitudförhållanden när intensiteten är proportionell mot amplituden i kvadrat.",
+    "check": "Dubblat avstånd sänker fri ljudnivå cirka 6,02 dB. När källa och observatör närmar sig varandra ska frekvensen öka.",
+    "example": {
+      "question": "En liten ljudkälla ger 80,0 dB på 2,00 m. Bestäm nivån på 8,00 m utan absorption. En separat 1000 Hz-källa närmar sig en stilla observatör med 20,0 m/s; v = 340 m/s.",
+      "steps": [
+        "Δβ = -20 log₁₀(8/2) = -12,04 dB.",
+        "β₂ = 67,96 dB.",
+        "Doppler: f_o = 1000·340/(340-20) = 1062,5 Hz."
+      ],
+      "answer": "68,0 dB på 8,00 m; observerad frekvens ≈ 1,06 kHz i Dopplerexemplet."
+    },
+    "book": "Lokal 15th ed.: 16.3, s. 510; 16.6-16.8, s. 520-529.",
+    "pdfmath": "\\beta=10\\log_{10}(I/I_0),\\quad I=P/(4\\pi r^2),\\quad f_o=f_s\\frac{v+v_o}{v-v_s}"
+  },
+  {
+    "id": "polarization",
+    "title": "EM-vågor, brytning & polarisation",
+    "tag": "Optik",
+    "intro": "I en plan EM-våg är E, B och utbredningsriktningen vinkelräta. Polarisatorer verkar på E-fältets riktning.",
+    "when": "Plan sinusformad EM-våg i vakuum för E = cB och intensitetsformeln. Ideala polarisatorer, enkla gränsytor mellan transparenta medier.",
+    "formula": "c=1/\\sqrt{\\mu_0\\epsilon_0},\\quad E_0=cB_0,\\quad I=\\tfrac12\\epsilon_0cE_0^2,\\quad I_{\\rm ut}=I_{\\rm in}\\cos^2\\theta,\\quad n_1\\sin\\theta_1=n_2\\sin\\theta_2",
+    "steps": [
+      "Bestäm om E är toppvärde eller rms. Med rms är I = ε₀cE_rms² i vakuum. Utbredning följer E × B.",
+      "Opolariserat ljus genom första idealpolarisatorn: I₁ = I₀/2. Linjärt polariserat ljus använder Malus lag direkt.",
+      "För varje nästa polarisator används vinkeln relativt den föregående transmissionsaxeln. Multiplicera transmissionsfaktorerna.",
+      "Vid brytning är frekvensen oförändrad, medan v = c/n och λ = λ₀/n. Totalreflektion kräver n₁ > n₂ och θ₁ > arcsin(n₂/n₁)."
+    ],
+    "units": "E i V/m; B i T; I i W/m²; n dimensionslöst. Vinklar mäts mot normalen vid Snells lag.",
+    "pitfall": "Att halvera intensiteten före varje polarisator. Efter den första är ljuset polariserat; följande steg styrs av relativa vinklar.",
+    "check": "En ideal passiv polarisator kan inte öka intensiteten. Vid normal infallsvinkel ska den brutna strålen också följa normalen.",
+    "example": {
+      "question": "Opolariserat ljus med I₀ = 120 W/m² går genom två idealpolarisatorer med 30,0° mellan axlarna. Bestäm intensiteten och E₀ i vakuum efter den andra.",
+      "steps": [
+        "Efter första polarisatorn: I₁ = 60,0 W/m².",
+        "I₂ = I₁ cos²30° = 45,0 W/m².",
+        "E₀ = √(2I₂/(ε₀c)) = 184 V/m."
+      ],
+      "answer": "I₂ = 45,0 W/m² och E₀ ≈ 184 V/m. B₀ ≈ 6,14·10⁻⁷ T."
+    },
+    "book": "Lokal 15th ed.: 32.2-32.4, s. 1052-1066; 33.2-33.5, s. 1079-1097.",
+    "pdfmath": "E_0=cB_0,\\quad I=\\epsilon_0cE_0^2/2,\\quad I_{ut}=I_{in}\\cos^2\\theta,\\quad n_1\\sin\\theta_1=n_2\\sin\\theta_2"
+  },
+  {
+    "id": "interference",
+    "title": "Interferens & tunna skikt",
+    "tag": "Optik",
+    "intro": "Summera faser, inte bara geometriska väglängder. Reflexion kan lägga till en halv period.",
+    "when": "Koherenta vågor med stabil relativ fas. Dubbelspaltsformeln förutsätter samma startfas; tunnfilm kräver att reflexernas fassprång räknas.",
+    "formula": "\\Delta\\phi=\\frac{2\\pi}{\\lambda_0}\\Delta(\\text{optisk väg})+\\Delta\\phi_{\\rm ref},\\quad d\\sin\\theta=m\\lambda,\\quad I=I_1+I_2+2\\sqrt{I_1I_2}\\cos\\Delta\\phi",
+    "steps": [
+      "Rita de två strålarna eller vågvägarna. Beräkna optisk väglängd Σnℓ, inte bara geometrisk längd.",
+      "Reflexion mot högre brytningsindex ger π fassprång för E-fältet vid normal infallsvinkel; mot lägre ger inget sådant språng.",
+      "Konstruktivt: total Δφ = 2πm. Destruktivt: Δφ = (2m+1)π. Bestäm villkoret efter att reflexionsfaserna är med.",
+      "Dubbelspalt långt från skärmen: Δℓ = d sinθ. Vid små vinklar y_m ≈ mλL/d. Tunnfilm: extra optisk väg är 2nt cosθ_t."
+    ],
+    "units": "d, t, λ, y och L i m; fas i rad. λ₀ är vakuumvåglängd; λ = λ₀/n i material.",
+    "pitfall": "Att memorera ett tunnfilmsvillkor utan att kontrollera hur många reflexioner som får π-språng. En fasvändning byter ljust och mörkt.",
+    "check": "Om två lika starka vågor har Δφ = π ska total intensitet bli noll. Vid större spaltavstånd blir dubbelspaltens fransavstånd mindre.",
+    "example": {
+      "question": "En tunn film med n = 1,40 ligger på glas med n = 1,60, omgiven av luft. Vilken minsta positiva filmtjocklek ger destruktiv reflexion vid λ₀ = 560 nm och normalt infall?",
+      "steps": [
+        "Båda reflexionerna går mot högre index och får därför samma π-språng. Relativ reflexionsfas är noll.",
+        "Destruktivt kräver 2nt = (m + 1/2)λ₀. Minsta positiva tjocklek har m = 0.",
+        "t = λ₀/(4n) = 560/(4·1,40) nm."
+      ],
+      "answer": "t = 100 nm. Resultatet gäller de två reflekterade strålarnas fas; fullständig utsläckning kräver dessutom lika amplituder."
+    },
+    "book": "Lokal 15th ed.: 35.1-35.4, s. 1159-1175.",
+    "pdfmath": "\\Delta\\phi=\\frac{2\\pi\\Delta(n\\ell)}{\\lambda_0}+\\Delta\\phi_{ref},\\quad I=I_1+I_2+2\\sqrt{I_1I_2}\\cos\\Delta\\phi"
+  },
+  {
+    "id": "diffraction",
+    "title": "Diffraktion, gitter & upplösning",
+    "tag": "Optik",
+    "intro": "Enkelspaltens minima, gittrets huvudmaxima och cirkulär öppnings upplösning har olika villkor. Identifiera modellen innan du väljer formel.",
+    "when": "Fraunhoferområde eller linsens fokalplan. Ideal enkelspalt/gitter; Rayleighs kriterium för cirkulär öppning.",
+    "formula": "a\\sin\\theta=m\\lambda\\ (m\\ne0),\\quad d\\sin\\theta=m\\lambda,\\quad\\theta_{\\rm min}\\simeq1.22\\lambda/D,\\quad R_{\\rm gitter}=mN",
+    "steps": [
+      "Enkelspalt: a är spaltbredd. Minima ges av a sinθ = mλ, m = ±1, ±2, ...; centralmaximum ligger mellan de första minima.",
+      "Gitter: d är avståndet mellan spalter; om linjetätheten är n_l gäller d = 1/n_l. Huvudmaxima har heltalsordning m.",
+      "Kontrollera att |mλ/d| ≤ 1. Skärmläget ges exakt av y = L tanθ; små vinklar ger y ≈ Lθ.",
+      "Cirkulär apertur: Rayleighvinkel ≈ 1,22λ/D i radianer. Gitterupplösning λ/Δλ = mN kräver N belysta spalter."
+    ],
+    "units": "a, d, D och λ i m; θ i rad vid småvinkelapproximation. Linjetäthet måste omvandlas från per mm till per m.",
+    "pitfall": "Att använda enkelspaltens minimivillkor som maxvillkor. Att skriva gitteravstånd som antal linjer per mm utan att invertera.",
+    "check": "Mindre öppning ger större diffraktionsvinkel. Första enkelspaltsminimum finns inte om λ/a > 1. Större belyst gitter ger bättre spektral upplösning.",
+    "example": {
+      "question": "En enkelspalt har bredd a = 0,200 mm och belyses med λ = 500 nm. Skärmen är 2,00 m bort. Bestäm centralmaximums bredd i småvinkelapproximation.",
+      "steps": [
+        "Första minimum: θ ≈ λ/a = 2,50·10⁻³ rad.",
+        "Avstånd från centrum till första minimum: y₁ ≈ Lλ/a = 5,00 mm.",
+        "Centralmaximum sträcker sig från -y₁ till +y₁."
+      ],
+      "answer": "Centralmaximums bredd ≈ 10,0 mm. θ är liten, så approximationen är väl motiverad."
+    },
+    "book": "Lokal 15th ed.: 36.1-36.5, s. 1185-1200; 36.7, s. 1203.",
+    "pdfmath": "a\\sin\\theta=m\\lambda\\ (m\\ne0),\\quad d\\sin\\theta=m\\lambda,\\quad\\theta_{min}\\simeq1.22\\lambda/D,\\quad R=mN"
+  },
+  {
+    "id": "optics",
+    "title": "Linser & geometrisk optik",
+    "tag": "Optik",
+    "intro": "Bilda en bild i taget. Bilden från ett optiskt element blir objekt för nästa, med avstånd räknade från respektive element.",
+    "when": "Tunna linser och paraxiala strålar. Här används real-positiv konvention: s > 0 för verkligt objekt på infallssidan, s′ > 0 för verklig bild på utgångssidan; f > 0 för samlingslins.",
+    "formula": "\\frac{1}{f}=\\frac{1}{s}+\\frac{1}{s\\prime},\\quad M=-\\frac{s\\prime}{s},\\quad M_{\\rm tot}=\\prod_iM_i",
+    "steps": [
+      "Rita huvudaxel, ljusets riktning, linser och brännpunkter. Skriv vilken teckenkonvention du använder.",
+      "För varje lins: mät objektavståndet från just den linsen. Använd 1/s′ = 1/f - 1/s och beräkna M = -s′/s.",
+      "Flera linser: placera första bilden i ett gemensamt koordinatsystem. Vid linsavstånd d gäller s₂ = d - s₁′ för ljus åt höger. s₂ < 0 betyder virtuellt objekt.",
+      "Multiplicera förstoringarna. Beskriv slutbild som verklig/virtuell, rättvänd/upp-och-ned och förstorad/förminskad. Gör ett stråldiagram som kontroll."
+    ],
+    "units": "Alla längder i samma enhet; f, s och s′ kan räknas i cm om de används konsekvent. M är dimensionslös. Linsstyrka 1/f i dioptrier när f anges i meter.",
+    "pitfall": "Att sätta s₂ lika med s₁′ i en två-linsuppgift; att byta teckenkonvention halvvägs. Bilden kan bli ett virtuellt objekt för nästa lins.",
+    "check": "För en samlingslins och verkligt objekt mycket långt bort ska s′ → f. Ett objekt innanför brännvidden ger virtuell bild, s′ < 0, och positiv förstoring.",
+    "example": {
+      "question": "Två samlingslinser har f₁ = 10,0 cm och f₂ = 15,0 cm. De sitter 50,0 cm isär. Ett objekt finns 30,0 cm före den första. Bestäm slutbilden.",
+      "steps": [
+        "För lins 1: 1/s₁′ = 1/10 - 1/30, alltså s₁′ = 15,0 cm och M₁ = -0,500.",
+        "För lins 2: s₂ = 50,0 - 15,0 = 35,0 cm. 1/s₂′ = 1/15 - 1/35, alltså s₂′ = 26,25 cm.",
+        "M₂ = -26,25/35,0 = -0,750. M_tot = (+0,375)."
+      ],
+      "answer": "Slutbilden är verklig, 26,3 cm efter lins 2, rättvänd relativt ursprungsobjektet och 0,375 gånger så stor."
+    },
+    "book": "Lokal 15th ed.: 34.4, s. 1127-1135; avbildning 34.1-34.3, s. 1110-1127.",
+    "pdfmath": "\\frac{1}{f}=\\frac{1}{s}+\\frac{1}{s\\prime},\\qquad M=-\\frac{s\\prime}{s},\\qquad M_{tot}=\\prod_iM_i"
+  }
+]

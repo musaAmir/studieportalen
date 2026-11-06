@@ -1,0 +1,132 @@
+{
+  "verifiedAt": "2026-11-06",
+  "course": {
+    "code": "SK1115",
+    "name": "Elektromagnetism och vågrörelselära",
+    "credits": 7.5,
+    "offering": "HT 2026-51004",
+    "source": "https://www.kth.se/student/kurser/kurs/SK1115?startterm=20262",
+    "syllabusValidFrom": "HT2020",
+    "modules": [
+      {
+        "code": "TEN1",
+        "credits": 4.5,
+        "grade": "A–F"
+      },
+      {
+        "code": "INL1",
+        "credits": 1.5,
+        "grade": "P/F"
+      },
+      {
+        "code": "LAB1",
+        "credits": 1.5,
+        "grade": "P/F"
+      }
+    ]
+  },
+  "exam": {
+    "date": "2027-01-07",
+    "start": "08:00",
+    "end": "13:00",
+    "timezone": "Europe/Stockholm",
+    "status": "Verifierad i KTH-länkad TimeEdit 2026-11-06",
+    "reservationId": "1019634",
+    "source": "https://cloud.timeedit.net/kth/web/public01/s.html?enddate=20270111&object=SK1115-51004+%28HT26%29&p=0.m%2C2.w&sid=10&startdate=20260824",
+    "registrationStart": "2026-11-26",
+    "registrationEnd": "2026-12-10",
+    "registrationSource": "https://www.kth.se/2.237/lasarsindelning-1.912374",
+    "note": "Anmälningsperioden gäller tentaperiod 2. Kontrollera din personliga anmälningsmöjlighet och sal i Ladok/KTH."
+  },
+  "currentMemo": {
+    "url": "https://www.kth.se/kurs-pm/SK1115/SK111520262-51004",
+    "version": 1,
+    "published": "2026-08-04 15:23:55",
+    "literature": "Young & Freedman, University Physics with Modern Physics, upplaga 15, Global edition",
+    "olderEditions": "PM anger att 13/14 torde fungera; 12 i nödfall.",
+    "grading": {
+      "E": "Grundläggande problem inom några kursområden, med bedömning av rimlighet.",
+      "C": "Grundläggande och avancerade problem inom några kursområden, med bedömning av rimlighet.",
+      "A": "Grundläggande och avancerade problem inom många kursområden, med bedömning av rimlighet."
+    },
+    "finalGrade": "TEN1 avgör kursens slutbetyg; även INL1 och LAB1 måste vara godkända.",
+    "changes": [
+      "Linslaborationen ersätts med Ljusets egenskaper.",
+      "Quiz ses över. Minst 60 procent svarsfrekvens krävs inom vardera kursdelen, utöver korrekthetskraven."
+    ],
+    "notSpecified": [
+      "Hjälpmedelsregler för tentamen i januari 2027",
+      "Numeriska betygsgränser eller överföring mellan A/B",
+      "Giltighet för tidigare kontrollskrivning"
+    ]
+  },
+  "historicalRules": {
+    "status": "Historiskt verifierat, inte bekräftat för januari 2027",
+    "source": "https://kursinfostorageprod.blob.core.windows.net/memo-blob-container/memo-SK111520232-f481b85898af.pdf",
+    "offering": "HT2023",
+    "printedAids": "Alla hjälpmedel i utskriven form var tillåtna, även egna formler och kursbok.",
+    "calculator": "Programmerbara/grafritande miniräknare var tillåtna.",
+    "communication": "Dator, mobil, läsplatta och andra kommunikationshjälpmedel var förbjudna. E-bok endast som fysisk utskrift.",
+    "Apoints": 5,
+    "Bpoints": 3,
+    "passA": 3,
+    "Bthresholds": {
+      "D": 0.5,
+      "C": 1,
+      "B": 1.5,
+      "A": 2
+    },
+    "transfer": "Från HT22 kunde poäng flyttas mellan delarna med halvering av överförda poäng. A=5 och B=0 gav C. HT20/21 saknade sådan överföring.",
+    "controlTest": "HT23 gav godkänd KS automatisk poäng på A1, men tidigare års giltighet för 2027 är inte verifierad."
+  },
+  "localBook": {
+    "filename": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
+    "pdfPages": 1587,
+    "edition": "15, Extended Edition, ISBN 978-0-135-15955-2 enligt förordets PDF-sida 7",
+    "globalEditionConfirmed": false,
+    "warning": "Lokal PDF är inte verifierad som Global edition. Använd egna pärmavsnitt eller kontrollerade avsnittsrubriker. Överför inte sidnummer eller övningsnummer mellan utgåvor utan kontroll. Publicera inte bokfilen."
+  },
+  "historicalContent": {
+    "source": "https://kursinfostorageprod.blob.core.windows.net/memo-blob-container/memo-SK111520232-f481b85898af.pdf",
+    "chapters": {
+      "Mekaniska vågor och akustik": "15–16",
+      "Elektromagnetism": "21–32",
+      "Optik": "33–36"
+    },
+    "status": "HT2023 kapitelomfattning; nuvarande PM anger ämnen men ingen full kapitelplan."
+  },
+  "officialExamLinks": [
+    {
+      "date": "2021-04-06",
+      "exam": "https://canvas.kth.se/courses/34717/files/5622652/download",
+      "solutions": "https://canvas.kth.se/courses/34717/files/5622304/download"
+    },
+    {
+      "date": "2022-01-17",
+      "exam": "https://canvas.kth.se/courses/34717/files/5622297/download",
+      "solutions": "https://canvas.kth.se/courses/34717/files/5622172/download"
+    },
+    {
+      "date": "2022-04-19",
+      "exam": "https://canvas.kth.se/courses/34717/files/5622281/download",
+      "solutions": "https://canvas.kth.se/courses/34717/files/5622505/download"
+    }
+  ],
+  "officialExamLinkProvenance": "Listade i det offentliga HT2022-kurs-PM: https://kursinfostorageprod.blob.core.windows.net/memo-blob-container/memo-SK111520222-84b539954481.pdf, PDF-sida 8.",
+  "officialDownloadStatus": "Januari och april 2026 samt problemlistan hämtades direkt från Canvas HT25 via webbläsaren 2026-11-06. Äldre 9 tentor återfanns lokalt. Motsvarande datumslänkar verifierades i Canvas-samlingen; identiska binärfiler för äldre lokala sammanfogningar har inte kontrollerats.",
+  "historySource": "https://www.kth.se/kursutveckling/SK1115",
+  "unresolved": [
+    "Bekräfta hjälpmedlen för 7 januari 2027 i aktuellt Canvas-rum eller med examinator innan pärmen används på tentan.",
+    "Bekräfta numeriska betygsregler för 2027; inga sådana finns i öppna HT26-PM.",
+    "Kontrollera att tidigare INL1/LAB1 är registrerade och vilken kursomgång/KS som gäller för omregistrerad student."
+  ],
+  "userProvidedCanvas": {
+    "url": "https://canvas.kth.se/courses/56416/modules",
+    "offering": "HT25",
+    "verifiedBy": "Huvudagenten i Chrome 2026-11-06",
+    "gradingUrl": "https://canvas.kth.se/courses/56416/pages/ten1-tentamen",
+    "aidsUrl": "https://canvas.kth.se/courses/56416/pages/tillatna-hjalpmedel-vid-tentamen-och-kontrollskrivning",
+    "findings": "Bekräftar tryckt material och programmerbar räknare samt poängöverföring med halvering. Kursrummet gäller HT25, inte verifierat HT26.",
+    "status": "Senaste direkt kontrollerade detaljerade regler. Kräver bekräftelse för januari 2027."
+  }
+}
