@@ -2,7 +2,7 @@
 'use strict';
 const modules=COURSE.modules,main=document.getElementById('main');
 const initial={checks:{},quiz:{},notes:{},cards:{},plan:{},view:'home',module:'sprak',tab:'theory',cardIndex:0,cardFilter:'all',cardMode:'all',cardRevealed:false,mockScores:{},mockAnswers:{},mockRevealed:{},examModule:'all',examPaper:'all',diagnosticUnlocked:false};
-let state;try{state={...initial,...JSON.parse(localStorage.getItem('sf1688-v1')||'{}')}}catch{state={...initial}}
+let state;try{state={...structuredClone(initial),...JSON.parse(localStorage.getItem('sf1688-v1')||'{}')}}catch{state={...structuredClone(initial)}}
 const compass = '../index.html';
 const query = new URLSearchParams(location.search);
 const requested = query.get('view');
@@ -82,7 +82,7 @@ document.addEventListener('change',async e=>{const el=e.target;if(el.dataset.che
 if(el.id==='card-filter'||el.id==='card-mode'){state[el.id==='card-filter'?'cardFilter':'cardMode']=el.value;state.cardIndex=0;state.cardRevealed=false;save();preserveRender()}
 if(['pa','pb','pc','pd'].includes(el.id)){polyUpdate();math(document.getElementById('poly-result'))}
 if(el.id==='exam-paper'||el.id==='exam-module'){state[el.id==='exam-paper'?'examPaper':'examModule']=el.value;save();preserveRender()}
-if(el.id==='import-file'&&el.files[0]){try{const p=JSON.parse(await el.files[0].text());if(p.version!==1||!p.data||typeof p.data.checks!=='object')throw Error();if(confirm('Ersätt nuvarande framsteg med den importerade kopian?')){state={...initial,...p.data};save();render();toast('Framsteg importerade.')}}catch{toast('Filen är inte en giltig export från Tentaverkstaden.')}}
+if(el.id==='import-file'&&el.files[0]){try{const p=JSON.parse(await el.files[0].text());if(p.version!==1||!p.data||typeof p.data.checks!=='object')throw Error();if(confirm('Ersätt nuvarande framsteg med den importerade kopian?')){state={...structuredClone(initial),...p.data};save();render();toast('Framsteg importerade.')}}catch{toast('Filen är inte en giltig export från Tentaverkstaden.')}}
 });
 const paperName=id=>({'okt23':'Oktober 2023','dec23':'December 2023','okt24':'Oktober 2024','dec24':'December 2024','okt25':'Oktober 2025','dec25':'December 2025'}[id]||id);
 function math(root=main){if(window.renderMathInElement)renderMathInElement(root,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false,strict:false});}
@@ -118,4 +118,6 @@ const initialCase = location.hash.slice(1);
 if (/^case-(okt|dec)2[3-5]-[5-8]$/.test(initialCase)) {
   document.getElementById(initialCase)?.scrollIntoView();
 }
+
+{const adapter={read:()=>state,apply:(next,paint)=>{state=window.StudySyncCore.overlay('sf1688-v1',state,next);if(paint)preserveRender();}};if(window.StudySync)window.StudySync.register('sf1688-v1',adapter);else(window.StudySyncQueue??=[]).push(['sf1688-v1',adapter]);}
 })();
