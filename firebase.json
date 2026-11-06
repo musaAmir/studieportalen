@@ -1,6 +1,21 @@
 {
   "firestore": {
+    "database": "(default)",
+    "location": "europe-west1",
     "rules": "firebase/firestore.rules",
     "indexes": "firebase/firestore.indexes.json"
+  },
+  "auth": {
+    "providers": {
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "Studieportalen",
+        "supportEmail": "ml.amirmusa@gmail.com",
+        "authorizedRedirectUris": [
+          "https://studieportalen-amir-2026.firebaseapp.com/__/auth/handler",
+          "https://musaamir.github.io",
+          "http://localhost"
+        ]
+      }
+    }
   }
 }

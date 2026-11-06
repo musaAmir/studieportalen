@@ -8,7 +8,8 @@
   const rawSet=Storage.prototype.setItem,rawRemove=Storage.prototype.removeItem;
   const device=crypto.randomUUID(),adapters=new Map(),stores={};
   let config,auth,db,F,A,user=null,epoch=0,counter=0,ready=false,busy=false,applying=false;
-  let viewOwner=localStorage.getItem(OWNER);
+  function ownerId(){const raw=localStorage.getItem(OWNER);try{const value=JSON.parse(raw);return typeof value==='string'?value:raw}catch{return raw}}
+  let viewOwner=ownerId();
   let phase='loading',message='',timer,lastSaved=null,pendingView=false,localError=false;
   let unsubscribers=[],panel,button;
   const parse=(s,fallback)=>{try{return JSON.parse(s)||fallback}catch{return fallback}};
@@ -33,7 +34,7 @@
     if(stores[key])stores[key].mirror=C.clone(next);paint();
   }
   function applyMerged(key){const s=stores[key],merged=C.merge(key,s.ops,allPending(user.uid,key));counter=Math.max(counter,C.maxClock(merged));deliver(key,C.materialize(key,merged,s.mirror));s.mirror=read(key);cache()}
-  function observe(key,value){if(applying||!keys.includes(key)||!user||!ready||localStorage.getItem(OWNER)!==user.uid)return;
+  function observe(key,value){if(applying||!keys.includes(key)||!user||!ready||ownerId()!==user.uid)return;
     const s=stores[key];if(!s)return;const before=s.mirror,ledger=C.merge(key,s.ops,allPending(user.uid,key));const diff=C.changes(key,before,value,ledger,device,Math.max(counter,C.maxClock(ledger)));counter=diff.counter;
     if(!queue(key,diff.patch))return;s.mirror=C.clone(value);cache();schedule();paint();
   }
@@ -58,7 +59,7 @@
     if(owner&&owner!==next.uid)saveDraft(owner);
     const cached=parse(localStorage.getItem(cacheKey(next.uid)),{stores:{}});counter=cached.counter||0;
     for(const key of keys){const old=cached.stores?.[key]||{};stores[key]={ops:old.ops||{},recovery:old.recovery||{},mirror:(owner===next.uid||firstGuest)?before[key]:(old.mirror||C.clone(C.schemas[key].defaults)),initialized:!!old.initialized,seed:(owner===next.uid||firstGuest)?before[key]:null};if(owner!==next.uid&&!firstGuest)deliver(key,stores[key].mirror,true)}
-    persist(OWNER,next.uid);viewOwner=next.uid; // A different account is never bootstrapped from the previous account's mirrors.
+    try{rawSet.call(localStorage,OWNER,next.uid)}catch{localError=true;phase='error';message='Kontots lokala kopia kunde inte sparas. Tillåt lagring i webbläsaren och ladda om sidan.';paint();return}viewOwner=next.uid;
     if(owner&&owner!==next.uid){location.reload();return}
     ready=true;phase='connecting';paint();
     for(const key of keys){const s=stores[key],ref=F.doc(db,'users',next.uid,'study',C.schemas[key].id);let first=true;
@@ -71,7 +72,7 @@
       },error=>{if(mine===epoch){phase='error';message=friendly(error);paint()}}));
     }
   }
-  function label(){if(phase==='disabled')return 'Sparas på enheten';if(phase==='loading')return 'Sparning…';if(phase==='error')return 'Sparning behöver hjälp';if(!user)return 'Spara mellan enheter';if(phase==='offline')return 'Sparat på enheten · offline';if(phase==='connecting')return 'Hämtar din sparning…';if(pendingTotal()||phase==='saving')return 'Sparar…';return pendingView?'Sparat · nya ändringar':'Sparat i molnet'}
+  function label(){if(phase==='disabled')return 'Sparas på enheten';if(phase==='loading')return 'Sparning…';if(phase==='error')return 'Sparning behöver hjälp';if(phase==='connecting'&&!user)return 'Loggar in…';if(!user)return 'Spara mellan enheter';if(phase==='offline')return 'Sparat på enheten · offline';if(phase==='connecting')return 'Hämtar din sparning…';if(pendingTotal()||phase==='saving')return 'Sparar…';return pendingView?'Sparat · nya ändringar':'Sparat i molnet'}
   function paint(){if(button){button.textContent=label();button.dataset.state=phase;button.setAttribute('aria-label',label()+'. Öppna sparinställningar')}if(!panel?.open)return;const body=panel.querySelector('[data-sync-body]');if(!body)return;
     const recovery=Object.entries(stores).flatMap(([key,s])=>Object.entries(s.recovery||{}).map(([id,v])=>({key,id,...v})));
     body.innerHTML=`<p>${phase==='disabled'?'Automatisk sparning mellan enheter förbereds. Dina framsteg fortsätter att sparas i den här webbläsaren.':user?'Dina framsteg hör till <strong>'+esc(user.email||'ditt Google-konto')+'</strong>. Använd samma konto på mobilen och andra datorer.':'Logga in med ditt Google-konto för att spara avbockningar, anteckningar och provresultat mellan dator och telefon.'}</p><p class="study-sync-status" role="status">${esc(label())}${lastSaved?' · '+lastSaved.toLocaleTimeString('sv-SE',{hour:'2-digit',minute:'2-digit'}):''}</p>${message?'<p class="study-sync-notice">'+esc(message)+'</p>':''}${pendingView?'<p>Ändringar från en annan enhet har kommit in. De visas nästa gång du byter vy, så att pågående inmatning kan fortsätta.</p>':''}<div class="study-sync-actions">${config?.enabled?(user?'<button type="button" data-sync-action="retry">Synkronisera nu</button><button type="button" data-sync-action="logout">Logga ut</button>':'<button type="button" class="study-sync-primary" data-sync-action="login">Fortsätt med Google</button>'):''}<button type="button" data-sync-action="backup">Ladda ned säkerhetskopia</button></div><p class="study-sync-small">Kursmaterialet är öppet utan inloggning. Personliga framsteg kan bara läsas av det konto som sparat dem. Tema, timer och aktuell vy stannar på varje enhet.</p>${recovery.length?'<details><summary>Samtidiga ändringar · '+recovery.length+' sparade versioner</summary><p>Båda versionerna bevaras om två enheter ändrar samma fält samtidigt. Den aktuella versionen används i kursen.</p><button type="button" data-sync-action="recovery">Ladda ned alternativa versioner</button></details>':''}${user&&localStorage.getItem('studieportalen-sync-migration-v1:'+user.uid)?'<button type="button" data-sync-action="migration">Hämta tidigare lokal kopia</button>':''}${user&&localStorage.getItem('studieportalen-sync-draft-v1:'+user.uid)?'<button type="button" data-sync-action="draft">Hämta tidigare formulärutkast</button>':''}`;

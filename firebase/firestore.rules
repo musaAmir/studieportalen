@@ -1,3 +1,7 @@
+// Private study ledgers: /users/{uid}/study/{storeId}. Ownership is fixed by the path.
+// Required fields: schema (1), ops (map <=5000), recovery (map <=2000),
+// updatedAt (server timestamp). Nested payloads are untrusted private user data;
+// they never grant permissions and are validated before client materialization.
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -7,12 +11,14 @@ service cloud.firestore {
       }
       function validStudy() {
         return storeId in ['sf1688-compass', 'sf1688-workshop', 'sk1115']
+          && request.resource.data.keys().hasAll(['schema', 'ops', 'recovery', 'updatedAt'])
           && request.resource.data.keys().hasOnly(['schema', 'ops', 'recovery', 'updatedAt'])
           && request.resource.data.schema == 1
           && request.resource.data.ops is map
           && request.resource.data.ops.size() <= 5000
           && request.resource.data.recovery is map
           && request.resource.data.recovery.size() <= 2000
+          && request.resource.data.updatedAt is timestamp
           && request.resource.data.updatedAt == request.time;
       }
       allow read: if owner();

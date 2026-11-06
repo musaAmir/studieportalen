@@ -1,5 +1,11 @@
 {
-  "enabled": false,
+  "enabled": true,
   "sdkVersion": "13.2.0",
-  "firebase": null
+  "firebase": {
+    "projectId": "studieportalen-amir-2026",
+    "appId": "1:8413789201:web:048a46fdfc029852f4c5b0",
+    "apiKey": "AIzaSyDgL5yHpK7KPx59goJN3nvkgiyq3rcnzjg",
+    "authDomain": "studieportalen-amir-2026.firebaseapp.com",
+    "messagingSenderId": "8413789201"
+  }
 }
