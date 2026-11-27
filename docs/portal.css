@@ -7,3 +7,25 @@
 @media print{.site-header,.site-footer,.buttons,#toast,.search-row,.chips{display:none!important}body{background:white;color:black}main{max-width:none;padding:0}.hero-art{display:none}.hero{display:block}.course-grid,.two,.three{display:block}.card,.course-card{break-inside:avoid;margin-bottom:15px}.print-line{display:block}.course-art{height:80px}.course-art svg{display:none}}
 
 .notebook-link{display:block;margin-top:10px}.notebook-link small{font-weight:400;color:var(--muted);margin-left:4px}
+
+.course-card[data-tone=amber] {
+  --tone:#795427;
+  --tone-bg:#eee1c9;
+  --tone-soft:#f7eedf;
+}
+.course-bits {
+  position:absolute;
+  right:32px;
+  top:28px;
+  color:var(--tone);
+  opacity:.48;
+  font:550 32px/1.1 ui-monospace,monospace;
+  letter-spacing:.22em;
+}
+@media (min-width:1000px) {
+  .course-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .course-art svg {right:8px;width:170px}
+}
+@media print {
+  .course-bits {display:none}
+}

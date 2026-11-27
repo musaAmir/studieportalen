@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-06",
+  "updated": "2026-11-27",
   "courses": [
     {
       "id": "sf1688",
@@ -59,6 +59,38 @@
         }
       ],
       "notebookUrl": "https://notebook.google.com/notebook/7e246fa4-333f-4d20-bc0c-5ddd456cab4b"
+    },
+    {
+      "id": "is1500",
+      "code": "IS1500",
+      "title": "Datorteknik och komponenter",
+      "short": "Datorteknik",
+      "type": "Studieplan + övningstenta",
+      "subject": "Datorteknik",
+      "color": "amber",
+      "description": "Sex moduler från C och RISC-V till cache och parallellism. Träna med en övningstenta, facit och självrättning.",
+      "url": "kurser/is1500/",
+      "exam": "2027-01-09",
+      "examTime": "09–14",
+      "verified": "2026-11-27",
+      "examSource": "https://cloud.timeedit.net/kth/web/public01/s.html?enddate=20270111&object=IS1500-10782+%28HT26%29&p=0.m%2C2.w&sid=10&startdate=20260824",
+      "planTotal": 6,
+      "moduleTotal": 6,
+      "tags": [
+        "6 kursmoduler",
+        "Övningstenta · 48 p",
+        "Facit och självrättning"
+      ],
+      "tools": [
+        {
+          "title": "Studieplan",
+          "url": "kurser/is1500/#plan"
+        },
+        {
+          "title": "Gör övningstentan",
+          "url": "kurser/is1500/#prov"
+        }
+      ]
     }
   ]
 }
