@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-27",
+  "updated": "2026-12-24",
   "courses": [
     {
       "id": "sf1688",
@@ -65,10 +65,10 @@
       "code": "IS1500",
       "title": "Datorteknik och komponenter",
       "short": "Datorteknik",
-      "type": "Studieplan + övningstenta",
+      "type": "Övningsgenerator + övningstenta",
       "subject": "Datorteknik",
       "color": "amber",
-      "description": "Sex moduler från C och RISC-V till cache och parallellism. Träna med en övningstenta, facit och självrättning.",
+      "description": "Sex moduler från C och RISC-V till cache och parallellism. Träna på nya tal som rättas direkt och gör en övningstenta.",
       "url": "kurser/is1500/",
       "exam": "2027-01-09",
       "examTime": "09–14",
@@ -79,12 +79,16 @@
       "tags": [
         "6 kursmoduler",
         "Övningstenta · 48 p",
-        "Facit och självrättning"
+        "12 sorters nya tal"
       ],
       "tools": [
         {
           "title": "Studieplan",
           "url": "kurser/is1500/#plan"
+        },
+        {
+          "title": "Öva på nya tal",
+          "url": "kurser/is1500/#ova"
         },
         {
           "title": "Gör övningstentan",

@@ -175,3 +175,169 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.module-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+
+.drill-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.drill-controls select, .drill-field input, .drill-field select {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 11px;
+  font-size: 1rem;
+  background: var(--paper);
+  border: 1px solid #7f8e7e;
+  border-radius: 7px;
+}
+
+.drill-card p, .drill-card li {
+  color: var(--ink);
+}
+
+.drill-card .source-note {
+  color: var(--muted);
+}
+
+.drill-idea {
+  margin-top: 10px;
+  border-top: 0;
+  padding-top: 0;
+}
+
+.drill-card summary {
+  font-size: .925rem;
+  padding-block: 6px;
+}
+
+#drill-prompt {
+  margin-top: 12px;
+}
+
+.drill-table {
+  border-collapse: collapse;
+  margin-block: 8px 12px;
+}
+
+.drill-table th, .drill-table td {
+  padding: 6px 11px;
+  border: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+  font-size: .925rem;
+}
+
+.drill-table th {
+  background: var(--soft);
+}
+
+.drill-table small {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.drill-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 13rem 7rem;
+  align-items: center;
+  gap: 5px 14px;
+  max-width: 46rem;
+  padding-block: 7px;
+}
+
+.drill-field input {
+  width: 100%;
+  font-family: ui-monospace, monospace;
+}
+
+.drill-field [aria-invalid="true"] {
+  border: 2px solid #a23522;
+}
+
+.drill-field [aria-invalid="false"] {
+  border: 2px solid var(--green);
+}
+
+.drill-mark {
+  font-size: .925rem;
+  font-weight: 650;
+  color: #a23522;
+}
+
+.drill-mark.right {
+  color: var(--green);
+}
+
+#drill .buttons {
+  margin-top: 14px;
+}
+
+#drill .buttons .button {
+  min-height: 44px;
+}
+
+#drill-result {
+  min-height: 1.6em;
+  margin-block: 14px 0;
+  font-weight: 650;
+}
+
+#drill-steps {
+  padding-left: 22px;
+}
+
+#drill-steps li {
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+
+#drill-list {
+  padding-left: 20px;
+}
+
+@media (max-width: 720px) {
+  .drill-field {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .drill-field label {
+    flex: 1 0 100%;
+  }
+
+  .drill-field input, .drill-field select {
+    flex: 1 1 9rem;
+    width: 9rem;
+  }
+
+  .drill-mark {
+    flex: 0 0 6.5rem;
+  }
+
+  .drill-controls select {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .drill-card {
+    padding: 16px;
+  }
+
+  .drill-table th, .drill-table td {
+    padding: 5px 4px;
+    font-size: .75rem;
+  }
+}

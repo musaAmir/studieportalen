@@ -70,7 +70,7 @@
     ],
     "units": "V i volt = J/C; U och K i joule. 1 eV = 1,602·10⁻¹⁹ J.",
     "pitfall": "Att säga att en negativ laddning alltid rör sig mot lägre potential. Dess potentiella energi qV minskar när V ökar.",
-    "check": "DV har dimension volt och qDV joule. En positiv laddning som accelererar enbart elektriskt ska förlora potentiell energi.",
+    "check": "ΔV har enheten volt och qΔV joule. En positiv laddning som accelererar enbart elektriskt ska förlora potentiell energi.",
     "example": {
       "question": "En proton börjar i vila och rör sig genom potentialskillnaden ΔV = -500 V. Vilken fart får den? Använd icke-relativistisk mekanik.",
       "steps": [
