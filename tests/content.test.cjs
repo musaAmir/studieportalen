@@ -1,0 +1,30 @@
+'use strict';
+/* Regression checks for printed arithmetic and text in the course data. */
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const docs=path.join(__dirname,'../docs'),read=f=>fs.readFileSync(path.join(docs,f),'utf8');
+const exams=()=>{const box={};box.window=box;vm.runInNewContext(read('kurser/sf1688/verkstad/exams.js'),box);return box.EXAMS;};
+
+test('December 2024 RSA solution: every printed Euclid equality holds',()=>{
+  const q=exams().find(q=>q.id==='dec24-8');let n=0;
+  for(const step of q.steps)for(const [,tex] of step.body.matchAll(/\$([^$]+)\$/g)){
+    const js=tex.replaceAll('\\cdot','*');if(!/^[\d+\-*= ]+$/.test(js))continue;
+    const values=js.split('=').map(x=>vm.runInNewContext(x));n+=values.length-1;
+    for(const v of values)assert.equal(v,values[0],tex);
+  }
+  assert.ok(n>=14,`bara ${n} likheter hittades`);
+});
+
+test('exam solutions have a space between words and numbers',()=>{
+  const plain=JSON.stringify(exams().map(q=>[q.title,q.question,q.hint,q.answer,q.steps])).replace(/\$\$?[^$]*\$\$?/g,' ');
+  assert.deepEqual(plain.match(/(?:[Kk]vot|rest|ordning|grad|[Rr]ang|längd|kolonn|positionerna|bit|korrigerat|dimension)\d[^ ]*/g)??[],[]);
+});
+
+test('search entries point to files, and IS1500 anchors exist',()=>{
+  const index=JSON.parse(read('search-index.json')),html=read('kurser/is1500/index.html');
+  for(const {url,course} of index){
+    const [file,hash]=url.split('#'),p=path.join(docs,file.split('?')[0]);
+    assert.ok(fs.existsSync(p.endsWith('/')?p+'index.html':p),url);
+    if(course==='is1500'&&hash)assert.ok(html.includes(`id="${hash}"`),url);
+  }
+  assert.ok(index.some(e=>e.url==='kurser/is1500/#ova'));
+});
