@@ -28,3 +28,9 @@ test('search entries point to files, and IS1500 anchors exist',()=>{
   }
   assert.ok(index.some(e=>e.url==='kurser/is1500/#ova'));
 });
+
+test('the course card states the real number of exercise types',()=>{
+  const {types}=require('../docs/kurser/is1500/drills.js');
+  const card=JSON.parse(read('courses.json')).courses.find(c=>c.id==='is1500');
+  assert.ok(card.tags.includes(`${types.length} sorters nya tal`),card.tags.join(', '));
+});
