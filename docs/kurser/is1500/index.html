@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Studieplan, kursöversikt och tentaträning för IS1500 Datorteknik och komponenter.">
   <title>IS1500 · Datorteknik och komponenter</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../portal.css">
-  <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="course.css?v=20261224">
   <script defer src="../../portal-bridge.js" data-course="is1500" data-view="Kurs &amp; tentaträning"></script>
-  <script defer src="course.js"></script>
+  <script defer src="drills.js"></script>
+  <script defer src="course.js?v=20261224"></script>
 </head>
 <body>
   <a class="skip" href="#main">Hoppa till innehåll</a>
@@ -20,6 +22,7 @@
         <p>Följ ett program från C och RISC-V till dataväg, minne och parallell exekvering. Börja med en uppgift och slå upp teorin när du kör fast.</p>
         <nav class="buttons" aria-label="Kursinnehåll">
           <a class="button primary" href="#prov">Gör övningstentan</a>
+          <a class="button" href="#ova">Öva på nya tal</a>
           <a class="button" href="#plan">Studieplan</a>
           <a class="button" href="#kurs">Kursmoduler</a>
           <a class="button" href="#material">Kursmaterial</a>
@@ -29,7 +32,7 @@
         <span class="eyebrow">Ordinarie tentamen · TEN1 · 3 hp</span>
         <h2 id="tenta-rubrik"><time datetime="2027-01-09">Lördag 9 januari 2027</time></h2>
         <p class="exam-time">09.00–14.00</p>
-        <p>Anmälan i Ladok senast <time datetime="2026-12-10T23:59:00+01:00">10 december kl. 23.59</time>. Se din sal och anmälan i Ladok.</p>
+        <p>Anmälan stängde <time datetime="2026-12-10T23:59:00+01:00">10 december kl. 23.59</time>. Kontrollera i Ladok att du är anmäld och vilken sal du har.</p>
         <div class="buttons">
           <a class="button soft" href="https://student.ladok.se/">Öppna Ladok</a>
           <a class="button" href="https://cloud.timeedit.net/kth/web/public01/s.html?enddate=20270111&amp;object=IS1500-10782+%28HT26%29&amp;p=0.m%2C2.w&amp;sid=10&amp;startdate=20260824">KTH:s schema</a>
@@ -68,40 +71,65 @@
         <article class="card" id="c-asm">
           <h3>1. C och assembler</h3>
           <p>Spåra pekare, stack, register och instruktioner. I C stegar <code>p + 1</code> med elementets storlek. I RISC-V är förskjutningen i <code>lw</code> ett antal byte.</p>
-          <p>rita minnesadresserna och registervärdena efter varje instruktion. Skilj mellan <code>lb</code> och <code>lbu</code> vid teckenutökning.</p>
-          <a href="#uppgift-c-asm">Öva på C och RISC-V</a>
+          <p>Rita minnesadresserna och registervärdena efter varje instruktion. Skilj mellan <code>lb</code> och <code>lbu</code> vid teckenutökning.</p>
+          <p class="module-links"><a href="#ova" data-drill-module="c-asm">Nya tal om C och RISC-V</a> <a href="#uppgift-c-asm">Tentauppgiften</a></p>
         </article>
         <article class="card" id="io">
           <h3>2. I/O</h3>
           <p>En läsning eller skrivning till en minnesmappad adress kan kommunicera med en periferienhet. Polling läser status i en loop. Ett avbrott får processorn att tillfälligt köra en avbrottsrutin.</p>
-          <p>räkna först önskat antal tick som frekvens gånger tid. Läs sedan om timern räknar båda ändpunkterna eller använder prescaler.</p>
-          <a href="#uppgift-io">Öva på timer och avbrott</a>
+          <p>Räkna först önskat antal tick som frekvens gånger tid. Läs sedan om timern räknar båda ändpunkterna eller använder prescaler.</p>
+          <p class="module-links"><a href="#ova" data-drill-module="io">Nya tal om timer och bitar</a> <a href="#uppgift-io">Tentauppgiften</a></p>
         </article>
         <article class="card" id="logik">
           <h3>3. Digital design</h3>
           <p>Kombinatorisk logik beror på aktuella insignaler. Sekventiell logik har tillstånd. En D-vippa samplar ingången vid en klockflank.</p>
-          <p>härled ett booleskt uttryck från tabellen eller använd en mux genom att undersöka ena insignalen i taget.</p>
-          <a href="#uppgift-logik">Öva på logikdesign</a>
+          <p>Härled ett booleskt uttryck från tabellen eller använd en mux genom att undersöka ena insignalen i taget.</p>
+          <p class="module-links"><a href="#ova" data-drill-module="logik">Nya tal om logik</a> <a href="#uppgift-logik">Tentauppgiften</a></p>
         </article>
         <article class="card" id="processor">
           <h3>4. Processorkonstruktion</h3>
           <p>Följ PC, avkodning, registerfil, ALU och write-back. I en pipeline överlappar instruktionernas steg, så beroenden kan kräva forwarding, stall eller flush.</p>
-          <p>rita när resultatet blir tillgängligt och när nästa instruktion faktiskt behöver det.</p>
-          <a href="#uppgift-processor">Öva på dataväg och pipeline</a>
+          <p>Rita när resultatet blir tillgängligt och när nästa instruktion faktiskt behöver det.</p>
+          <p class="module-links"><a href="#ova" data-drill-module="processor">Nya tal om pipeline</a> <a href="#uppgift-processor">Tentauppgiften</a></p>
         </article>
         <article class="card" id="minne">
           <h3>5. Minneshierarkier</h3>
           <p>I en byteadresserad cache väljer blockoffset byte inom linjen, index väljer set och taggen identifierar vilket block som ligger där. Vid virtuell adressering översätts sidnumret medan offset ligger kvar.</p>
-          <p>räkna antal linjer och set innan du delar upp adressen. Spåra varje åtkomst från första missen.</p>
-          <a href="#uppgift-minne">Öva på cache och virtuellt minne</a>
+          <p>Räkna antal linjer och set innan du delar upp adressen. Spåra varje åtkomst från första missen.</p>
+          <p class="module-links"><a href="#ova" data-drill-module="minne">Nya tal om cache och minne</a> <a href="#uppgift-minne">Tentauppgiften</a></p>
         </article>
         <article class="card" id="parallell">
           <h3>6. Parallella processorer och program</h3>
           <p>SIMD använder samma instruktion på flera dataelement. Trådar kan utföra olika arbetsuppgifter på olika kärnor. Amdahls lag visar hur den seriella delen begränsar total speedup.</p>
-          <p>dela bara den parallella andelen med antalet processorer i den idealiserade modellen.</p>
-          <a href="#uppgift-parallell">Öva på parallellism</a>
+          <p>Dela bara den parallella andelen med antalet processorer i den idealiserade modellen.</p>
+          <p class="module-links"><a href="#ova" data-drill-module="parallell">Nya tal om speedup</a> <a href="#uppgift-parallell">Tentauppgiften</a></p>
         </article>
       </div>
+    </section>
+
+    <section class="section" id="ova" aria-labelledby="ova-rubrik">
+      <div class="section-head"><div><h2 id="ova-rubrik">Öva på nya tal</h2><p>Varje uppgift får nya siffror, rättas direkt och har en lösning steg för steg. Räkna på papper först.</p></div></div>
+      <div class="card drill-card">
+        <div class="drill-controls">
+          <label for="drill-type">Vad vill du öva på?</label>
+          <select id="drill-type"><option value="blandat">Blandat: det du klarat minst</option></select>
+        </div>
+        <form id="drill" novalidate>
+          <h3 id="drill-title" tabindex="-1"></h3>
+          <details class="drill-idea"><summary>Vad handlar det om?</summary><p id="drill-idea"></p></details>
+          <div id="drill-prompt"></div>
+          <div id="drill-fields"></div>
+          <p class="source-note">Hex går att skriva med eller utan <code>0x</code>. Decimaltal får ha komma eller punkt.</p>
+          <div class="buttons">
+            <button class="button primary" type="submit">Rätta</button>
+            <button class="button" type="button" id="drill-new">Ny uppgift</button>
+          </div>
+          <p id="drill-result" role="status"></p>
+          <details id="drill-solution"><summary>Visa lösningen steg för steg</summary><ol id="drill-steps"></ol></details>
+        </form>
+        <details class="drill-stats"><summary id="drill-total">Mina resultat</summary><ul id="drill-list"></ul></details>
+      </div>
+      <p class="practice-note">Det här är egna övningar som följer kursens sex moduler, inte KTH:s frågor. Se <a href="#material">tidigare tentor i Canvas</a> för tentans form och hjälpmedel.</p>
     </section>
 
     <section class="section" id="prov" aria-labelledby="prov-rubrik">

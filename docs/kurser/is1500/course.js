@@ -8,7 +8,8 @@ const saveStatus = document.querySelector('#save-status');
 
 function readState() {
   try {
-    return JSON.parse(localStorage.getItem(stateKey)) ?? {};
+    const state = JSON.parse(localStorage.getItem(stateKey));
+    return state !== null && typeof state === 'object' ? state : {};
   } catch {
     return {};
   }
@@ -72,9 +73,133 @@ for (const input of scores) {
 
 goal.addEventListener('change', () => saveState(state => { state.goal = goal.value; }));
 window.addEventListener('storage', event => {
-  if (event.key === stateKey || event.key === null) restoreState();
+  if (event.key === stateKey || event.key === null) {
+    restoreState();
+    showDrillStats();
+  }
 });
 window.addEventListener('pageshow', event => {
   if (event.persisted) restoreState();
 });
 restoreState();
+
+/* ---------- Övningsgeneratorn: logiken finns i drills.js ---------- */
+const drills = window.IS1500Drills;
+const drillForm = document.querySelector('#drill');
+const drillType = document.querySelector('#drill-type');
+const drillResult = document.querySelector('#drill-result');
+const drillSolution = document.querySelector('#drill-solution');
+const moduleNames = {
+  'c-asm': 'C och assembler', io: 'I/O', logik: 'Digital design',
+  processor: 'Processorn', minne: 'Minne', parallell: 'Parallellism',
+};
+let exercise;
+let counted = false;
+
+function drillStats() {
+  const saved = readState().drills;
+  const stats = {};
+  for (const { id } of drills.types) {
+    const { forsok, ratt } = saved?.[id] ?? {};
+    stats[id] = { forsok: Number.isInteger(forsok) ? forsok : 0, ratt: Number.isInteger(ratt) ? ratt : 0 };
+  }
+  return stats;
+}
+
+function showDrillStats() {
+  const stats = drillStats();
+  const total = Object.values(stats).reduce((sum, item) => sum + item.forsok, 0);
+  const right = Object.values(stats).reduce((sum, item) => sum + item.ratt, 0);
+  document.querySelector('#drill-total').textContent = `Mina resultat: ${right} av ${total} rätt på första försöket`;
+  document.querySelector('#drill-list').replaceChildren(...drills.types.map(({ id, title }) => {
+    const item = document.createElement('li');
+    item.textContent = `${title}: ${stats[id].ratt} av ${stats[id].forsok}`;
+    return item;
+  }));
+}
+
+/* Räkna bara första försöket på varje uppgift. */
+function countAttempt(right) {
+  if (counted) return;
+  counted = true;
+  const { forsok, ratt } = drillStats()[exercise.type];
+  saveState(state => {
+    const saved = state.drills !== null && typeof state.drills === 'object' ? state.drills : {};
+    state.drills = { ...saved, [exercise.type]: { forsok: forsok + 1, ratt: ratt + (right ? 1 : 0) } };
+  });
+  showDrillStats();
+}
+
+function fieldMarkup(field) {
+  const id = 'drill-' + field.id;
+  const control = field.kind === 'choice'
+    ? `<select id="${id}" name="${field.id}"><option value="">Välj</option>${field.options.map(option => `<option value="${option.value}">${option.label}</option>`).join('')}</select>`
+    : `<input id="${id}" name="${field.id}" autocomplete="off" autocapitalize="off" spellcheck="false"${field.kind === 'dec' ? ' inputmode="decimal"' : field.kind === 'bin' ? ' inputmode="numeric"' : ''}>`;
+  return `<div class="drill-field"><label for="${id}">${field.label}</label>${control}<span class="drill-mark" id="${id}-mark"></span></div>`;
+}
+
+function newExercise(focus = true) {
+  const seed = crypto.getRandomValues(new Uint32Array(1))[0];
+  const type = drillType.value === 'blandat' ? drills.pickMixed(drillStats(), seed, exercise?.type) : drillType.value;
+  exercise = drills.create(type, seed);
+  counted = false;
+  drillForm.dataset.type = type;
+  drillForm.dataset.seed = seed;
+  document.querySelector('#drill-title').textContent = exercise.title;
+  document.querySelector('#drill-idea').textContent = exercise.idea;
+  document.querySelector('#drill-prompt').innerHTML = exercise.prompt;
+  document.querySelector('#drill-fields').innerHTML = exercise.fields.map(fieldMarkup).join('');
+  document.querySelector('#drill-steps').innerHTML = exercise.steps.map(step => `<li>${step}</li>`).join('');
+  drillResult.textContent = '';
+  drillSolution.open = false;
+  if (focus) document.querySelector('#drill-title').focus();
+}
+
+function gradeExercise() {
+  const inputs = exercise.fields.map(field => drillForm.elements[field.id]);
+  const empty = inputs.find(input => input.value.trim() === '');
+  if (empty) {
+    drillResult.textContent = 'Fyll i alla rutor först. Kör du fast finns lösningen här nedanför.';
+    empty.focus();
+    return;
+  }
+  const marks = exercise.fields.map((field, i) => drills.check(field, inputs[i].value));
+  marks.forEach((right, i) => {
+    inputs[i].setAttribute('aria-invalid', String(!right));
+    const mark = document.querySelector(`#${inputs[i].id}-mark`);
+    mark.textContent = right ? 'Rätt' : 'Inte rätt än';
+    mark.classList.toggle('right', right);
+    inputs[i].setAttribute('aria-describedby', mark.id);
+  });
+  const right = marks.filter(Boolean).length;
+  const all = right === marks.length;
+  drillResult.textContent = all
+    ? 'Allt rätt. Ta en ny uppgift medan metoden sitter.'
+    : `${right} av ${marks.length} rätt. Ändra de markerade svaren och rätta igen, eller öppna lösningen.`;
+  countAttempt(all);
+}
+
+for (const [module, name] of Object.entries(moduleNames)) {
+  const group = document.createElement('optgroup');
+  group.label = name;
+  for (const type of drills.types.filter(item => item.module === module)) group.append(new Option(type.title, type.id));
+  drillType.append(group);
+}
+drillForm.addEventListener('submit', event => {
+  event.preventDefault();
+  gradeExercise();
+});
+drillSolution.addEventListener('toggle', () => {
+  if (drillSolution.open) countAttempt(false);
+});
+document.querySelector('#drill-new').addEventListener('click', () => newExercise());
+drillType.addEventListener('change', () => newExercise(false));
+for (const link of document.querySelectorAll('[data-drill-module]')) {
+  link.addEventListener('click', () => {
+    const choices = drills.types.filter(type => type.module === link.dataset.drillModule);
+    drillType.value = choices[Math.floor(Math.random() * choices.length)].id;
+    newExercise(false);
+  });
+}
+showDrillStats();
+newExercise(false);
