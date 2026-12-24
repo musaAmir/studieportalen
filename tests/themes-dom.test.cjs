@@ -67,3 +67,14 @@ test('the theme follows in a backup and is applied on import',async()=>{
   await input.onchange({target:input});assert.match(p.$('#importPreview').textContent,/Färgtema/);
   p.$('#confirmImport').click();assert.equal(p.skin(),'glod');assert.equal(p.w.localStorage.getItem('study-theme'),'"glod"');
 });
+
+test('opening the picker puts the keyboard on the current theme',async()=>{
+  const p=await open('index.html',{storage:{'study-theme':'"sand"'}});p.$('.theme-button').click();
+  assert.equal(p.w.document.activeElement.value,'sand');
+});
+
+test('the button icon is drawn, so it looks the same in every font',async()=>{
+  const icon=(await open('index.html')).$('.theme-button>span');
+  assert.equal(icon.textContent,'');assert.ok(icon.classList.contains('theme-icon'));
+  assert.match(fs.readFileSync(path.join(docs,'themes.css'),'utf8'),/\.theme-icon\{[^}]*linear-gradient/);
+});

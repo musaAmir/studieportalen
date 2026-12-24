@@ -43,8 +43,8 @@ function build(){
   dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
   document.body.appendChild(dialog);
   const button=document.createElement('button');button.type='button';button.className='theme-button';button.setAttribute('aria-label','Välj tema');button.setAttribute('aria-haspopup','dialog');
-  button.innerHTML='<span aria-hidden="true">◐</span><span class="theme-button-text">Tema</span>';
-  button.onclick=()=>{paint();dialog.showModal();};
+  button.innerHTML='<span class="theme-icon" aria-hidden="true"></span><span class="theme-button-text">Tema</span>';
+  button.onclick=()=>{paint();dialog.showModal();dialog.querySelector('input:checked')?.focus();};
   const bar=document.getElementById('portal-bar'),header=document.querySelector('.site-header');
   if(bar)bar.querySelector('nav').after(button);else if(header)header.appendChild(button);else document.body.appendChild(button);
   paint();
