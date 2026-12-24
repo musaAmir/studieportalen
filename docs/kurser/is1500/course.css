@@ -31,12 +31,12 @@
 }
 
 .exam-card {
-  background: #f2e9d8;
-  border-color: #e0d1b5;
+  background: var(--t-amber-soft,#f2e9d8);
+  border-color: var(--t-line,#e0d1b5);
 }
 
 .exam-card .exam-time {
-  color: #755121;
+  color: var(--t-amber,#755121);
   font: 750 1.3rem var(--display);
   margin-top: 9px;
 }
@@ -94,7 +94,7 @@
 
 .plan-settings select, .score-grid input {
   background: var(--paper);
-  border: 1px solid #a6b2a5;
+  border: 1px solid var(--t-edge,#a6b2a5);
   border-radius: 6px;
   padding: 5px 9px;
 }
@@ -110,7 +110,7 @@
 .exam-question h3 span {
   white-space: nowrap;
   font: 650 .875rem var(--font);
-  color: #755121;
+  color: var(--t-amber,#755121);
   margin-left: 6px;
 }
 
@@ -153,7 +153,7 @@
 }
 
 .score-grid input:invalid {
-  outline: 2px solid #a23522;
+  outline: 2px solid var(--t-bad,#a23522);
 }
 
 .resource-list {
@@ -198,7 +198,7 @@
   padding: 8px 11px;
   font-size: 1rem;
   background: var(--paper);
-  border: 1px solid #7f8e7e;
+  border: 1px solid var(--t-edge,#7f8e7e);
   border-radius: 7px;
 }
 
@@ -263,7 +263,7 @@
 }
 
 .drill-field [aria-invalid="true"] {
-  border: 2px solid #a23522;
+  border: 2px solid var(--t-bad,#a23522);
 }
 
 .drill-field [aria-invalid="false"] {
@@ -273,7 +273,7 @@
 .drill-mark {
   font-size: .925rem;
   font-weight: 650;
-  color: #a23522;
+  color: var(--t-bad,#a23522);
 }
 
 .drill-mark.right {

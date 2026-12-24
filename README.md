@@ -16,7 +16,7 @@ I've set up prototype Security Rules to keep the data in Firestore safe. They ar
 
 Verifierat: 13 kärnlogiktester, 21 portalkontroller, emulatorprov för ägare/annat konto/utloggad samt nekad ogiltig create/update. Google-inloggning och serverbekräftad lagring har kontrollerats i webbläsaren. Två separata ursprung med egen lokal lagring hämtade samma studiemål via den riktiga databasen. Testmålet återställdes efter provet och testets tomma molnkopior rensades inför första riktiga migreringen.
 
-Kör `node --test tests/sync-core.test.cjs tests/content.test.cjs tests/is1500-drills.test.cjs`. Sidtesterna `tests/dates-dom.test.cjs` och `tests/is1500-dom.test.cjs` använder `jsdom` i katalogen som `STUDY_TEST_RUNTIME` anger. Regeltesterna använder `@firebase/rules-unit-testing` och `firebase` i katalogen som `STUDY_TEST_RUNTIME` anger och körs med `firebase.test.json` och emulatorprojektet `demo-studieportalen`. Publiceringskonfigurationen ska inte peka på emulatorn.
+Kör `node --test tests/sync-core.test.cjs tests/content.test.cjs tests/is1500-drills.test.cjs tests/themes.test.cjs`. Sidtesterna `tests/dates-dom.test.cjs`, `tests/themes-dom.test.cjs` och `tests/is1500-dom.test.cjs` använder `jsdom` i katalogen som `STUDY_TEST_RUNTIME` anger. Regeltesterna använder `@firebase/rules-unit-testing` och `firebase` i katalogen som `STUDY_TEST_RUNTIME` anger och körs med `firebase.test.json` och emulatorprojektet `demo-studieportalen`. Publiceringskonfigurationen ska inte peka på emulatorn.
 
 Kursunderlag och verifieringsdatum följer de tidigare kursverktygen. Portalen är inte en officiell KTH-tjänst. Kursbok ingår inte i publiceringen.
 
@@ -25,6 +25,12 @@ Kursunderlag och verifieringsdatum följer de tidigare kursverktygen. Portalen �
 `docs/kurser/is1500/drills.js` innehåller uppgifterna, rättningen och lösningarna utan koppling till sidan. Samma typ och samma frö ger alltid samma uppgift. `course.js` visar dem och sparar antal försök och antal rätt på första försöket under `drills` i `is1500-study-v1`. En ny uppgiftstyp läggs till i listan `types`. Testerna räknar om svaren med en egen metod för 400 frön per typ, så en ny typ behöver ett eget sådant test.
 
 IS1500 ingår inte i molnsparningen. Det kräver ett nytt studieobjekt i `docs/sync-core.js` och en ny tillåten `storeId` i `firebase/firestore.rules`.
+
+## Färgteman
+
+Knappen "Tema" finns på alla sidor. Valet sparas i `study-theme` på enheten, följer med i portalens export och synkas inte till molnet. Utan val följer sidan enhetens läge. Färgerna står i `docs/themes.css` och listan över teman i `SKINS` i `docs/theme.js`. Stilmallarna skriver `var(--t-namn, egen färg)`, så temat Original är sidornas egna färger. Utskrifter är alltid ljusa.
+
+Ett nytt tema är ett block i `themes.css` och en rad i `SKINS`. `tests/themes.test.cjs` kontrollerar att blocket är komplett, att all text når kontrasten 4,5:1 och att ingen stilmall har en färg som teman inte kan ändra.
 
 ## Uppdatera
 
