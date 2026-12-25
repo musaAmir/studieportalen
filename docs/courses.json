@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "courses": [
     {
       "id": "sf1688",
@@ -48,6 +48,11 @@
       "planTotal": 19,
       "taskTotal": 88,
       "methodTotal": 15,
+      "tags": [
+        "11 tentor · 88 uppgifter",
+        "15 metodblad i en tentapärm",
+        "22 sorters nya tal"
+      ],
       "tools": [
         {
           "title": "Studiekompassen",
@@ -56,6 +61,10 @@
         {
           "title": "Tentapärmen",
           "url": "kurser/sk1115/tentaparm.html"
+        },
+        {
+          "title": "Formelval & fällor",
+          "url": "kurser/sk1115/#drills"
         }
       ],
       "notebookUrl": "https://notebook.google.com/notebook/7e246fa4-333f-4d20-bc0c-5ddd456cab4b"
@@ -79,7 +88,7 @@
       "tags": [
         "6 kursmoduler",
         "Övningstenta · 48 p",
-        "13 sorters nya tal"
+        "21 sorters nya tal"
       ],
       "tools": [
         {

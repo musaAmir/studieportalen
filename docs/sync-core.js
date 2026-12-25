@@ -4,7 +4,7 @@
   const schemas={
     'sf1688-kompass-v1':{id:'sf1688-compass',scalars:['goal','exam','planStart'],maps:['tasks','modules','notes','p2'],arrays:['attempts'],defaults:{exam:'',planStart:'',goal:'E',tasks:{},modules:{},notes:{},p2:{},attempts:[],theme:'system'}},
     'sf1688-v1':{id:'sf1688-workshop',scalars:['diagnosticUnlocked'],maps:['checks','quiz','notes','cards','plan','mockScores','mockAnswers'],arrays:[],defaults:{checks:{},quiz:{},notes:{},cards:{},plan:{},mockScores:{},mockAnswers:{},diagnosticUnlocked:false}},
-    'sk1115-fields-waves-v1':{id:'sk1115',scalars:['goal','examDate'],maps:['tasks','sessions','checks'],arrays:['notes','mocks'],defaults:{schema:1,goal:'C',examDate:'2027-01-07',tasks:{},sessions:{},checks:{},notes:[],mocks:[],timer:null}}
+    'sk1115-fields-waves-v1':{id:'sk1115',scalars:['goal','examDate'],maps:['tasks','sessions','checks','drills'],arrays:['notes','mocks'],defaults:{schema:1,goal:'C',examDate:'2027-01-07',tasks:{},sessions:{},checks:{},drills:{},notes:[],mocks:[],timer:null}}
   };
   const forbidden=new Set(['__proto__','prototype','constructor']);
   const record=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);

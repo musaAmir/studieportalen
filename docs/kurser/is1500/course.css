@@ -307,13 +307,55 @@
   padding-left: 20px;
 }
 
+.drill-why {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 9px 12px;
+  border-left: 3px solid var(--t-bad,#a23522);
+  background: var(--soft);
+  font-size: .925rem;
+}
+
+.trap-group {
+  border-top: 1px solid var(--line);
+  padding-block: 4px;
+}
+
+.trap-group:first-child {
+  border-top: 0;
+}
+
+.trap-group summary {
+  padding-block: 9px;
+  font-weight: 650;
+}
+
+.trap-group ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.trap-group li {
+  margin-block: 0 16px;
+}
+
+.trap-group p {
+  margin: 4px 0;
+  color: var(--ink);
+}
+
+.trap-group a {
+  display: inline-block;
+  padding-block: 6px;
+}
+
 @media (max-width: 720px) {
   .drill-field {
     display: flex;
     flex-wrap: wrap;
   }
 
-  .drill-field label {
+  .drill-field label, .drill-why {
     flex: 1 0 100%;
   }
 

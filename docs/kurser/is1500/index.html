@@ -9,10 +9,12 @@
   <script src="../../theme.js?v=tema-2"></script>
   <link rel="stylesheet" href="../../themes.css?v=tema-2">
   <link rel="stylesheet" href="../../portal.css?v=tema-1">
-  <link rel="stylesheet" href="course.css?v=tema-1">
+  <link rel="stylesheet" href="course.css?v=20261225">
   <script defer src="../../portal-bridge.js?v=tema-1" data-course="is1500" data-view="Kurs &amp; tentaträning"></script>
-  <script defer src="drills.js"></script>
-  <script defer src="course.js?v=20261224"></script>
+  <script defer src="../../offline.js"></script>
+  <script defer src="../../drill-core.js"></script>
+  <script defer src="drills.js?v=20261225"></script>
+  <script defer src="course.js?v=20261225"></script>
 </head>
 <body>
   <a class="skip" href="#main">Hoppa till innehåll</a>
@@ -25,6 +27,7 @@
         <nav class="buttons" aria-label="Kursinnehåll">
           <a class="button primary" href="#prov">Gör övningstentan</a>
           <a class="button" href="#ova">Öva på nya tal</a>
+          <a class="button" href="#fallor">Vanliga fel</a>
           <a class="button" href="#plan">Studieplan</a>
           <a class="button" href="#kurs">Kursmoduler</a>
           <a class="button" href="#material">Kursmaterial</a>
@@ -119,6 +122,7 @@
         <form id="drill" novalidate>
           <h3 id="drill-title" tabindex="-1"></h3>
           <details class="drill-idea"><summary>Vad handlar det om?</summary><p id="drill-idea"></p></details>
+          <details class="drill-idea"><summary>Vanligt fel att se upp med</summary><p id="drill-trap"></p></details>
           <div id="drill-prompt"></div>
           <div id="drill-fields"></div>
           <p class="source-note">Hex går att skriva med eller utan <code>0x</code>. Decimaltal får ha komma eller punkt.</p>
@@ -131,7 +135,13 @@
         </form>
         <details class="drill-stats"><summary id="drill-total">Mina resultat</summary><ul id="drill-list"></ul></details>
       </div>
-      <p class="practice-note">Det här är egna övningar som följer kursens sex moduler, inte KTH:s frågor. Se <a href="#material">tidigare tentor i Canvas</a> för tentans form och hjälpmedel.</p>
+      <p class="source-note" data-offline hidden></p>
+      <p class="practice-note">Det här är egna övningar som följer kursens sex moduler, inte KTH:s frågor. Alla typer behöver inte ingå i årets tenta: jämför med dina föreläsningar. Se <a href="#material">tidigare tentor i Canvas</a> för tentans form och hjälpmedel.</p>
+    </section>
+
+    <section class="section" id="fallor" aria-labelledby="fallor-rubrik">
+      <div class="section-head"><div><h2 id="fallor-rubrik">Vanliga fel</h2><p>Ett typiskt misstag per övningstyp. Läs listan före ett övningspass och en gång till dagen före tentan.</p></div></div>
+      <div class="card" id="trap-list"></div>
     </section>
 
     <section class="section" id="prov" aria-labelledby="prov-rubrik">

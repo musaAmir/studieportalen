@@ -6,7 +6,7 @@ const D=require('../docs/kurser/is1500/drills.js'),dir=path.join(__dirname,'../d
 
 function open(state){
   const dom=new JSDOM(fs.readFileSync(path.join(dir,'index.html'),'utf8'),{url:'https://example.test/kurser/is1500/',runScripts:'outside-only',pretendToBeVisual:true}),w=dom.window;
-  w.HTMLElement.prototype.scrollIntoView=()=>{};
+  w.HTMLElement.prototype.scrollIntoView=()=>{};w.matchMedia=()=>({matches:false,addEventListener(){}});
   if(state)w.localStorage.setItem(KEY,typeof state==='string'?state:JSON.stringify(state));
   for(const s of w.document.querySelectorAll('script[src]')){const src=s.getAttribute('src');if(!src.includes('portal-bridge'))w.eval(fs.readFileSync(path.join(dir,src.split('?')[0]),'utf8'));}
   const $=s=>w.document.querySelector(s);
@@ -73,7 +73,7 @@ test('module links open an exercise from that module',()=>{
 test('existing passes, scores and goal survive, and broken saved data does not stop the page',()=>{
   const p=open({goal:'C',passes:{io:true},scores:{io:6}});p.choose('timer');p.fill(p.question());p.grade();
   assert.deepEqual(p.saved(),{goal:'C',passes:{io:true},scores:{io:6},drills:{timer:{forsok:1,ratt:1}}});
-  for(const bad of ['{',JSON.stringify({drills:'x'}),JSON.stringify({drills:{timer:null,io:7}}),'null']){
+  for(const bad of ['{',JSON.stringify({drills:'x'}),JSON.stringify({drills:{timer:null,io:7}}),JSON.stringify({drills:{timer:{forsok:'x',ratt:9}}}),'null']){
     const q=open(bad);q.choose('timer');q.fill(q.question());q.grade();
     assert.deepEqual(q.saved().drills.timer,{forsok:1,ratt:1});
   }
@@ -82,8 +82,21 @@ test('existing passes, scores and goal survive, and broken saved data does not s
 test('portal accepts exercise results in a backup and rejects impossible ones',()=>{
   const src=fs.readFileSync(path.join(__dirname,'../docs/portal.js'),'utf8');
   const pick=name=>{const i=src.indexOf('function '+name);return src.slice(i,src.indexOf('\n}',i)+2);};
-  const valid=Function("const isRecord=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);"+pick('validIs1500')+';return validIs1500')();
+  const valid=Function("const isRecord=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);"+pick('validDrills')+pick('validIs1500')+';return validIs1500')();
   assert.equal(valid({}),true);
   assert.equal(valid({drills:{timer:{forsok:3,ratt:2}}}),true);
   for(const drills of ['x',{timer:null},{timer:{forsok:1,ratt:2}},{timer:{forsok:-1,ratt:0}},{timer:{forsok:1.5,ratt:0}}])assert.equal(valid({drills}),false,JSON.stringify(drills));
+});
+
+test('a known mistake gets its own explanation, and it disappears when the answer is right',()=>{
+  const p=open();p.choose('timer');const q=p.question(),top=q.fields[0];p.fill(q);p.$('[name="top"]').value=String(top.traps[0][0]);p.grade();
+  const why=p.$('#drill-top-why');assert.equal(why.hidden,false);assert.match(why.textContent,/antalet tick/);
+  assert.match(p.$('[name="top"]').getAttribute('aria-describedby'),/drill-top-why/);
+  p.fill(q);p.grade();assert.equal(why.hidden,true);assert.equal(why.textContent,'');
+});
+
+test('the list of common mistakes covers every type and opens that exercise',()=>{
+  const p=open(),links=[...p.w.document.querySelectorAll('[data-drill-type]')];
+  assert.deepEqual(links.map(a=>a.dataset.drillType).sort(),D.types.map(t=>t.id).sort());
+  for(const a of links){a.click();assert.equal(p.$('#drill').dataset.type,a.dataset.drillType);assert.ok(p.$('#drill-trap').textContent.length>20);}
 });
