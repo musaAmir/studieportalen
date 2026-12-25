@@ -65,3 +65,13 @@ test('an observed later edit needs no conflict copy and retries are idempotent',
  assert.equal(Object.keys(once.recovery).length,0);
  assert.deepEqual(C.reconcile(SK,once.ops,next),once);
 });
+test('SK1115 drill results travel between devices in the existing document, type by type',()=>{
+ const base={goal:'C',drills:{}};
+ const desktop=change(SK,base,{...base,drills:{doppler:{forsok:3,ratt:2}}},{},'desktop'),phone=change(SK,base,{...base,drills:{tunnfilm:{forsok:1,ratt:1}}},{},'phone');
+ const v=C.materialize(SK,C.merge(SK,desktop,phone));assert.deepEqual(v.drills,{doppler:{forsok:3,ratt:2},tunnfilm:{forsok:1,ratt:1}});
+ assert.equal(C.schemas[SK].id,'sk1115');assert.deepEqual(Object.values(C.schemas).map(s=>s.id),['sf1688-compass','sf1688-workshop','sk1115']);
+});
+test('cloud data from before the drills keeps everything and gets an empty result list',()=>{
+ const old=change(SK,{},{goal:'A',tasks:{t:{status:'review'}},checks:{rules:true}},{},'old'),v=C.overlay(SK,{schema:1,timer:{remaining:5}},C.materialize(SK,old));
+ assert.deepEqual(v.drills,{});assert.equal(v.goal,'A');assert.equal(v.checks.rules,true);assert.deepEqual(v.timer,{remaining:5});
+});

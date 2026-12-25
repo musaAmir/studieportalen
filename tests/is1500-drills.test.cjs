@@ -24,7 +24,7 @@ test('every generated answer is accepted by the marker and a wrong one is not',(
     assert.doesNotMatch(q.prompt+q.idea+q.steps.join(),/undefined|NaN|\[object/,`${id} ${seed}`);
     for(const f of q.fields){
       assert.ok(D.check(f,D.format(f)),`${id} ${seed} ${f.id}: ${D.format(f)}`);
-      const wrong=f.kind==='choice'?f.options.find(o=>o.value!==f.answer).value:D.format({...f,answer:f.answer+1});
+      const wrong=f.kind==='choice'?f.options.find(o=>o.value!==f.answer).value:D.format({...f,answer:f.kind==='num'?f.answer*1.1:f.answer+1});
       assert.equal(D.check(f,wrong),false,`${id} ${seed} ${f.id}: ${wrong}`);
       assert.equal(D.check(f,''),false);
     }
@@ -37,6 +37,7 @@ test('marker reads the ways a student writes numbers',()=>{
   ok('int',-3,'-3','−3',' -3 ');ok('int',30000,'30 000','30\u00a0000','0x7530');no('int',10,'0x','abc','1e1','10,5');
   ok('hex',0xfd,'0xFD','fd','0x000000fd','00 FD');no('hex',0xfd,'253','0xFFFFFFFD','FG');
   ok('bin',5,'00000101','0b101','0000 0101');no('bin',5,'5','0x5','102');
+  ok('num',5300,'5300','5,3e3','5,3·10^3','5.3*10^3','5 260');no('num',5300,'5,3','5,3·10','5100','x10^3');ok('num',-2e-7,'−2,0·10^−7','-2e-7');ok('num',0,'0','0,0');no('num',0,'0,1','');
   ok('dec',2.5,'2,5','2.5','2,50');ok('dec',3.0769,'3,08','3.077');no('dec',3.0769,'3','3,1');
 });
 
@@ -157,4 +158,80 @@ test('mixed practice prefers types that have been solved least and avoids repeat
     assert.equal(D.pickMixed(stats,seed,'timer'),'pipeline');
   }
   assert.ok(new Set(SEEDS.map(s=>D.pickMixed({},s))).size===all.length);
+});
+
+/* ---------- Typerna från december 2026: format, tid och minne ---------- */
+test('every known mistake is marked wrong and explained, and every type names a pitfall',()=>{
+  let traps=0;
+  for(const {id,trap} of D.types){assert.ok(trap?.length>20,id);
+    for(const seed of SEEDS)for(const f of D.create(id,seed).fields){
+      assert.equal(D.diagnose(f,D.format(f)),null);
+      for(const [wrong,why] of f.traps??[]){traps++;assert.ok(Number.isFinite(wrong)&&why.length>10,`${id} ${f.id}`);
+        /* Hex och binärt kan inte skriva negativa tal, så de felsvaren går inte att mata in. */
+        if(wrong<0&&f.kind==='hex')assert.fail(`${id} ${f.id}: negativt felsvar`);
+        const raw=f.kind==='hex'?'0x'+wrong.toString(16):String(wrong);
+        assert.equal(D.check(f,raw),false,`${id} ${seed} ${f.id}: ${raw}`);assert.ok(D.diagnose(f,raw),`${id} ${seed} ${f.id}: ${raw}`);}
+    }}
+  assert.ok(traps>10000);
+});
+
+test('branch and jump encoder matches words assembled by LLVM',()=>{
+  assert.equal(D.encode({op:'beq',rs1:5,rs2:6,imm:8}),0x00628463);
+  assert.equal(D.encode({op:'bne',rs1:10,rs2:0,imm:-4}),0xfe051ee3);
+  assert.equal(D.encode({op:'jal',rd:1,imm:16}),0x010000ef);
+  assert.equal(D.encode({op:'jal',rd:0,imm:-8}),0xff9ff06f);
+  assert.equal(D.encode({op:'sw',rs2:8,rs1:2,imm:-4}),0xfe812e23);
+});
+
+test('decoding exercise agrees with a separate bit-string decoder',()=>each('avkodning',(g,a)=>{
+  const b=g.word.toString(2).padStart(32,'0'),f=(hi,lo)=>b.slice(31-hi,32-lo),s=t=>parseInt(t,2)-(t[0]==='1'?2**t.length:0);
+  const op={'0010011':'addi','0000011':'lw','0100011':'sw','0110011':f(31,25)==='0100000'?'sub':'add'}[f(6,0)];
+  assert.equal(a.op,op);assert.equal(a.rs1,parseInt(f(19,15),2));
+  assert.equal(a.imm,op==='sw'?s(f(31,25)+f(11,7)):op==='addi'||op==='lw'?s(f(31,20)):0);
+}));
+
+test('branch exercise decodes back to its target address',()=>each('hoppformat',(g,a)=>{
+  const b=a.word.toString(2).padStart(32,'0'),f=(hi,lo)=>b.slice(31-hi,32-lo),s=t=>parseInt(t,2)-(t[0]==='1'?2**t.length:0);
+  const jump=f(6,0)==='1101111';assert.equal(jump,g.ins.op==='jal');if(!jump){assert.equal(f(6,0),'1100011');assert.equal(parseInt(f(19,15),2),g.ins.rs1);assert.equal(parseInt(f(24,20),2),g.ins.rs2);assert.equal(f(14,12),g.ins.op==='beq'?'000':'001');}
+  const offset=jump?s(f(31,31)+f(19,12)+f(20,20)+f(30,21)+'0'):s(f(31,31)+f(7,7)+f(30,25)+f(11,8)+'0');
+  assert.equal(offset,a.offset);assert.equal(g.pc+offset,g.target);assert.equal(Math.abs(offset%4),0);
+}));
+
+test('lui and addi rebuild the constant with 32-bit arithmetic',()=>{let minus=0;each('konstant',(g,a)=>{
+  assert.ok(a.low>=-2048&&a.low<=2047&&a.high<2**20);assert.equal(((a.high<<12)+a.low)|0,g.value|0);if(a.low<0)minus++;
+});assert.ok(minus>100&&minus<390);});
+
+test('stack exercise matches running the prologues one by one',()=>each('stacken',(g,a)=>{
+  let sp=g.start,lowest=sp;for(let i=0;i<g.depth;i++){sp-=g.frame;lowest=sp;}
+  assert.equal(a.sp,lowest);assert.equal(a.ra,lowest+g.save);assert.equal(a.used,g.start-lowest);assert.equal(a.sp%16,0);assert.ok(a.ra<lowest+g.frame);
+}));
+
+test('clock period lets the slowest signal settle, and hold uses the fastest',()=>each('klockfrekvens',(g,a)=>{
+  const at=p=>p.reduce((t,x)=>t+g.gate[x],g.clockToQ),slow=Math.max(at(g.long),at(g.short)),fast=Math.min(at(g.long),at(g.short));
+  assert.ok(slow+g.setup<=a.period&&slow+g.setup>a.period-1);assert.ok(Math.abs(a.freq*a.period/1e6-1)<1e-12);
+  assert.equal(a.hold,fast<g.hold?'nej':'ja');assert.ok(at(g.long)>at(g.short));
+}));
+
+test('CPI and time match counting every instruction',()=>each('prestanda',(g,a)=>{
+  const n=g.millions*1e6,loads=n*g.loads/100,branches=n*g.branches/100,cycles=n+loads*g.used/100+branches*g.taken/100*g.flush;
+  assert.ok(Math.abs(cycles/n-a.cpi)<1e-9);assert.ok(Math.abs(cycles/(g.ghz*1e9)*1e3-a.time)<1e-6);
+}));
+
+test('AMAT and CPI match counting accesses for 10 000 instructions',()=>each('amat',(g,a)=>{
+  const n=1e4,data=n*g.memory/100,dataMisses=data*g.dataMiss/100,codeMisses=n*g.codeMiss/100;
+  assert.ok(Math.abs((data*g.hit+dataMisses*g.penalty)/data-a.amat)<1e-9);
+  assert.ok(Math.abs((n*g.base+(codeMisses+dataMisses)*g.penalty)/n-a.cpi)<1e-9);
+}));
+
+test('array loop misses match a simulated direct-mapped cache',()=>{const kinds=new Set();each('cacheloop',(g,a)=>{
+  const rows=new Map(),pass=()=>{let miss=0,all=0;for(let i=0;i<g.count;i+=g.stride){const b=Math.floor(i*4/g.blockSize),row=b%(g.cache/g.blockSize);all++;if(rows.get(row)!==b){miss++;rows.set(row,b);}}return [miss,all];};
+  const [first,all]=pass(),[second]=pass();
+  assert.equal(a.first,first);assert.equal(a.second,second);assert.ok(Math.abs(a.rate-100*(all-first)/all)<1e-9);kinds.add(`${g.stride>1}${second>0}`);
+});assert.equal(kinds.size,4);});
+
+test('mixing up add and sub points to funct7, since their opcode and funct3 are the same',()=>{
+  const seen=new Set();
+  for(let seed=1;seed<200;seed++){const field=D.create('avkodning',seed).fields[0];if(!['add','sub'].includes(field.answer))continue;
+    seen.add(field.answer);assert.match(field.options.find(o=>o.value===(field.answer==='add'?'sub':'add')).why,/funct7/);}
+  assert.equal(seen.size,2);
 });

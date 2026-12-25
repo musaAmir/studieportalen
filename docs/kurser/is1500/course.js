@@ -97,13 +97,7 @@ let exercise;
 let counted = false;
 
 function drillStats() {
-  const saved = readState().drills;
-  const stats = {};
-  for (const { id } of drills.types) {
-    const { forsok, ratt } = saved?.[id] ?? {};
-    stats[id] = { forsok: Number.isInteger(forsok) ? forsok : 0, ratt: Number.isInteger(ratt) ? ratt : 0 };
-  }
-  return stats;
+  return drills.results(readState().drills);
 }
 
 function showDrillStats() {
@@ -135,7 +129,7 @@ function fieldMarkup(field) {
   const control = field.kind === 'choice'
     ? `<select id="${id}" name="${field.id}"><option value="">Välj</option>${field.options.map(option => `<option value="${option.value}">${option.label}</option>`).join('')}</select>`
     : `<input id="${id}" name="${field.id}" autocomplete="off" autocapitalize="off" spellcheck="false"${field.kind === 'dec' ? ' inputmode="decimal"' : field.kind === 'bin' ? ' inputmode="numeric"' : ''}>`;
-  return `<div class="drill-field"><label for="${id}">${field.label}</label>${control}<span class="drill-mark" id="${id}-mark"></span></div>`;
+  return `<div class="drill-field"><label for="${id}">${field.label}</label>${control}<span class="drill-mark" id="${id}-mark"></span><p class="drill-why" id="${id}-why" hidden></p></div>`;
 }
 
 function newExercise(focus = true) {
@@ -147,6 +141,7 @@ function newExercise(focus = true) {
   drillForm.dataset.seed = seed;
   document.querySelector('#drill-title').textContent = exercise.title;
   document.querySelector('#drill-idea').textContent = exercise.idea;
+  document.querySelector('#drill-trap').textContent = exercise.trap;
   document.querySelector('#drill-prompt').innerHTML = exercise.prompt;
   document.querySelector('#drill-fields').innerHTML = exercise.fields.map(fieldMarkup).join('');
   document.querySelector('#drill-steps').innerHTML = exercise.steps.map(step => `<li>${step}</li>`).join('');
@@ -169,7 +164,11 @@ function gradeExercise() {
     const mark = document.querySelector(`#${inputs[i].id}-mark`);
     mark.textContent = right ? 'Rätt' : 'Inte rätt än';
     mark.classList.toggle('right', right);
-    inputs[i].setAttribute('aria-describedby', mark.id);
+    const why = document.querySelector(`#${inputs[i].id}-why`);
+    const reason = drills.diagnose(exercise.fields[i], inputs[i].value);
+    why.innerHTML = reason ?? '';
+    why.hidden = !reason;
+    inputs[i].setAttribute('aria-describedby', reason ? `${mark.id} ${why.id}` : mark.id);
   });
   const right = marks.filter(Boolean).length;
   const all = right === marks.length;
@@ -184,6 +183,20 @@ for (const [module, name] of Object.entries(moduleNames)) {
   group.label = name;
   for (const type of drills.types.filter(item => item.module === module)) group.append(new Option(type.title, type.id));
   drillType.append(group);
+}
+/* Fällorna står en gång i drills.js och visas både i uppgiften och i listan. */
+document.querySelector('#trap-list').replaceChildren(...Object.entries(moduleNames).map(([module, name]) => {
+  const group = document.createElement('details');
+  group.className = 'trap-group';
+  group.innerHTML = `<summary>${name}</summary><ul>${drills.types.filter(type => type.module === module).map(type =>
+    `<li><strong>${type.title}</strong><p>${type.trap}</p><a href="#ova" data-drill-type="${type.id}">Öva på det här</a></li>`).join('')}</ul>`;
+  return group;
+}));
+for (const link of document.querySelectorAll('[data-drill-type]')) {
+  link.addEventListener('click', () => {
+    drillType.value = link.dataset.drillType;
+    newExercise(false);
+  });
 }
 drillForm.addEventListener('submit', event => {
   event.preventDefault();
